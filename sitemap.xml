@@ -70,23 +70,33 @@
   </url>
   <url>
     <loc>https://www.debashishpaul.in/dineflow/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <priority>1.0</priority>
     <image:image>
       <image:loc>https://www.debashishpaul.in/assets/dineflow-showcase.jpg</image:loc>
-      <image:title>DineFlow - Zero-Commission QR Restaurant Ordering &amp; Web Kitchen KDS</image:title>
-      <image:caption>Zero-commission QR restaurant ordering system with real-time Web Kitchen KDS Kanban, 80mm ESC/POS thermal printing, dynamic UPI table-side billing, and complete operator FAQ</image:caption>
+      <image:title>DineFlow - Zero-Commission QR Restaurant Ordering &amp; Real-Time Kitchen KDS</image:title>
+      <image:caption>Zero-commission QR restaurant ordering system with real-time Web Kitchen KDS Kanban, 80mm ESC/POS thermal printing, dynamic UPI table-side billing, transparent monthly pricing, and operator FAQ</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://www.debashishpaul.in/dineflow/demo.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://www.debashishpaul.in/assets/dineflow-showcase.jpg</image:loc>
       <image:title>DineFlow Live Dual-Device Sandbox Operations Demo</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.debashishpaul.in/dineflow/pitch-deck.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.debashishpaul.in/assets/dineflow-showcase.jpg</image:loc>
+      <image:title>DineFlow Commercial 1-Pager Pitch Deck &amp; Pricing Overview</image:title>
     </image:image>
   </url>
   <url>

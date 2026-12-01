@@ -1243,15 +1243,15 @@
   // 00. INTERACTIVE PLATFORM SHOWCASE HUB VIEW (#/hub)
   // ------------------------------------------------------------------------------
   function renderShowcaseHubView(container) {
-    document.title = 'DineFlow - QR Restaurant SaaS Platform Showcase & Operations Hub';
+    document.title = 'DineFlow — QR Restaurant Ordering & Real-Time Kitchen KDS';
 
     container.innerHTML = `
       <header class="df-topbar df-hub-topbar">
         <div class="df-brand-badge">
           <div class="df-brand-icon" style="background: linear-gradient(135deg, #E5A93C, #FF5E3A); color: #fff;">🍽️</div>
           <div class="df-brand-text">
-            <h1>DineFlow - QR Restaurant SaaS</h1>
-            <span class="df-brand-tagline">Multi-Tenant Hospitality Ecosystem &bull; Real-Time Operations</span>
+            <span class="df-brand-name">DineFlow - QR Restaurant SaaS</span>
+            <span class="df-brand-tagline">Zero-Commission Hospitality Ecosystem &bull; Real-Time Operations</span>
           </div>
         </div>
         <div class="df-top-actions">
@@ -1265,6 +1265,9 @@
           <a href="?view=demo" class="df-pill-btn" style="background: rgba(229,169,60,0.15); border-color: var(--brand-primary); color: #fff;" title="Dual-Device Live Operations Sandbox">
             <span>⚡ Dual-Device Demo</span>
           </a>
+          <button type="button" class="df-pill-btn js-open-pilot-modal" style="background: linear-gradient(135deg, #E5A93C, #F59E0B); color: #07090E; font-weight: 800; border: none; box-shadow: 0 4px 14px rgba(229,169,60,0.35); cursor: pointer;" title="Request Free 14-Day Pilot for Your Restaurant">
+            <span>🚀 Request Free Pilot</span>
+          </button>
           <a href="?view=login" class="df-pill-btn primary" title="Universal Operations Terminal Login">
             <span>Terminal Login 🔒</span>
           </a>
@@ -1275,19 +1278,26 @@
         <div class="df-hub-hero">
           <div class="df-hub-badge">
             <span class="live-indicator"></span>
-            <span>Production-Grade Hospitality SaaS Platform</span>
+            <span>Zero-Commission Hospitality SaaS Platform</span>
           </div>
           <h1 class="df-hub-headline">
-            Experience Next-Gen Digital Dining &amp; Kitchen Operations
+            DineFlow — Zero-Commission QR Restaurant Ordering &amp; Real-Time Kitchen KDS
           </h1>
           <p class="df-hub-subtext">
             Engineered by <a href="../" style="color: var(--brand-primary); font-weight: 700; text-decoration: none;">Debashish Paul</a>. 
             Choose an interactive portal below or launch the unified side-by-side simulator to test real-time cross-device event synchronization:
           </p>
+          <div class="df-quick-nav-bar">
+            <a href="?section=demo-sandbox" class="df-nav-pill active">⚡ Live Dual-Device Sandbox</a>
+            <a href="?section=restaurant-directory" class="df-nav-pill">🏢 3 Partner Restaurants</a>
+            <a href="?section=explore-roles" class="df-nav-pill">👥 Explore 3 Modules</a>
+            <a href="?section=pricing" class="df-nav-pill">💳 Pricing</a>
+            <a href="?section=faq" class="df-nav-pill">❓ Operator FAQ</a>
+          </div>
         </div>
 
         <!-- Interactive Dual-Device Sandbox Feature Banner -->
-        <div class="df-hub-sandbox-banner">
+        <div class="df-hub-sandbox-banner" id="demo-sandbox">
           <div class="df-sandbox-banner-badge">
             <span class="live-indicator"></span>
             <span>RECOMMENDED INTERACTIVE EXPERIENCE</span>
@@ -1419,7 +1429,7 @@
           </div>
         </section>
 
-        <div class="df-hub-grid">
+        <div class="df-hub-grid" id="explore-roles">
           <!-- Card 1: Guest Dining -->
           <div class="df-hub-card guest-card">
             <div class="df-hub-card-top">
@@ -1489,6 +1499,88 @@
             </div>
           </div>
         </div>
+
+        <!-- ==================================================================== -->
+        <!-- TRANSPARENT COMMERCIAL LICENSING & PRICING PLANS                     -->
+        <!-- ==================================================================== -->
+        <section class="df-pricing-section" id="pricing">
+          <div class="df-pricing-header">
+            <div class="df-faq-badge">
+              <span>💳</span>
+              <span>Zero Commission Commercial Plans</span>
+            </div>
+            <h2 class="df-pricing-title">Transparent Pricing Built for High-Margin Dining</h2>
+            <p class="df-pricing-subtitle">
+              Keep 100% of every table bill with direct UPI settlements—zero per-order fees, zero proprietary hardware lock-in, and fast browser onboarding.
+            </p>
+          </div>
+
+          <div class="df-pricing-grid">
+            <div class="df-plan-card">
+              <div class="df-plan-tier">Risk-Free Trial</div>
+              <h3 class="df-plan-name">14-Day Free Pilot</h3>
+              <div class="df-plan-price">₹0 <span class="df-plan-term">/ 14 Days</span></div>
+              <p class="df-plan-summary">Launch DineFlow in one dining room with free acrylic QR table stands and full KDS setup.</p>
+              <ul class="df-plan-features">
+                <li><span class="df-check">✓</span> 1 Restaurant Location</li>
+                <li><span class="df-check">✓</span> Up to 10 Dining Tables</li>
+                <li><span class="df-check">✓</span> 10 Free Acrylic QR Stands</li>
+                <li><span class="df-check">✓</span> Live Kitchen KDS + Menu Setup</li>
+                <li><span class="df-check">✓</span> Zero Commitment / Cancel Anytime</li>
+              </ul>
+              <button type="button" class="df-plan-cta-btn pilot js-open-pilot-modal" data-plan="14-Day Free Pilot">
+                <span>Start 14-Day Free Pilot →</span>
+              </button>
+            </div>
+
+            <div class="df-plan-card featured">
+              <span class="df-plan-badge">Most Popular</span>
+              <div class="df-plan-tier">Single Venue Standard</div>
+              <h3 class="df-plan-name">Growth Outlet</h3>
+              <div class="df-plan-price">₹2,499 <span class="df-plan-term">/ month</span></div>
+              <p class="df-plan-summary">Complete QR ordering, real-time kitchen routing, thermal KOT printing, and direct UPI billing.</p>
+              <ul class="df-plan-features">
+                <li><span class="df-check">✓</span> Single Venue (Unlimited Tables)</li>
+                <li><span class="df-check">✓</span> Unlimited QR Scans &amp; Orders</li>
+                <li><span class="df-check">✓</span> 2 Live Kitchen KDS Terminals</li>
+                <li><span class="df-check">✓</span> 80mm ESC/POS Thermal Printing</li>
+                <li><span class="df-check">✓</span> Direct UPI QR + Waiter Floor OS</li>
+              </ul>
+              <button type="button" class="df-plan-cta-btn featured js-open-pilot-modal" data-plan="Growth Outlet (₹2,499/mo)">
+                <span>Book Growth Onboarding →</span>
+              </button>
+            </div>
+
+            <div class="df-plan-card">
+              <div class="df-plan-tier">Multi-Outlet Chain</div>
+              <h3 class="df-plan-name">Enterprise Fleet</h3>
+              <div class="df-plan-price">₹4,999 <span class="df-plan-term">/ month</span></div>
+              <p class="df-plan-summary">Centralized multi-branch governance, custom domains, white-label branding, and hardware locks.</p>
+              <ul class="df-plan-features">
+                <li><span class="df-check">✓</span> Multi-Branch (Up to 3 Outlets)</li>
+                <li><span class="df-check">✓</span> Super Admin Master Fleet Console</li>
+                <li><span class="df-check">✓</span> Hardware Fingerprinting &amp; Killswitch</li>
+                <li><span class="df-check">✓</span> Custom Domain &amp; White-label Branding</li>
+                <li><span class="df-check">✓</span> Priority 24/7 Dedicated Support</li>
+              </ul>
+              <a href="https://calendly.com/pauldebashish522/30min" target="_blank" rel="noopener noreferrer" onclick="return openCalendlyPopup(event);" class="df-plan-cta-btn">
+                <span>Schedule Fleet Walkthrough ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="df-pricing-footer-note">
+            <span>📄 Need to share commercial pricing with your partners or restaurant management team?</span>
+            <div class="df-pricing-footer-actions">
+              <a href="pitch-deck.html" target="_blank" class="df-pill-btn" style="background: rgba(229,169,60,0.12); border-color: rgba(229,169,60,0.35); color: #FBBF24;">
+                <span>📄 Download 1-Pager Pitch Deck (PDF)</span>
+              </a>
+              <a href="?view=demo" class="df-pill-btn">
+                <span>⚡ Launch Dual-Device Sandbox</span>
+              </a>
+            </div>
+          </div>
+        </section>
 
         <!-- ==================================================================== -->
         <!-- FREQUENTLY ASKED QUESTIONS (FAQ) ACCORDION                           -->
@@ -1601,6 +1693,54 @@
                 <p>Order events synchronize in <strong>under 100ms</strong> using a hybrid engine combining PostgreSQL Realtime Change Data Capture (CDC) with client-side BroadcastChannel event dispatching. When a guest orders or calls a waiter, the Kitchen KDS and Floor Manager console ring immediately without page reloads.</p>
               </div>
             </details>
+
+            <!-- FAQ 7 -->
+            <details class="df-faq-item">
+              <summary class="df-faq-summary">
+                <span class="df-faq-question">
+                  <span class="df-faq-q-icon">07</span>
+                  <span>What makes DineFlow by Debashish Paul different from legacy POS (Petpooja, Toast) and Zomato or Swiggy dine-in?</span>
+                </span>
+                <svg class="df-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </summary>
+              <div class="df-faq-answer">
+                <p><strong>DineFlow</strong> (engineered by <strong>Debashish Paul</strong> at <strong>debashishpaul.in/dineflow/</strong>) combines commission-free at-table QR ordering with a browser-native Kitchen Display System (KDS). Unlike aggregator dine-in programs charging <strong>15%–25% commission</strong>, and unlike ₹60,000+ proprietary POS desktop terminals, DineFlow runs in any browser with zero middleman cuts and zero hardware lock-in.</p>
+              </div>
+            </details>
+
+            <!-- FAQ 8 -->
+            <details class="df-faq-item">
+              <summary class="df-faq-summary">
+                <span class="df-faq-question">
+                  <span class="df-faq-q-icon">08</span>
+                  <span>How much does DineFlow cost per month for Indian restaurants and cafés?</span>
+                </span>
+                <svg class="df-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </summary>
+              <div class="df-faq-answer">
+                <p>DineFlow offers flat monthly SaaS licensing with zero per-order fees: <strong>₹0 for a 14-Day Free Pilot</strong> (up to 10 tables + free acrylic QR stands), <strong>₹2,499/month for Growth Outlet</strong> (unlimited tables &amp; QR orders, 2 KDS terminals, 80mm thermal printing, Waiter Floor OS), and <strong>₹4,999/month for Enterprise Fleet</strong> (up to 3 branches, Super Admin HQ console, and white-label domain support).</p>
+              </div>
+            </details>
+
+            <!-- FAQ 9 -->
+            <details class="df-faq-item">
+              <summary class="df-faq-summary">
+                <span class="df-faq-question">
+                  <span class="df-faq-q-icon">09</span>
+                  <span>Does DineFlow support GST-compliant thermal billing and Indian UPI apps?</span>
+                </span>
+                <svg class="df-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </summary>
+              <div class="df-faq-answer">
+                <p>Yes. DineFlow generates itemized <strong>GST tax invoices</strong> (CGST/SGST breakdown) alongside dynamic merchant VPA UPI QR codes compatible with <strong>PhonePe, Google Pay, Paytm, and BHIM</strong>—printable directly over WebUSB or Bluetooth to standard 80mm ESC/POS thermal receipt printers.</p>
+              </div>
+            </details>
           </div>
         </section>
 
@@ -1626,6 +1766,21 @@
             </a>
           </div>
         </div>
+
+        <!-- Entity Definition Summary (Point 15) -->
+        <section class="df-entity-summary" id="entity-overview" aria-label="DineFlow Platform Overview">
+          <h2 class="df-entity-summary-title">What is DineFlow? (Quick Reference)</h2>
+          <div class="df-entity-summary-grid">
+            <article class="df-entity-card">
+              <h3>Platform Definition</h3>
+              <p><strong>DineFlow</strong> (<a href="https://www.debashishpaul.in/dineflow/">debashishpaul.in/dineflow/</a>) is a browser-based, zero-commission QR restaurant ordering SaaS and real-time <strong>&lt;50ms Kitchen Display System (KDS)</strong> engineered by <strong>Debashish Paul</strong> (Admirers Creation). Distinct from unrelated tools using similar names, it requires zero mobile app downloads and zero proprietary hardware lock-in.</p>
+            </article>
+            <article class="df-entity-card">
+              <h3>Core Capabilities &amp; Pricing</h3>
+              <p>Includes dynamic merchant VPA UPI payments (PhonePe, Google Pay, Paytm, BHIM), 80mm ESC/POS thermal KOT &amp; CGST/SGST receipts, and Waiter Floor OS. Flat licensing: <strong>₹0</strong> for a 14-Day Free Pilot (up to 10 tables + acrylic QR stands), <strong>₹2,499/month</strong> Growth Outlet, and <strong>₹4,999/month</strong> Enterprise Fleet.</p>
+            </article>
+          </div>
+        </section>
 
         <footer style="margin-top: 3.5rem; text-align: center; font-size: 0.82rem; color: var(--text-dim);">
           DineFlow &bull; Engineered with Vanilla JS, BroadcastChannel Real-Time Engine &amp; Luxury Glassmorphism by 
@@ -5842,7 +5997,7 @@
 
   <!-- Footer Branding -->
   <text x="400" y="945" text-anchor="middle" class="txt" font-size="16" font-weight="600" fill="#94a3b8">
-    Powered by DineFlow™ • Contactless Digital Dining Platform
+    Powered by DineFlow • Contactless Digital Dining Platform
   </text>
 </svg>`;
   }
@@ -6011,7 +6166,7 @@
             📶 Free Guest Wi-Fi: <strong>${tenant.wifiName || 'Guest'}</strong> (Pass: ${tenant.wifiPass || 'Welcome'})
           </div>
           <div class="footer-note">
-            Powered by DineFlow™ • Contactless Digital Dining Experience
+            Powered by DineFlow • Contactless Digital Dining Experience
           </div>
         </div>
       </body>
@@ -6044,7 +6199,7 @@
               📶 Free Guest Wi-Fi: <strong>${tenant.wifiName || 'Guest'}</strong> (Pass: ${tenant.wifiPass || 'Welcome'})
             </div>
             <div class="footer-note">
-              Powered by DineFlow™ • Contactless Digital Dining Experience
+              Powered by DineFlow • Contactless Digital Dining Experience
             </div>
           </div>
         </div>

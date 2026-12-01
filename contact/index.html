@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact Debashish Paul &mdash; Start a Web Engineering Project or Discovery Call</title>
+  <title>Contact Debashish Paul | Start Your Web or SaaS Project</title>
   <meta name="description" content="Get in touch with Senior Full-Stack Engineer and SaaS Architect Debashish Paul. Book a 15-min discovery call, request a project quote, or schedule an architecture consultation.">
   <meta name="keywords" content="Contact Debashish Paul, Hire Full-Stack Developer, SaaS Architect Consultation, Web Development Quote, Admirers Creation Contact, Debashish Paul Email">
   <meta name="author" content="Debashish Paul">
@@ -67,35 +67,503 @@
           "name": "Debashish Paul",
           "email": "pauldebashish115@gmail.com",
           "telephone": "+919905608257",
-          "url": "https://www.debashishpaul.in/"
+          "url": "https://www.debashishpaul.in/",
+          "sameAs": [
+            "https://www.linkedin.com/in/debashishpaul24/",
+            "https://github.com/Debashishpaul24",
+            "https://x.com/debashishpaul24"
+          ]
         }
       }
     ]
   }
   </script>
 
-  <script>
-    sessionStorage.setItem('df_target_section', 'contact');
-    window.location.replace('../');
-  </script>
+  <style>
+    :root {
+      --bg-dark: #07090e;
+      --card-bg: rgba(255, 255, 255, 0.03);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent: #E5A93C;
+      --blue: #38bdf8;
+      --green: #10B981;
+      --text: #ffffff;
+      --text-muted: #94a3b8;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-dark);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.6;
+      padding: 2.5rem 1.5rem 4rem;
+      overflow-x: hidden;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .subpage-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .subpage-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .subpage-brand span { color: var(--accent); }
+    .subpage-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .nav-pill:hover { color: #fff; border-color: rgba(56, 189, 248, 0.4); }
+    .nav-pill.active {
+      color: #030712;
+      background: var(--accent);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .breadcrumb {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+    .breadcrumb a { color: var(--blue); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    .badge-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 3.8vw, 2.55rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.85rem;
+    }
+    .lead-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .channels-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    .channel-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      text-decoration: none;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .channel-card:hover {
+      border-color: rgba(229, 169, 60, 0.45);
+      transform: translateY(-1px);
+    }
+    .channel-label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+    }
+    .channel-val {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #fff;
+      word-break: break-word;
+    }
+    .channel-val.gold { color: var(--accent); }
+    .channel-val.blue { color: var(--blue); }
+    .channel-val.green { color: #4ade80; }
+    .scope-box {
+      background: rgba(229, 169, 60, 0.06);
+      border: 1px solid rgba(229, 169, 60, 0.22);
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-bottom: 1.25rem;
+    }
+    .scope-box strong { color: #fff; }
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.48rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 0.2s;
+    }
+    .social-pill:hover { border-color: var(--blue); color: #fff; }
+    .form-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 2rem;
+      backdrop-filter: blur(12px);
+    }
+    .form-card h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+    }
+    .form-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+      margin-bottom: 1rem;
+    }
+    .form-row .form-group { margin-bottom: 0; }
+    .form-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+    .req { color: var(--accent); }
+    .curr-group {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .curr-btn {
+      background: transparent;
+      border: 0;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.24rem 0.55rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .curr-btn.active {
+      background: var(--accent);
+      color: #030712;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 0.72rem 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+    .submit-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #030712;
+      border: 0;
+      border-radius: 10px;
+      padding: 0.85rem 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .submit-btn:hover { background: #f3b84d; transform: translateY(-1px); }
+    .submit-btn:disabled { opacity: 0.65; cursor: wait; }
+    .feedback {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      display: none;
+    }
+    .feedback.ok {
+      display: block;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+    }
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      body { padding: 1.5rem 1rem 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-card { padding: 1.4rem 1.15rem; }
+    }
+    @media (max-width: 400px) {
+      .nav-pill { padding: 0.36rem 0.68rem; font-size: 0.76rem; }
+    }
+  </style>
 </head>
-<body style="background:#07090e;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;margin:0;padding:2rem;line-height:1.6;">
-  <div style="max-width:760px;margin:2rem auto;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:2.5rem;box-shadow:0 20px 40px rgba(0,0,0,0.5);">
-    <h1 style="font-size:1.85rem;color:#38bdf8;margin-top:0;">Start a Web Engineering Project</h1>
-    <p style="color:#cbd5e1;font-size:1.05rem;">
-      Whether you need a high-performance commercial SaaS MVP, a high-converting web platform, or an enterprise architecture audit, let's connect.
-    </p>
-    <div style="margin:1.5rem 0;color:#94a3b8;font-size:0.95rem;">
-      <p style="margin:0.5rem 0;"><strong>Direct Email:</strong> <a href="mailto:pauldebashish115@gmail.com" style="color:#38bdf8;">pauldebashish115@gmail.com</a></p>
-      <p style="margin:0.5rem 0;"><strong>WhatsApp / Phone:</strong> <a href="https://wa.me/919905608257" style="color:#4ade80;">+91 99056 08257</a></p>
-      <p style="margin:0.5rem 0;"><strong>Calendar:</strong> <a href="https://calendly.com/pauldebashish522/30min" style="color:#fbbf24;">Book 15-Min Discovery Call ↗</a></p>
-      <p style="margin:0.5rem 0;"><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/debashishpaul24/" style="color:#60a5fa;">in/debashishpaul24</a></p>
-    </div>
-    <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.08);display:flex;gap:1.5rem;flex-wrap:wrap;">
-      <a href="../" style="color:#38bdf8;text-decoration:none;font-weight:600;">&larr; Return to Interactive Portfolio</a>
-      <a href="../services" style="color:#a78bfa;text-decoration:none;font-weight:600;">Engineering Services &rarr;</a>
-      <a href="../dineflow/" style="color:#fbbf24;text-decoration:none;font-weight:600;">DineFlow™ QR SaaS &rarr;</a>
+<body>
+  <div class="container">
+    <header class="subpage-nav">
+      <a href="../" class="subpage-brand">Debashish <span>Paul</span></a>
+      <nav class="subpage-links" aria-label="Primary Navigation">
+        <a href="../" class="nav-pill">Home</a>
+        <a href="../about" class="nav-pill">About</a>
+        <a href="../projects" class="nav-pill">Projects</a>
+        <a href="../services" class="nav-pill">Services</a>
+        <a href="../testimonials" class="nav-pill">Testimonials</a>
+        <a href="../contact" class="nav-pill active" aria-current="page">Contact</a>
+      </nav>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../">Home</a> &rsaquo; <span>Contact</span>
+    </nav>
+
+    <div class="contact-grid">
+      <div>
+        <div class="badge-tag">
+          <span>●</span> Available Globally &bull; &lt;24h Response
+        </div>
+        <h1>Start a Web Engineering Project</h1>
+        <p class="lead-desc">
+          Looking to launch a custom business website, build a full-stack SaaS MVP, or integrate enterprise ServiceNow workflows? Reach out directly or submit your project brief.
+        </p>
+
+        <div class="channels-list">
+          <a href="https://calendly.com/pauldebashish522/30min" target="_blank" rel="noopener noreferrer" class="channel-card">
+            <div>
+              <span class="channel-label">Schedule a Discovery Call</span>
+              <span class="channel-val gold">Book 15-Min Architecture Consultation &#8599;</span>
+            </div>
+          </a>
+
+          <a href="mailto:pauldebashish115@gmail.com" class="channel-card">
+            <div>
+              <span class="channel-label">Direct Email</span>
+              <span class="channel-val blue">pauldebashish115@gmail.com</span>
+            </div>
+          </a>
+
+          <a href="https://wa.me/919905608257" target="_blank" rel="noopener noreferrer" class="channel-card">
+            <div>
+              <span class="channel-label">WhatsApp / Phone</span>
+              <span class="channel-val green">+91 99056 08257</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="scope-box">
+          <strong>Engagement Benchmarks:</strong> Global fixed-scope builds start at <strong>$1,500&ndash;$3,500</strong> (2&ndash;3 weeks) for business sites, <strong>$3,500&ndash;$7,500</strong> (4&ndash;6 weeks) for SaaS MVPs, and <strong>$7,500&ndash;$15,000+</strong> for enterprise systems. India INR packages from <strong>&#8377;15,000+</strong>.
+        </div>
+
+        <div class="social-row">
+          <a href="https://www.linkedin.com/in/debashishpaul24/" target="_blank" rel="noopener noreferrer" class="social-pill">LinkedIn &#8599;</a>
+          <a href="https://github.com/Debashishpaul24" target="_blank" rel="noopener noreferrer" class="social-pill">GitHub &#8599;</a>
+          <a href="../dineflow/" class="social-pill">DineFlow SaaS</a>
+          <a href="../services" class="social-pill">Services &amp; FAQ</a>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h2>Project Consultation Brief</h2>
+        <p class="form-sub">Share your scope below &mdash; you will receive a direct response within 24 hours.</p>
+
+        <iframe name="gform_iframe" id="gform_iframe" style="display:none;" title="Submission Frame"></iframe>
+        <form id="contact-form" action="https://script.google.com/macros/s/AKfycbzaWRIAD6dz6M2uqDyA6_xKQRvRI6ZWRrFJc5WERO66nZFjhMDmh_ZBiKubz-jyYZGh9A/exec" method="POST" target="gform_iframe">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="lead-name">Name <span class="req">*</span></label>
+              <input type="text" id="lead-name" name="name" placeholder="e.g. Alex Morgan" required autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label for="lead-business">Business / Organization</label>
+              <input type="text" id="lead-business" name="business_name" placeholder="e.g. Enterprise IT / Startup" autocomplete="organization">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="lead-email">Work Email <span class="req">*</span></label>
+              <input type="email" id="lead-email" name="email" placeholder="alex@company.com" required autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label for="lead-phone">Phone / WhatsApp</label>
+              <input type="tel" id="lead-phone" name="phone" placeholder="+1 (555) 000-0000" autocomplete="tel" inputmode="tel">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="lead-service">Service Required <span class="req">*</span></label>
+              <select id="lead-service" name="service">
+                <option value="New Website Development" selected>Website Development / Redesign</option>
+                <option value="DineFlow QR Restaurant OS &amp; Pilot">DineFlow QR Restaurant OS &amp; Pilot</option>
+                <option value="ServiceNow Platform Consultation">ServiceNow Platform Consultation</option>
+                <option value="SaaS Product Architecture &amp; MVPs">SaaS Product Architecture &amp; MVPs</option>
+                <option value="High-Converting Business Platforms">High-Converting Business Platforms</option>
+                <option value="Core Web Vitals &amp; SEO Audits">Core Web Vitals &amp; SEO Audit</option>
+                <option value="Other / Custom Requirement">Other / Custom Requirement</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <div class="form-label-row">
+                <label for="lead-budget">Estimated Budget</label>
+                <div class="curr-group" role="group" aria-label="Currency Switcher">
+                  <button type="button" class="curr-btn active" id="curr-usd" data-curr="USD">$ USD</button>
+                  <button type="button" class="curr-btn" id="curr-inr" data-curr="INR">&#8377; INR</button>
+                </div>
+              </div>
+              <select id="lead-budget" name="budget">
+                <option value="Flexible / Open for Discussion">Flexible / Open to Discuss on Call</option>
+                <option value="$1,500 - $3,500 (Starter / MVP)">$1,500 &ndash; $3,500 (Starter / MVP Platform)</option>
+                <option value="$3,500 - $7,500 (Full-Stack / E-commerce)">$3,500 &ndash; $7,500 (Full-Stack &amp; E-commerce)</option>
+                <option value="$7,500 - $15,000+ (Enterprise &amp; AI)">$7,500 &ndash; $15,000+ (Enterprise Architecture)</option>
+                <option value="Flexible Hourly / Advisory">Flexible Hourly / Retainer Advisory</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="lead-message">Project Brief / Requirement <span class="req">*</span></label>
+            <textarea id="lead-message" name="message" rows="4" placeholder="Describe your goals, target launch timeline, and key deliverables..." required></textarea>
+          </div>
+
+          <button type="submit" id="submit-btn" class="submit-btn">Send Consultation Request &rarr;</button>
+          <div id="form-feedback" class="feedback" role="status"></div>
+        </form>
+      </div>
     </div>
   </div>
+
+  <script>
+    (function () {
+      var budgetSelect = document.getElementById('lead-budget');
+      var usdBtn = document.getElementById('curr-usd');
+      var inrBtn = document.getElementById('curr-inr');
+      var form = document.getElementById('contact-form');
+      var feedback = document.getElementById('form-feedback');
+      var submitBtn = document.getElementById('submit-btn');
+
+      var usdOpts = [
+        { val: 'Flexible / Open for Discussion', text: 'Flexible / Open to Discuss on Call' },
+        { val: '$1,500 - $3,500 (Starter / MVP)', text: '$1,500 \u2013 $3,500 (Starter / MVP Platform)' },
+        { val: '$3,500 - $7,500 (Full-Stack / E-commerce)', text: '$3,500 \u2013 $7,500 (Full-Stack & E-commerce)' },
+        { val: '$7,500 - $15,000+ (Enterprise & AI)', text: '$7,500 \u2013 $15,000+ (Enterprise Architecture)' },
+        { val: 'Flexible Hourly / Advisory', text: 'Flexible Hourly / Retainer Advisory' }
+      ];
+      var inrOpts = [
+        { val: 'Flexible / Open for Discussion', text: 'Flexible / Open to Discuss on Call' },
+        { val: 'Under \u20b95,000 (INR)', text: 'Under \u20b95,000 (Basic Consult / Quick Fix)' },
+        { val: '\u20b95,000\u2013\u20b915,000 (INR)', text: '\u20b95,000\u2013\u20b915,000 (Landing Page / Small MVP)' },
+        { val: '\u20b915,000\u2013\u20b930,000 (INR)', text: '\u20b915,000\u2013\u20b930,000 (Full-Stack Website)' },
+        { val: '\u20b930,000\u2013\u20b950,000 (INR)', text: '\u20b930,000\u2013\u20b950,000 (SaaS / Enterprise Solution)' },
+        { val: '\u20b950,000+ (INR)', text: '\u20b950,000+ (Large Scale / Custom Architecture)' }
+      ];
+
+      function renderBudget(curr) {
+        var opts = curr === 'INR' ? inrOpts : usdOpts;
+        budgetSelect.innerHTML = '';
+        opts.forEach(function (o) {
+          var el = document.createElement('option');
+          el.value = o.val;
+          el.textContent = o.text;
+          budgetSelect.appendChild(el);
+        });
+        usdBtn.classList.toggle('active', curr === 'USD');
+        inrBtn.classList.toggle('active', curr === 'INR');
+      }
+
+      usdBtn.addEventListener('click', function () { renderBudget('USD'); });
+      inrBtn.addEventListener('click', function () { renderBudget('INR'); });
+
+      form.addEventListener('submit', function () {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending Request...';
+        setTimeout(function () {
+          feedback.className = 'feedback ok';
+          feedback.textContent = 'Thank you! Your brief has been transmitted directly to Debashish Paul. Expect a personal reply within 24 hours.';
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send Consultation Request \u2192';
+        }, 1200);
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -1,0 +1,34 @@
+<#
+.SYNOPSIS
+  Verifies all production URLs, titles, BingSiteAuth.xml, IndexNow key, llms.txt, and robots.txt after deployment.
+#>
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$ErrorActionPreference = "Stop"
+
+$base = "https://www.debashishpaul.in"
+$targets = @(
+  "/",
+  "/services",
+  "/projects",
+  "/about",
+  "/testimonials",
+  "/contact",
+  "/dineflow/",
+  "/dineflow/pitch-deck.html",
+  "/dineflow/demo.html",
+  "/llms.txt",
+  "/robots.txt",
+  "/sitemap.xml",
+  "/BingSiteAuth.xml",
+  "/7a9f3e2c8b414d609a5c1f82e4d7093b.txt"
+)
+
+foreach ($path in $targets) {
+  $url = "$base$path"
+  try {
+    $r = Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 15
+    Write-Output "$($r.StatusCode) [$($r.Headers['Content-Type'])] $url"
+  } catch {
+    Write-Output "FAIL $url -> $($_.Exception.Message)"
+  }
+}

@@ -1,12 +1,12 @@
-# 🚀 Product Hunt Launch Kit for DineFlow™
+# 🚀 Product Hunt Launch Kit for DineFlow
 
-This document contains everything you need to launch **DineFlow™** on Product Hunt. Copy and paste each section directly into the Product Hunt submission form at: [https://www.producthunt.com/posts/new](https://www.producthunt.com/posts/new)
+This document contains everything you need to launch **DineFlow** on Product Hunt. Copy and paste each section directly into the Product Hunt submission form at: [https://www.producthunt.com/posts/new](https://www.producthunt.com/posts/new)
 
 ---
 
 ## 1. Primary Details
 
-- **Product Name**: `DineFlow™`
+- **Product Name**: `DineFlow`
 - **Tagline**: `Zero-Commission QR Dining & Real-Time Kitchen KDS (<50ms Sync)`
 - **Links**:
   - Primary URL: `https://www.debashishpaul.in/dineflow/`
@@ -19,7 +19,7 @@ This document contains everything you need to launch **DineFlow™** on Product 
 ## 2. Description (Short & Compelling)
 
 ```text
-DineFlow™ is a high-performance, multi-tenant digital dining and kitchen operating system engineered to eliminate third-party aggregator commissions (15%–25%) and cut restaurant table turn times by 31%.
+DineFlow is a high-performance, multi-tenant digital dining and kitchen operating system engineered to eliminate third-party aggregator commissions (15%–25%) and cut restaurant table turn times by 31%.
 
 Key capabilities:
 📱 Zero App-Install QR Ordering: Diners scan a table tent QR code to launch an instant PWA menu, customize spice levels/allergies, and order in seconds.
@@ -38,7 +38,7 @@ Paste this immediately after launching:
 ```markdown
 Hey Product Hunt! 👋
 
-I'm Debashish Paul, Senior Full-Stack Engineer and creator of **DineFlow™**.
+I'm Debashish Paul, Senior Full-Stack Engineer and creator of **DineFlow**.
 
 Over the past few years, restaurant owners have faced skyrocketing fees from delivery aggregators—often losing 15% to 25% on dine-in guests just for table ordering and digital payments. Meanwhile, traditional POS hardware is bulky, expensive, and slow to sync with the kitchen.
 

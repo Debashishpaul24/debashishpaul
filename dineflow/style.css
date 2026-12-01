@@ -3262,6 +3262,7 @@ body.splash-active {
   font-size: 0.78rem;
   font-weight: 700;
   text-decoration: none;
+  white-space: nowrap;
   transition: all 0.2s ease;
 }
 
@@ -3920,7 +3921,8 @@ body.splash-active {
 #demo-sandbox,
 #explore-roles,
 #roi-calculator,
-#why-dineflow {
+#why-dineflow,
+#pricing {
   scroll-margin-top: 80px;
 }
 
@@ -6297,4 +6299,281 @@ body.splash-active {
   margin-bottom: 1rem;
 }
 
+/* ==============================================================================
+   COMMERCIAL PRICING & DEPLOYMENT PLANS (#pricing)
+   ============================================================================== */
+.df-pricing-section {
+  margin: 3.5rem 0 2.5rem;
+}
 
+.df-pricing-header {
+  text-align: center;
+  max-width: 740px;
+  margin: 0 auto 2.25rem;
+}
+
+.df-pricing-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.df-pricing-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.df-pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.df-plan-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.df-plan-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.df-plan-card.featured {
+  background: linear-gradient(155deg, rgba(99, 102, 241, 0.14), rgba(15, 23, 42, 0.95) 60%);
+  border-color: rgba(129, 140, 248, 0.55);
+  box-shadow: 0 20px 45px -12px rgba(79, 70, 229, 0.28);
+}
+
+.df-plan-card.featured:hover {
+  border-color: rgba(129, 140, 248, 0.85);
+}
+
+.df-plan-badge {
+  position: absolute;
+  top: -12px;
+  right: 1.5rem;
+  background: linear-gradient(135deg, #6366F1, #4F46E5);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.45);
+}
+
+.df-plan-tier {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--brand-primary);
+  margin-bottom: 0.45rem;
+}
+
+.df-plan-card.featured .df-plan-tier {
+  color: #A5B4FC;
+}
+
+.df-plan-name {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+
+.df-plan-price {
+  font-size: 2.25rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 0.35rem;
+}
+
+.df-plan-price .df-plan-term {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.df-plan-summary {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 1.35rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.df-plan-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin: 0 0 1.75rem 0;
+  padding: 0;
+  flex: 1;
+}
+
+.df-plan-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.84rem;
+  color: #E2E8F0;
+  line-height: 1.4;
+}
+
+.df-plan-features .df-check {
+  color: #10B981;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.df-plan-cta-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.df-plan-cta-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.df-plan-cta-btn.pilot {
+  background: linear-gradient(135deg, #E5A93C, #F59E0B);
+  color: #07090E;
+  border: none;
+  box-shadow: 0 6px 20px rgba(229, 169, 60, 0.3);
+}
+
+.df-plan-cta-btn.featured {
+  background: linear-gradient(135deg, #6366F1, #4F46E5);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+}
+
+.df-pricing-footer-note {
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 1rem 1.4rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.df-pricing-footer-actions {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 960px) {
+  .df-pricing-grid {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .df-plan-card {
+    padding: 1.5rem 1.25rem;
+  }
+  .df-pricing-footer-note {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+  .df-pricing-footer-actions {
+    justify-content: center;
+  }
+}
+
+
+
+/* Entity Definition Summary (Point 15) */
+.df-entity-summary {
+  margin-top: 2.5rem;
+}
+.df-entity-summary-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+.df-entity-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.15rem;
+}
+.df-entity-card {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 1.35rem 1.4rem;
+}
+.df-entity-card h3 {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--brand-primary);
+  margin-bottom: 0.45rem;
+}
+.df-entity-card p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.df-entity-card a {
+  color: #38bdf8;
+  text-decoration: none;
+  font-weight: 600;
+}
+.df-entity-card a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 768px) {
+  .df-entity-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .df-entity-card {
+    padding: 1.1rem;
+  }
+}

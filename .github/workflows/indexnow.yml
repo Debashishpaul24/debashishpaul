@@ -1,0 +1,48 @@
+name: Submit IndexNow After Deploy
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '**.html'
+      - 'sitemap.xml'
+      - 'llms.txt'
+      - 'robots.txt'
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Wait for Vercel deployment propagation
+        run: sleep 90
+
+      - name: Submit sitemap URLs to IndexNow
+        shell: bash
+        run: |
+          KEY="7a9f3e2c8b414d609a5c1f82e4d7093b"
+          HOST="www.debashishpaul.in"
+          KEY_LOC="https://${HOST}/${KEY}.txt"
+
+          BODY=$(curl -sS -w "\n%{http_code}" "${KEY_LOC}")
+          CODE=$(echo "$BODY" | tail -n1)
+          KEY_TXT=$(echo "$BODY" | sed '$d' | tr -d '[:space:]')
+          if [ "$CODE" != "200" ] || [ "$KEY_TXT" != "$KEY" ]; then
+            echo "IndexNow key not live at ${KEY_LOC} yet (HTTP $CODE). Skipping safely."
+            exit 0
+          fi
+
+          URLS_JSON=$(python3 -c 'import json, xml.etree.ElementTree as ET; root = ET.parse("sitemap.xml").getroot(); ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}; urls = [el.text.strip() for el in root.findall("sm:url/sm:loc", ns) if el.text]; u2 = "https://www.debashishpaul.in/llms.txt"; urls.append(u2) if u2 not in urls else None; print(json.dumps(urls))')
+
+          STATUS=$(curl -sS -o /tmp/indexnow_resp.txt -w "%{http_code}" \
+            -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "{\"host\":\"${HOST}\",\"key\":\"${KEY}\",\"keyLocation\":\"${KEY_LOC}\",\"urlList\":${URLS_JSON}}")
+
+          echo "IndexNow HTTP status: $STATUS"
+          cat /tmp/indexnow_resp.txt || true
+          [ "$STATUS" = "200" ] || [ "$STATUS" = "202" ]

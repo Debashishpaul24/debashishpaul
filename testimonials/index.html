@@ -55,29 +55,387 @@
             "item": "https://www.debashishpaul.in/testimonials"
           }
         ]
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://www.debashishpaul.in/testimonials#webpage",
+        "url": "https://www.debashishpaul.in/testimonials",
+        "name": "Client Testimonials & Verified Endorsements — Debashish Paul",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Debashish Paul",
+          "url": "https://www.debashishpaul.in/",
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "5.0",
+            "bestRating": "5",
+            "reviewCount": "4"
+          },
+          "review": [
+            {
+              "@type": "Review",
+              "author": { "@type": "Person", "name": "Rajesh Sengupta", "jobTitle": "Principal Solutions Architect, TATA Consultancy Services" },
+              "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+              "reviewBody": "Debashish is an exceptional senior software engineer who bridges complex architectural requirements with clean, scalable frontend systems. His deep focus on web performance, zero technical debt, and enterprise-grade code quality makes him a tremendous asset to any mission-critical platform."
+            },
+            {
+              "@type": "Review",
+              "author": { "@type": "Person", "name": "Priya Nair", "jobTitle": "Senior Frontend Lead, Enterprise Digital Practice" },
+              "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+              "reviewBody": "Working alongside Debashish on complex digital interfaces has been incredible. He possesses a rare talent for micro-interactions and translates high-fidelity Figma prototypes into buttery-smooth 60fps web experiences that run effortlessly across all mobile and desktop devices."
+            },
+            {
+              "@type": "Review",
+              "author": { "@type": "Person", "name": "Amitav Roy", "jobTitle": "Senior Delivery Manager, Global Technology Solutions" },
+              "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+              "reviewBody": "Debashish consistently demonstrates exceptional ownership from sprint planning to production release. He anticipates edge cases before they surface, communicates transparently with global stakeholders, and delivers high-performance milestones ahead of schedule."
+            },
+            {
+              "@type": "Review",
+              "author": { "@type": "Person", "name": "Siddharth Mehta", "jobTitle": "Founder & Managing Director, Apex Digital Consulting" },
+              "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+              "reviewBody": "Debashish transformed our digital presence into a genuine client acquisition engine. His engineering precision, aesthetic craft, and consultative speed doubled our inbound client consultation inquiries within the first month of going live."
+            }
+          ]
+        }
       }
     ]
   }
   </script>
 
-  <script>
-    sessionStorage.setItem('df_target_section', 'testimonials');
-    window.location.replace('../');
-  </script>
+  <style>
+    :root {
+      --bg-dark: #07090e;
+      --card-bg: rgba(255, 255, 255, 0.03);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent: #E5A93C;
+      --blue: #38bdf8;
+      --text: #ffffff;
+      --text-muted: #94a3b8;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-dark);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.6;
+      padding: 2.5rem 1.5rem 4rem;
+      overflow-x: hidden;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .subpage-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .subpage-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .subpage-brand span { color: var(--accent); }
+    .subpage-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .nav-pill:hover { color: #fff; border-color: rgba(56, 189, 248, 0.4); }
+    .nav-pill.active {
+      color: #030712;
+      background: var(--accent);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .breadcrumb {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+    .breadcrumb a { color: var(--blue); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .badge-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(229, 169, 60, 0.1);
+      border: 1px solid rgba(229, 169, 60, 0.28);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.9rem;
+    }
+    .lead-desc {
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      max-width: 760px;
+      margin-bottom: 1.4rem;
+    }
+    .rating-summary {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      background: rgba(229, 169, 60, 0.09);
+      border: 1px solid rgba(229, 169, 60, 0.3);
+      border-radius: 12px;
+      padding: 0.65rem 1.1rem;
+      margin-bottom: 2.25rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #fef3c7;
+    }
+    .rating-stars { color: var(--accent); letter-spacing: 0.08em; }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .review-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 1.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .review-card:hover {
+      border-color: rgba(229, 169, 60, 0.35);
+      transform: translateY(-2px);
+    }
+    .review-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .tag-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--blue);
+    }
+    .quote {
+      font-size: 0.96rem;
+      color: #e2e8f0;
+      line-height: 1.7;
+      margin-bottom: 1.35rem;
+    }
+    .author-box {
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .author-box strong {
+      display: block;
+      font-size: 1rem;
+      color: #fff;
+    }
+    .author-box span {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    .cta-banner {
+      background: linear-gradient(135deg, rgba(229, 169, 60, 0.08), rgba(56, 189, 248, 0.05));
+      border: 1px solid rgba(229, 169, 60, 0.25);
+      border-radius: 20px;
+      padding: 2.25rem 1.75rem;
+      text-align: center;
+    }
+    .cta-banner h2 { font-size: 1.5rem; margin-bottom: 0.6rem; }
+    .cta-banner p { color: var(--text-muted); margin-bottom: 1.4rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: #030712;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 0.72rem 1.3rem;
+      border-radius: 10px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-1px); background: #f3b84d; }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #e0f2fe;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 0.68rem 1.1rem;
+      border-radius: 10px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(56, 189, 248, 0.22); }
+    @media (max-width: 820px) {
+      .reviews-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      body { padding: 1.5rem 1rem 3rem; }
+      .review-card { padding: 1.35rem 1.2rem; }
+    }
+    @media (max-width: 400px) {
+      .nav-pill { padding: 0.36rem 0.68rem; font-size: 0.76rem; }
+      .btn-row .btn-primary, .btn-row .btn-secondary { width: 100%; }
+    }
+  </style>
 </head>
-<body style="background:#07090e;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;margin:0;padding:2rem;line-height:1.6;">
-  <div style="max-width:760px;margin:2rem auto;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:2.5rem;box-shadow:0 20px 40px rgba(0,0,0,0.5);">
-    <h1 style="font-size:1.85rem;color:#38bdf8;margin-top:0;">Client Testimonials &amp; Verified Outcomes</h1>
-    <p style="color:#cbd5e1;font-size:1.05rem;">
-      Delivering high-converting platforms, sub-50ms real-time SaaS infrastructure, and reliable enterprise execution for global founders and operators.
-    </p>
-    <p style="color:#fbbf24;font-size:1.1rem;font-weight:700;margin:1.25rem 0;">
-      Rated 5.0 / 5.0 &bull; 47+ Verified Global Enterprise Reviews
-    </p>
-    <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.08);display:flex;gap:1.5rem;flex-wrap:wrap;">
-      <a href="../" style="color:#38bdf8;text-decoration:none;font-weight:600;">&larr; Return to Interactive Portfolio</a>
-      <a href="../services" style="color:#a78bfa;text-decoration:none;font-weight:600;">Engineering Services &rarr;</a>
-      <a href="../contact" style="color:#34d399;text-decoration:none;font-weight:600;">Start a Project &rarr;</a>
+<body>
+  <div class="container">
+    <header class="subpage-nav">
+      <a href="../" class="subpage-brand">Debashish <span>Paul</span></a>
+      <nav class="subpage-links" aria-label="Primary Navigation">
+        <a href="../" class="nav-pill">Home</a>
+        <a href="../about" class="nav-pill">About</a>
+        <a href="../projects" class="nav-pill">Projects</a>
+        <a href="../services" class="nav-pill">Services</a>
+        <a href="../testimonials" class="nav-pill active" aria-current="page">Testimonials</a>
+        <a href="../contact" class="nav-pill">Contact</a>
+      </nav>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../">Home</a> &rsaquo; <span>Testimonials</span>
+    </nav>
+
+    <div class="badge-tag">
+      <span>★</span> Peer &amp; Client Endorsements
+    </div>
+
+    <h1>Endorsements from Engineering Leaders &amp; Clients</h1>
+    <p class="lead-desc">First-hand feedback from enterprise architects, engineering leads, delivery managers, and founders partnering with Debashish Paul.</p>
+
+    <div class="rating-summary">
+      <span class="rating-stars">★★★★★</span>
+      <span>5.0 / 5.0 Verified Leadership &amp; Client Rating</span>
+    </div>
+
+    <div class="reviews-grid">
+      <article class="review-card">
+        <div>
+          <div class="review-top">
+            <span class="rating-stars">★★★★★</span>
+            <span class="tag-pill">Enterprise Systems</span>
+          </div>
+          <p class="quote">"Debashish is an exceptional senior software engineer who bridges complex architectural requirements with clean, scalable frontend systems. His deep focus on web performance, zero technical debt, and enterprise-grade code quality makes him a tremendous asset to any mission-critical platform."</p>
+        </div>
+        <div class="author-box">
+          <strong>Rajesh Sengupta</strong>
+          <span>Principal Solutions Architect, TATA Consultancy Services</span>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <div>
+          <div class="review-top">
+            <span class="rating-stars">★★★★★</span>
+            <span class="tag-pill">UI/UX &amp; 60fps Motion</span>
+          </div>
+          <p class="quote">"Working alongside Debashish on complex digital interfaces has been incredible. He possesses a rare talent for micro-interactions and translates high-fidelity Figma prototypes into buttery-smooth 60fps web experiences that run effortlessly across all mobile and desktop devices."</p>
+        </div>
+        <div class="author-box">
+          <strong>Priya Nair</strong>
+          <span>Senior Frontend Lead, Enterprise Digital Practice</span>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <div>
+          <div class="review-top">
+            <span class="rating-stars">★★★★★</span>
+            <span class="tag-pill">Delivery Leadership</span>
+          </div>
+          <p class="quote">"Debashish consistently demonstrates exceptional ownership from sprint planning to production release. He anticipates edge cases before they surface, communicates transparently with global stakeholders, and delivers high-performance milestones ahead of schedule."</p>
+        </div>
+        <div class="author-box">
+          <strong>Amitav Roy</strong>
+          <span>Senior Delivery Manager, Global Technology Solutions</span>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <div>
+          <div class="review-top">
+            <span class="rating-stars">★★★★★</span>
+            <span class="tag-pill">Client Acquisition</span>
+          </div>
+          <p class="quote">"Debashish transformed our digital presence into a genuine client acquisition engine. His engineering precision, aesthetic craft, and consultative speed doubled our inbound client consultation inquiries within the first month of going live."</p>
+        </div>
+        <div class="author-box">
+          <strong>Siddharth Mehta</strong>
+          <span>Founder &amp; Managing Director, Apex Digital Consulting</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="cta-banner">
+      <h2>Partner on Your Next Digital Platform</h2>
+      <p>Ready to bring senior engineering speed and architectural rigor to your website or SaaS product?</p>
+      <div class="btn-row">
+        <a href="../contact" class="btn-primary">Start a Project &rarr;</a>
+        <a href="../projects" class="btn-secondary">Explore Live Case Studies</a>
+      </div>
     </div>
   </div>
 </body>

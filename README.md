@@ -16,7 +16,7 @@ Built entirely with zero heavy frontend framework dependencies—delivering ligh
 - [Live Ecosystem](#-live-ecosystem)
 - [Key Architectural Highlights](#-key-architectural-highlights)
   - [1. 3D Canvas Interactive Scroll Engine](#1-3d-canvas-interactive-scroll-engine)
-  - [2. DineFlow™ QR Restaurant SaaS Platform & Dual-Device Sandbox](#2-dineflow-qr-restaurant-saas-platform--dual-device-sandbox)
+  - [2. DineFlow QR Restaurant SaaS Platform & Dual-Device Sandbox](#2-dineflow-qr-restaurant-saas-platform--dual-device-sandbox)
   - [3. Automated Lead Capture & CRM Pipeline](#3-automated-lead-capture--crm-pipeline)
   - [4. Search Engine Optimization & Structured Data (SEO)](#4-search-engine-optimization--structured-data-seo)
   - [5. Ultra-Responsive Glassmorphism Design System](#5-ultra-responsive-glassmorphism-design-system)
@@ -33,7 +33,7 @@ Built entirely with zero heavy frontend framework dependencies—delivering ligh
 | Platform / Experience | URL Route | Description |
 | :--- | :--- | :--- |
 | **Main Portfolio Hub** | [`/`](https://www.debashishpaul.in/) | Interactive 3D canvas hero, featured projects, client proof, and consulting inquiry form. |
-| **DineFlow™ SaaS Hub** | [`/dineflow/`](https://www.debashishpaul.in/dineflow/) | Production QR restaurant platform, interactive ROI financial calculator, and lead intake. |
+| **DineFlow SaaS Hub** | [`/dineflow/`](https://www.debashishpaul.in/dineflow/) | Production QR restaurant platform, interactive ROI financial calculator, and lead intake. |
 | **Dual-Device Operations Sandbox** | [`/dineflow/?view=demo`](https://www.debashishpaul.in/dineflow/?view=demo) | Side-by-side live simulator syncing an iPhone 16 Pro diner view with a Kitchen KDS Kanban. |
 | **About Debashish** | [`/about`](https://www.debashishpaul.in/about) | Career journey, core engineering philosophy, tech stack proficiencies, and credentials. |
 | **Engineering Services** | [`/services`](https://www.debashishpaul.in/services) | Full-stack engineering, performance audits, enterprise web architecture, and UI/UX solutions. |
@@ -51,7 +51,7 @@ Built entirely with zero heavy frontend framework dependencies—delivering ligh
 - **Smart Staged Preloader**: Rapid initial unlock on critical-batch frames, followed by background streaming during browser idle time (`requestIdleCallback`) to minimize Time-to-Interactive (TTI).
 - **Graceful Degradation**: Nearest-neighbor frame fallback mechanism prevents blank frames on variable network connections.
 
-### 2. DineFlow™ QR Restaurant SaaS Platform & Dual-Device Sandbox
+### 2. DineFlow QR Restaurant SaaS Platform & Dual-Device Sandbox
 - **Zero-Install Contactless Dining**: Guests scan dynamic QR table tents to browse digital visual menus, customize spice/allergy options, and place orders directly from their smartphone.
 - **Dual-Device Real-Time Sandbox (`/dineflow/?view=demo`)**:
   - Implements the browser's native `BroadcastChannel` API to establish zero-server-lag inter-frame event streaming.
@@ -73,7 +73,7 @@ Built entirely with zero heavy frontend framework dependencies—delivering ligh
 - **Deep Schema.org JSON-LD Graph**:
   - `Person`: Documents Debashish Paul, professional roles, skills, and social profiles.
   - `ProfessionalService` (`Admirers Creation – AI & Digital Solutions`): Local/global agency metadata with geo-targeting coordinates.
-  - `WebApplication`: Full software application schema for the DineFlow™ SaaS platform.
+  - `WebApplication`: Full software application schema for the DineFlow SaaS platform.
   - `AggregateRating`: 5.0 ⭐ rating based on 47 verified client reviews.
 - **Multi-Search Engine Verification**: Google Search Console verification tags alongside Bing Webmaster authentication via [`BingSiteAuth.xml`](BingSiteAuth.xml).
 - **Complete Crawl Topology**: Fully configured [`sitemap.xml`](sitemap.xml) with priority and frequency directives, paired with an optimized [`robots.txt`](robots.txt).
@@ -102,7 +102,7 @@ Animated Portfolio website/
 ├── google_apps_script.js      # Production Google Apps Script backend for Google Sheets CRM & Gmail
 ├── site.webmanifest           # PWA web manifest specification
 │
-├── dineflow/                  # Flagship SaaS Platform — DineFlow™
+├── dineflow/                  # Flagship SaaS Platform — DineFlow
 │   ├── index.html             # SaaS showcase landing page & interactive ROI calculator
 │   ├── demo.html              # Live Dual-Device Sandbox (iPhone 16 Pro + Kitchen KDS Kanban)
 │   ├── style.css              # Dedicated DineFlow styling & responsive layouts
@@ -169,4 +169,4 @@ Animated Portfolio website/
 ## 📄 License
 
 © 2026 Debashish Paul. All Rights Reserved.  
-Commercial platform prototypes (DineFlow™) and client showcase designs are proprietary creations of Debashish Paul.
+Commercial platform prototypes (DineFlow) and client showcase designs are proprietary creations of Debashish Paul.

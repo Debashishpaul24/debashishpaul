@@ -1,6 +1,6 @@
 # 📋 SaaS Directories Submission Sheet
 
-Submitting **DineFlow™** and your **Web Engineering Consulting Profile** to curated software directories is one of the fastest ways to generate permanent, authoritative **dofollow and nofollow backlinks** that establish domain trust in Google's index.
+Submitting **DineFlow** and your **Web Engineering Consulting Profile** to curated software directories is one of the fastest ways to generate permanent, authoritative **dofollow and nofollow backlinks** that establish domain trust in Google's index.
 
 Use the pre-formatted fields below to copy and paste directly into each directory.
 
@@ -29,7 +29,7 @@ Use the pre-formatted fields below to copy and paste directly into each director
 
 - **Product Name**: `DineFlow`
 - **Website**: `https://www.debashishpaul.in/dineflow/`
-- **Pricing**: `Freemium / Free Pilot`
+- **Pricing**: `Free 14-Day Pilot (₹0) • Growth Outlet ₹2,499/mo • Enterprise Fleet ₹4,999/mo`
 - **Category**: `Restaurant Management, Point of Sale (POS)`
 - **One-line pitch**: `Browser-based zero-commission QR ordering and real-time kitchen operations platform.`
 - **Key Features**:
@@ -58,12 +58,12 @@ Use the pre-formatted fields below to copy and paste directly into each director
 ## 4. Peerlist Project Launch ([https://peerlist.io/projects](https://peerlist.io/projects))
 *High tech authority community founded by developers. Creates rich profile links and portfolio authority.*
 
-- **Project Title**: `DineFlow™ - Real-Time QR Restaurant Operations OS`
+- **Project Title**: `DineFlow - Real-Time QR Restaurant Operations OS`
 - **Tagline**: `Eliminating aggregator eat-in fees with sub-50ms Kitchen KDS sync & thermal printing`
 - **Project Link**: `https://www.debashishpaul.in/dineflow/`
 - **Demo Link**: `https://www.debashishpaul.in/dineflow/?view=demo`
 - **Tech Stack**: `JavaScript, HTML5, CSS3, WebSockets, Supabase, PostgreSQL, Thermal ESC/POS`
-- **Maker**: `Debashish Paul (@DebashishPaul)`
+- **Maker**: `Debashish Paul (GitHub: @Debashishpaul24 / X: @debashishpaul24)`
 
 ---
 
@@ -80,7 +80,7 @@ Use the pre-formatted fields below to copy and paste directly into each director
 ## 6. Contra Portfolio Project ([https://contra.com/](https://contra.com/))
 *Authoritative freelance/consulting platform that ranks prominently in Google for developer portfolios.*
 
-- **Project Title**: `DineFlow™ — Multi-Tenant QR Dining & Kitchen KDS Platform`
+- **Project Title**: `DineFlow — Multi-Tenant QR Dining & Kitchen KDS Platform`
 - **Live URL**: `https://www.debashishpaul.in/dineflow/`
 - **Services Tagged**: `SaaS Architecture, Full-Stack Web Development, Frontend Engineering`
 - **Client / Studio**: `Admirers Creation`

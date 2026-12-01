@@ -384,17 +384,37 @@
       updateServiceIntakeContext(leadServiceSelect.value);
     }
 
-    // Auto-fill and scroll to contact form from Services Section cards
+    // Auto-fill and scroll to contact form from Services Section cards & Pricing Tiers
     document.querySelectorAll('.btn-service-inquire').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         const serviceVal = btn.getAttribute('data-service');
+        const budgetVal = btn.getAttribute('data-budget');
         const select = document.getElementById('lead-service');
         if (select && serviceVal) {
           for (let i = 0; i < select.options.length; i++) {
             if (select.options[i].value === serviceVal || select.options[i].text.toLowerCase().includes(serviceVal.toLowerCase())) {
               select.selectedIndex = i;
+              select.dispatchEvent(new Event('change'));
               break;
+            }
+          }
+        }
+        if (budgetVal) {
+          if (typeof window.__setBudgetCurrency === 'function') {
+            if (budgetVal.includes('₹')) {
+              window.__setBudgetCurrency('INR');
+            } else if (budgetVal.includes('$')) {
+              window.__setBudgetCurrency('USD');
+            }
+          }
+          const budgetSelect = document.getElementById('lead-budget');
+          if (budgetSelect) {
+            for (let i = 0; i < budgetSelect.options.length; i++) {
+              if (budgetSelect.options[i].value === budgetVal || budgetSelect.options[i].text.toLowerCase().includes(budgetVal.toLowerCase())) {
+                budgetSelect.selectedIndex = i;
+                break;
+              }
             }
           }
         }

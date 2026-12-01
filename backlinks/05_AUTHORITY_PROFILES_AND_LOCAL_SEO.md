@@ -4,11 +4,11 @@ To help Google clearly distinguish you as **Debashish Paul (Senior Full-Stack En
 
 ---
 
-## 1. GitHub Profile README (`github.com/DebashishPaul/DebashishPaul`)
+## 1. GitHub Profile README (`github.com/Debashishpaul24/Debashishpaul24`)
 
-If you haven't created a special repository named `DebashishPaul` under your account yet:
+If you haven't created your profile repository named `Debashishpaul24` under your GitHub account yet:
 1. Go to [https://github.com/new](https://github.com/new)
-2. Set the repository name to `DebashishPaul` (make it Public and check **Add a README file**).
+2. Set the repository name to **`Debashishpaul24`** (exact match to your username; make it Public and check **Add a README file**).
 3. Paste the markdown below into that `README.md`:
 
 ```markdown
@@ -25,9 +25,9 @@ Senior Software Engineer with 8+ years of production experience architecting ent
 
 ### 🚀 Flagship SaaS & Projects
 
-- **[DineFlow™ (QR Restaurant SaaS & Real-Time KDS)](https://www.debashishpaul.in/dineflow/)**: Multi-tenant digital dining operating system with sub-50ms Kitchen Display System (KDS) Kanban, native 80mm ESC/POS thermal printing, dynamic UPI table billing, and an interactive [Dual-Device Operations Simulator](https://www.debashishpaul.in/dineflow/demo.html).
+- **[DineFlow — Zero-Commission QR Restaurant Ordering & Real-Time Kitchen KDS](https://www.debashishpaul.in/dineflow/)**: Multi-tenant digital dining operating system with sub-50ms Kitchen Display System (KDS) Kanban, native 80mm ESC/POS thermal printing, dynamic UPI table billing (₹0 14-Day Pilot / ₹2,499/mo / ₹4,999/mo), and an interactive [Dual-Device Operations Simulator](https://www.debashishpaul.in/dineflow/demo.html).
 - **[Interactive 3D Motion Portfolio](https://www.debashishpaul.in/)**: Zero-dependency 60fps canvas scroll engine running 240 hardware-accelerated frames with sub-pixel LERP physics.
-- **[Specialized Web Engineering Services](https://www.debashishpaul.in/services)**: SaaS product architecture & MVPs, high-converting platforms, API integrations, and Core Web Vitals audits.
+- **[Specialized Web Development & SaaS Consulting ($1,500–$15,000+ / ₹15,000+ INR)](https://www.debashishpaul.in/services)**: Custom websites (2–3 wks), full-stack SaaS MVPs (4–6 wks), ServiceNow ITSM/CSM/SPM integrations, and 95+ Lighthouse Core Web Vitals audits.
 
 ---
 
@@ -40,6 +40,7 @@ Senior Software Engineer with 8+ years of production experience architecting ent
 
 ### 📬 Connect With Me
 - 🌐 Website: [https://www.debashishpaul.in/](https://www.debashishpaul.in/)
+- 💻 GitHub: [github.com/Debashishpaul24](https://github.com/Debashishpaul24)
 - 💼 LinkedIn: [linkedin.com/in/debashishpaul24](https://www.linkedin.com/in/debashishpaul24/)
 - 💬 WhatsApp: [+91 99056 08257](https://wa.me/919905608257)
 - ✉️ Email: [pauldebashish115@gmail.com](mailto:pauldebashish115@gmail.com)
@@ -56,9 +57,9 @@ Add three **Featured Links** to your LinkedIn profile:
    - **Title**: `Debashish Paul | Senior Full-Stack Engineer & SaaS Architect Portfolio`
    - **Description**: `Interactive 3D scroll canvas portfolio showcasing enterprise web engineering, production SaaS applications, client case studies, and engineering services.`
 
-2. **Featured Link 2: DineFlow™ Platform & Interactive Sandbox**
+2. **Featured Link 2: DineFlow Platform & Interactive Sandbox**
    - **URL**: `https://www.debashishpaul.in/dineflow/`
-   - **Title**: `DineFlow™ — Zero-Commission QR Restaurant SaaS & Real-Time Kitchen KDS`
+   - **Title**: `DineFlow — Zero-Commission QR Restaurant SaaS & Real-Time Kitchen KDS`
    - **Description**: `Multi-tenant contactless dining OS with <50ms real-time kitchen sync, ESC/POS thermal receipt printing, and dynamic UPI table billing.`
 
 3. **Featured Link 3: Engineering Services**
@@ -79,6 +80,6 @@ Add three **Featured Links** to your LinkedIn profile:
 6. **Phone**: `+91 99056 08257`
 7. **Description**:
    ```text
-   Admirers Creation is the digital engineering practice led by Senior Full-Stack Engineer Debashish Paul (8+ years experience). We specialize in custom SaaS product architecture, high-converting web applications, and real-time platforms like DineFlow™ QR Restaurant OS.
+   Admirers Creation is the digital engineering practice led by Senior Full-Stack Engineer Debashish Paul (8+ years experience). We specialize in custom SaaS product architecture, high-converting web applications, and real-time platforms like DineFlow QR Restaurant OS.
    ```
 

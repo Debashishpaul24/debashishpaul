@@ -7,8 +7,8 @@ You don't need to do everything in one afternoon. Follow this bite-sized 14-day 
 ### Phase 1: High-Authority Profiles & Entity Links (Days 1–3)
 
 - [ ] **Day 1: GitHub Profile README**
-  - Follow [`05_AUTHORITY_PROFILES_AND_LOCAL_SEO.md`](05_AUTHORITY_PROFILES_AND_LOCAL_SEO.md) to create/update `github.com/DebashishPaul/DebashishPaul`.
-  - Links: `debashishpaul.in`, `/dineflow/`, `/services`.
+  - Follow [`05_AUTHORITY_PROFILES_AND_LOCAL_SEO.md`](05_AUTHORITY_PROFILES_AND_LOCAL_SEO.md) to create/update `github.com/Debashishpaul24/Debashishpaul24`.
+  - Links: `https://www.debashishpaul.in/`, `https://www.debashishpaul.in/dineflow/`, `https://www.debashishpaul.in/services`.
 - [ ] **Day 2: LinkedIn Featured Section & Experience**
   - Add the 3 featured cards on [linkedin.com/in/debashishpaul24/](https://www.linkedin.com/in/debashishpaul24/).
   - Add your website link into your primary LinkedIn bio/contact info.
@@ -53,8 +53,9 @@ You don't need to do everything in one afternoon. Follow this bite-sized 14-day 
   - Post the prepared script from [`04_REDDIT_COMMUNITY_LAUNCH_POSTS.md`](04_REDDIT_COMMUNITY_LAUNCH_POSTS.md).
 - [ ] **Day 13: Reddit `r/webdev` (Showoff Saturday)**
   - Share the architectural walkthrough focusing on the zero-framework real-time engine.
-- [ ] **Day 14: Google Search Console Link Audit**
-  - Open [Google Search Console](https://search.google.com/search-console).
-  - Request re-indexing of `https://www.debashishpaul.in/` and `https://www.debashishpaul.in/dineflow/`.
+- [ ] **Day 14: Bing Webmaster Tools, IndexNow & Google Search Console Indexing**
+  - Follow [`06_SEARCH_CONSOLE_BING_DOMAIN_RUNBOOK.md`](06_SEARCH_CONSOLE_BING_DOMAIN_RUNBOOK.md) after pushing changes live to Vercel.
+  - Verify `BingSiteAuth.xml` in [Bing Webmaster Tools](https://www.bing.com/webmasters), submit `sitemap.xml`, and run `.\scripts\submit-indexnow.ps1` (critical for ChatGPT Search).
+  - Open [Google Search Console](https://search.google.com/search-console) and request indexing for `/`, `/dineflow/`, `/dineflow/pitch-deck.html`, `/services`, `/projects`, `/about`, and `/llms.txt`.
   - Check the **Links** report in GSC over the following 2–4 weeks to monitor incoming referring domains.
 

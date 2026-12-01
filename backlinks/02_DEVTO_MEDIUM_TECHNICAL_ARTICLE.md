@@ -8,7 +8,7 @@
 
 Running a high-volume restaurant dining room is a masterclass in latency tolerance. If a table places an order for drinks or appetizers, and the kitchen printer or ticket board lags by even 30 seconds, chaos ensues: table turn times increase, food gets cold, and patrons grow frustrated.
 
-For the past several months, I set out to architect [DineFlow™](https://www.debashishpaul.in/dineflow/)—a production-grade, multi-tenant digital dining operating system designed to eliminate third-party aggregator commissions (15%–25%) while syncing table-side orders to the kitchen line in under **50 milliseconds**.
+For the past several months, I set out to architect [DineFlow](https://www.debashishpaul.in/dineflow/)—a production-grade, multi-tenant digital dining operating system designed to eliminate third-party aggregator commissions (15%–25%) while syncing table-side orders to the kitchen line in under **50 milliseconds**.
 
 Here is a technical teardown of the architectural decisions, low-latency sync strategies, and hardware integrations that make it tick—all built with **vanilla modern JavaScript, native browser APIs, and Supabase PostgreSQL**.
 
@@ -125,5 +125,5 @@ Because DineFlow supports multiple restaurant brands simultaneously from a singl
 ---
 
 ### About the Author
-**[Debashish Paul](https://www.debashishpaul.in/)** is a Senior Full-Stack Engineer, SaaS Architect & ServiceNow Professional (TCS, Ex-Wipro) and creator of **[DineFlow™](https://www.debashishpaul.in/dineflow/)**. Connect on [GitHub](https://github.com/DebashishPaul) or [LinkedIn](https://www.linkedin.com/in/debashishpaul24/).
+**[Debashish Paul](https://www.debashishpaul.in/)** is a Senior Full-Stack Engineer, SaaS Architect & ServiceNow Professional (TCS, Ex-Wipro) and creator of **[DineFlow](https://www.debashishpaul.in/dineflow/)**. Connect on [GitHub](https://github.com/Debashishpaul24) or [LinkedIn](https://www.linkedin.com/in/debashishpaul24/).
 

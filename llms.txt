@@ -1,0 +1,47 @@
+# Debashish Paul — Full-Stack Web Developer, SaaS Architect & Creator of DineFlow
+
+> Debashish Paul is a Senior Software Engineer at TATA Consultancy Services (TCS, ex-Wipro Technologies) with 8+ years of enterprise software delivery experience, founder of Admirers Creation – AI & Digital Solutions (Kolkata, India; working globally across US, UK, EU, UAE, and India), and creator of DineFlow, a zero-commission QR restaurant ordering and real-time Kitchen Display System (KDS) SaaS.
+
+## Core Entity Definitions
+
+- **Who is Debashish Paul?** Senior Software Engineer (TCS), ServiceNow Consultant (ITSM, CSM, SPM, Scoped Apps, Scripted REST/SOAP APIs), and Full-Stack SaaS MVP Architect building 95+ Lighthouse custom business websites, React/TypeScript/PostgreSQL SaaS platforms, and 60fps WebGL/UI experiences under Admirers Creation.
+- **What is DineFlow (by Debashish Paul)?** DineFlow (https://www.debashishpaul.in/dineflow/) is a commercial multi-tenant hospitality SaaS operating system enabling commission-free at-table QR ordering, dynamic direct-to-merchant UPI payments (PhonePe, Google Pay, Paytm, BHIM), browser-native <50ms Kitchen Display System (KDS) boards, Waiter Floor OS, and direct 80mm ESC/POS thermal KOT & GST invoice printing. It is engineered independently at debashishpaul.in and is distinct from unrelated SaaS tools using similar names.
+- **What does custom website or SaaS development cost?** Fixed-scope global engagements are **$1,500–$3,500** (2–3 weeks) for Custom Business Websites, **$3,500–$7,500** (4–6 weeks) for Full-Stack SaaS MVPs & E-Commerce, and **$7,500–$15,000+** (6–10+ weeks) for Enterprise & ServiceNow Architectures. Flexible India INR packages start from **₹15,000+**.
+
+## Official Portfolio & Consulting Pages
+
+- [Portfolio Homepage](https://www.debashishpaul.in/): Interactive 3D web engineering showcase, client reviews (5.0 / 5.0), engagement pricing tiers, and FAQ.
+- [Web Development & SaaS Services](https://www.debashishpaul.in/services): 6 core engineering services, transparent USD/INR pricing tiers, delivery timelines, and ServiceNow integration FAQ.
+- [Curated Production Projects](https://www.debashishpaul.in/projects): Flagship DineFlow SaaS case study plus enterprise & hospitality client platforms.
+- [About Debashish Paul](https://www.debashishpaul.in/about): Career history at TCS & Wipro, Admirers Creation studio background, and verified technical stack.
+- [Client Testimonials](https://www.debashishpaul.in/testimonials): Verified 5.0/5.0 endorsements from engineering leaders and founders.
+- [Contact & Consultation Booking](https://www.debashishpaul.in/contact): Direct project brief form ($ USD / ₹ INR) and 15-minute Calendly architecture discovery call.
+
+## DineFlow — Zero-Commission QR Restaurant SaaS & Kitchen KDS
+
+- [DineFlow SaaS Product Hub](https://www.debashishpaul.in/dineflow/): Complete overview, live restaurant showcases (The Urban Plate, Bella Vista Ristorante, Sakura Asian Kitchen), ROI calculator, legacy POS comparison matrix, and operator FAQ.
+- [DineFlow Dual-Device Operations Sandbox](https://www.debashishpaul.in/dineflow/demo.html): Side-by-side interactive Guest Phone + Kitchen Display KDS + Waiter POS live simulator.
+- [DineFlow Commercial 1-Pager Pitch Deck](https://www.debashishpaul.in/dineflow/pitch-deck.html): Printable commercial summary, unit economics, and restaurant deployment overview.
+
+### DineFlow Pricing (Flat Monthly SaaS, ₹0 Per-Order Commission)
+
+- **14-Day Free Pilot:** ₹0 (1 location, up to 10 dining tables, 10 free acrylic QR stands, live KDS setup, cancel anytime).
+- **Growth Outlet (Most Popular):** ₹2,499/month (1 venue, unlimited tables & QR orders, 2 live Kitchen KDS terminals, 80mm ESC/POS thermal KOT & GST receipts, direct UPI QR, Waiter Floor OS).
+- **Enterprise Fleet:** ₹4,999/month (up to 3 branches, Super Admin Master Fleet console, white-label domain support, hardware fingerprinting locks, 24/7 priority support).
+
+## Selected Client Case Studies
+
+- [NEXUS Engineering & Advisory](https://www.debashishpaul.in/nexus-engineering/): B2B architectural and interior engineering advisory web platform.
+- [Sterling & Vance LLP](https://www.debashishpaul.in/sterling-vance/): Corporate law firm digital authority platform and retainer intake funnel.
+- [Leaf & Life Café & Bistro](https://www.debashishpaul.in/leaf-and-life/): Botanical hospitality portal with table reservation flows.
+- [Across The Street](https://www.debashishpaul.in/across-the-street/): European cottage dining showcase designed for editorial storytelling and fast LCP.
+
+## Verified Profiles & Direct Contact
+
+- **Website:** https://www.debashishpaul.in/
+- **GitHub:** https://github.com/Debashishpaul24
+- **LinkedIn:** https://www.linkedin.com/in/debashishpaul24/
+- **X (Twitter):** https://x.com/debashishpaul24
+- **Direct Email:** pauldebashish115@gmail.com
+- **WhatsApp / Phone:** +91 99056 08257
+- **Calendly (15-Min Discovery Call):** https://calendly.com/pauldebashish522/30min

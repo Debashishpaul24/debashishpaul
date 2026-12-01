@@ -4,4 +4,39 @@ Disallow: /*-demo.html
 Disallow: /dineflow-v2/
 Disallow: /scratch/
 
+# Explicitly allow AI search, retrieval & assistant crawlers
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /dineflow-v2/
+Disallow: /scratch/
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+Disallow: /dineflow-v2/
+Disallow: /scratch/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /dineflow-v2/
+Disallow: /scratch/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /dineflow-v2/
+Disallow: /scratch/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /dineflow-v2/
+Disallow: /scratch/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /dineflow-v2/
+Disallow: /scratch/
+
+# AI Summary: https://www.debashishpaul.in/llms.txt
 Sitemap: https://www.debashishpaul.in/sitemap.xml
