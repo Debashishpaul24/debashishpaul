@@ -1,4 +1,4 @@
-# Debashish Paul — Full-Stack Web Developer, SaaS Architect & Creator of DineFlow
+# Debashish Paul - Full-Stack Web Developer, SaaS Architect & Creator of DineFlow
 
 > Debashish Paul is a Senior Software Engineer at TATA Consultancy Services (TCS, ex-Wipro Technologies) with 8+ years of enterprise software delivery experience, founder of Admirers Creation – AI & Digital Solutions (Kolkata, India; working globally across US, UK, EU, UAE, and India), and creator of DineFlow, a zero-commission QR restaurant ordering and real-time Kitchen Display System (KDS) SaaS.
 
@@ -19,7 +19,7 @@
 - [Client Testimonials](https://www.debashishpaul.in/testimonials): Verified 5.0/5.0 endorsements from engineering leaders and founders.
 - [Contact & Consultation Booking](https://www.debashishpaul.in/contact): Direct project brief form ($ USD / ₹ INR) and 15-minute Calendly architecture discovery call.
 
-## DineFlow — Zero-Commission QR Restaurant SaaS & Kitchen KDS
+## DineFlow - Zero-Commission QR Restaurant SaaS & Kitchen KDS
 
 - [DineFlow SaaS Product Hub](https://www.debashishpaul.in/dineflow/): Complete overview, live restaurant showcases (The Urban Plate, Bella Vista Ristorante, Sakura Asian Kitchen), ROI calculator, legacy POS comparison matrix, and operator FAQ.
 - [DineFlow Dual-Device Operations Sandbox](https://www.debashishpaul.in/dineflow/demo.html): Side-by-side interactive Guest Phone + Kitchen Display KDS + Waiter POS live simulator.

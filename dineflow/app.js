@@ -1243,7 +1243,7 @@
   // 00. INTERACTIVE PLATFORM SHOWCASE HUB VIEW (#/hub)
   // ------------------------------------------------------------------------------
   function renderShowcaseHubView(container) {
-    document.title = 'DineFlow — QR Restaurant Ordering & Real-Time Kitchen KDS';
+    document.title = 'DineFlow - QR Restaurant Ordering & Real-Time Kitchen KDS';
 
     container.innerHTML = `
       <header class="df-topbar df-hub-topbar">
@@ -1281,7 +1281,7 @@
             <span>Zero-Commission Hospitality SaaS Platform</span>
           </div>
           <h1 class="df-hub-headline">
-            DineFlow — Zero-Commission QR Restaurant Ordering &amp; Real-Time Kitchen KDS
+            DineFlow - Zero-Commission QR Restaurant Ordering &amp; Real-Time Kitchen KDS
           </h1>
           <p class="df-hub-subtext">
             Engineered by <a href="../" style="color: var(--brand-primary); font-weight: 700; text-decoration: none;">Debashish Paul</a>. 
@@ -1511,7 +1511,7 @@
             </div>
             <h2 class="df-pricing-title">Transparent Pricing Built for High-Margin Dining</h2>
             <p class="df-pricing-subtitle">
-              Keep 100% of every table bill with direct UPI settlements—zero per-order fees, zero proprietary hardware lock-in, and fast browser onboarding.
+              Keep 100% of every table bill with direct UPI settlements - zero per-order fees, zero proprietary hardware lock-in, and fast browser onboarding.
             </p>
           </div>
 
@@ -1738,7 +1738,7 @@
                 </svg>
               </summary>
               <div class="df-faq-answer">
-                <p>Yes. DineFlow generates itemized <strong>GST tax invoices</strong> (CGST/SGST breakdown) alongside dynamic merchant VPA UPI QR codes compatible with <strong>PhonePe, Google Pay, Paytm, and BHIM</strong>—printable directly over WebUSB or Bluetooth to standard 80mm ESC/POS thermal receipt printers.</p>
+                <p>Yes. DineFlow generates itemized <strong>GST tax invoices</strong> (CGST/SGST breakdown) alongside dynamic merchant VPA UPI QR codes compatible with <strong>PhonePe, Google Pay, Paytm, and BHIM</strong> - printable directly over WebUSB or Bluetooth to standard 80mm ESC/POS thermal receipt printers.</p>
               </div>
             </details>
           </div>
@@ -5032,7 +5032,7 @@
 
       if (occupiedTables.length > 0 && tablesWithPendingBills.length === occupiedTables.length) {
         SoundFX.chime('alert');
-        showToast('Payment pending — settle bill to clear table', '💳');
+        showToast('Payment pending - settle bill to clear table', '💳');
         return;
       }
 
@@ -5215,7 +5215,7 @@
                 <button class="df-pill-btn btn-view-tent" data-id="${table.id}" title="Print QR Stand Tent">
                   🖨️ Print Tent
                 </button>
-                <button class="df-pill-btn btn-toggle-table ${table.status === 'occupied' ? 'danger' : ''}" data-id="${table.id}" title="${table.status === 'occupied' ? (isBillPending ? 'Payment pending — settle bill to clear table' : 'Click to Clear Table (Mark Available)') : 'Click to Seat Guests (Mark Occupied)'}">
+                <button class="df-pill-btn btn-toggle-table ${table.status === 'occupied' ? 'danger' : ''}" data-id="${table.id}" title="${table.status === 'occupied' ? (isBillPending ? 'Payment pending - settle bill to clear table' : 'Click to Clear Table (Mark Available)') : 'Click to Seat Guests (Mark Occupied)'}">
                   ${table.status === 'occupied' ? '🧹 Clear' : '🪑 Seat'}
                 </button>
                 <a href="${tableUrl}" target="_blank" class="df-pill-btn primary btn-test-link" title="Test Customer Experience">
@@ -5266,7 +5266,7 @@
 
             if (hasPendingBill || hasUnpaidOrders) {
               SoundFX.chime('alert');
-              showToast('Payment pending — settle bill to clear table', '💳');
+              showToast('Payment pending - settle bill to clear table', '💳');
               return;
             }
 
@@ -5334,7 +5334,7 @@
 
       if (occupiedTables.length > 0 && tablesWithPendingBills.length === occupiedTables.length) {
         SoundFX.chime('alert');
-        showToast('Payment pending — settle bill to clear table', '💳');
+        showToast('Payment pending - settle bill to clear table', '💳');
         return;
       }
 
@@ -9097,10 +9097,10 @@
                               </div>
                             </td>
                             <td style="white-space: nowrap; font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);">
-                              ${l.orderId || '—'}
+                              ${l.orderId || '-'}
                             </td>
                             <td style="white-space: nowrap; font-weight: 700; font-size: 0.82rem; color: ${l.amount ? '#fff' : 'var(--text-dim)'};">
-                              ${l.amount ? '₹' + l.amount.toLocaleString('en-IN') : '—'}
+                              ${l.amount ? '₹' + l.amount.toLocaleString('en-IN') : '-'}
                             </td>
                             <td style="white-space: nowrap;">
                               <span class="df-sec-flag ${flagClass}">${l.securityFlag || '✓ Verified'}</span>
@@ -9506,10 +9506,10 @@
                     </div>
                   </td>
                   <td style="white-space: nowrap; font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);">
-                    ${l.orderId || '—'}
+                    ${l.orderId || '-'}
                   </td>
                   <td style="white-space: nowrap; font-weight: 700; font-size: 0.82rem; color: ${l.amount ? '#fff' : 'var(--text-dim)'};">
-                    ${l.amount ? '₹' + l.amount.toLocaleString('en-IN') : '—'}
+                    ${l.amount ? '₹' + l.amount.toLocaleString('en-IN') : '-'}
                   </td>
                   <td style="white-space: nowrap;">
                     <span class="df-sec-flag ${flagClass}">${l.securityFlag || '✓ Verified'}</span>
