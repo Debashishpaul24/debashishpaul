@@ -19,3 +19,8 @@ Follow these standards across all pages, components, and edits in this portfolio
 ## 4. Flag Potential Redundancy or Conflicts Proactively
 - Before adding or when spotting existing sections that appear repetitive, visually cluttered, or conversion-conflicting (duplicate summary blocks, overlapping CTAs, or mixed-currency text), inform the user clearly with exact file references and options rather than silently leaving conflicts behind or removing content without confirmation.
 
+## 5. Mandatory Responsive Verification & Fixes on Every UI Change
+- Whenever any element, component, or section is added, modified, or updated, explicitly verify and fix its responsiveness across **desktop (`1440px`)**, **tablet (`768px`)**, and **mobile (`360px`–`375px`)** viewports before finishing.
+- Confirm zero horizontal overflow (`document.documentElement.scrollWidth <= window.innerWidth`), no clipped or overlapping text, crisp button/pill sizing (single-line or cleanly stacked full-width on narrow screens), balanced grid/card heights, and inspect updated screenshots directly.
+
+
