@@ -24,8 +24,8 @@ Follow these standards across all pages, components, and edits in this portfolio
 - Whenever any element, component, or section is added, modified, or updated, explicitly verify and fix its responsiveness across **desktop (`1440px`)**, **tablet (`768px`)**, and **mobile (`360px`–`375px`)** viewports before finishing.
 - Confirm zero horizontal overflow (`document.documentElement.scrollWidth <= window.innerWidth`), no clipped or overlapping text, crisp button/pill sizing (single-line or cleanly stacked full-width on narrow screens), balanced grid/card heights, and inspect updated screenshots directly.
 
-## 6. Autonomy Threshold: Auto-Proceed on Small Tasks, Ask Only for Critical Changes
-- **Proceed automatically without asking permission** for small/routine items: typo fixes, spacing/alignment/responsive adjustments, broken-link fixes, JSON-LD/DOM sync, unused CSS/code cleanup, SEO meta polish, and running local verification checks.
-- **Ask permission first** only for serious, destructive, or high-impact actions: changing prices/tiers/offers, removing entire primary sections/pages or core functionality, changing overall brand/service positioning, or pushing changes to Git/production unless explicitly requested.
+## 6. Autonomy Threshold & Git Push Policy
+- **Proceed automatically (including commit & `git push` once verified)** for small, low-risk changes—unless the user says not to push: typo fixes, spacing/alignment/responsive adjustments, broken-link fixes, JSON-LD/DOM sync, unused CSS/code cleanup, SEO meta polish, rule updates, and small bug fixes.
+- **Ask permission first (both before applying and before pushing)** for serious, destructive, or high-impact changes: changing prices/tiers/offers, deleting primary sections/pages or core functionality, changing brand/service positioning, or building major new features.
 
 
