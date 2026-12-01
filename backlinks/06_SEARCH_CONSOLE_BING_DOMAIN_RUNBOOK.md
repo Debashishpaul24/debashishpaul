@@ -20,7 +20,7 @@ Confirm every URL—including `/llms.txt`, `/robots.txt`, `/sitemap.xml`, `/Bing
 
 1. Open [Bing Webmaster Tools](https://www.bing.com/webmasters) and sign in with your Microsoft account.
 2. Add property **`https://www.debashishpaul.in/`** (or import directly from Google Search Console).
-3. If prompted for XML verification, your file [`BingSiteAuth.xml`](../BingSiteAuth.xml) (`5CCD5BB2963505D3F52AF4A7986167DF`) is already at site root: `https://www.debashishpaul.in/BingSiteAuth.xml`.
+3. If prompted for XML verification, your file [`BingSiteAuth.xml`](../BingSiteAuth.xml) (`D04BEDA371CB058474710602E0E069CD`) is already at site root: `https://www.debashishpaul.in/BingSiteAuth.xml`.
 4. Under **Sitemaps**, submit:
    - `https://www.debashishpaul.in/sitemap.xml`
 5. Submit all URLs immediately via **IndexNow** using the pre-generated key [`7a9f3e2c8b414d609a5c1f82e4d7093b.txt`](../7a9f3e2c8b414d609a5c1f82e4d7093b.txt):
