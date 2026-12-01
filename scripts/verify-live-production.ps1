@@ -9,6 +9,8 @@ $base = "https://www.debashishpaul.in"
 $targets = @(
   "/",
   "/services",
+  "/servicenow-consultant",
+  "/website-development-india",
   "/projects",
   "/about",
   "/testimonials",

@@ -520,7 +520,7 @@
             "name": "How much does custom website development or a SaaS MVP cost with Debashish Paul?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Global project tiers start at $1,500–$3,500 for custom business websites and starter platforms, $3,500–$7,500 for full-stack SaaS MVPs and e-commerce builds, and $7,500–$15,000+ for multi-tenant enterprise architectures and ServiceNow integrations. Flexible India INR project packages starting from ₹15,000+ are also available."
+              "text": "Fixed-scope engagement pricing depends on your project complexity and region. Use the $ USD Global / ₹ INR India currency toggle in the pricing tiers above for transparent packages, timelines, and deliverables, or explore regional INR packages on the India Website Development page."
             }
           },
           {
@@ -596,7 +596,7 @@
   <noscript><link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet"></noscript>
 
   <link rel="alternate" type="text/plain" title="LLM Context Summary" href="/llms.txt">
-  <link rel="stylesheet" href="style.css?v=93">
+  <link rel="stylesheet" href="style.css?v=94">
   <noscript><style>#loader, #canvas-container { display: none !important; }</style></noscript>
 </head>
 
@@ -1676,7 +1676,7 @@
                 </div>
               </div>
 
-              <!-- Engagement Pricing Tiers & Timelines (Point 11) -->
+              <!-- Engagement Pricing Tiers & Timelines (Point 11 + Geo Currency Switcher) -->
               <div class="engagement-tiers-block" id="services-pricing">
                 <div class="tiers-header">
                   <div class="badge-tag">
@@ -1684,10 +1684,22 @@
                   </div>
                   <h3 class="tiers-title">Engagement Tiers for Websites, SaaS MVPs &amp; Enterprise Systems</h3>
                   <p class="tiers-subtitle">Fixed-scope milestones with weekly staging previews across US, UK, EU, UAE, and India timezones.</p>
+                  <div class="tiers-currency-switcher" role="group" aria-label="Pricing Currency Switcher">
+                    <button type="button" class="tiers-curr-btn active" id="tiers-btn-usd" data-curr="USD">$ USD Global</button>
+                    <button type="button" class="tiers-curr-btn" id="tiers-btn-inr" data-curr="INR">&#8377; INR India</button>
+                  </div>
                 </div>
 
                 <div class="tiers-grid">
-                  <article class="tier-card glass-card">
+                  <article class="tier-card glass-card"
+                    data-usd-title="Custom Business Website"
+                    data-inr-title="5-Page Business Website"
+                    data-usd-price="$1,500 &ndash; $3,500"
+                    data-inr-price="&#8377;4,999"
+                    data-usd-time="Timeline: 2 &ndash; 3 Weeks"
+                    data-inr-time="Up to 5 Pages &bull; 3 &ndash; 5 Days"
+                    data-usd-list="Custom responsive UI/UX tailored to your brand|Conversion funnel, lead capture &amp; calendar booking|Technical SEO, Schema.org JSON-LD &amp; 95+ Lighthouse|Mobile-first layout &amp; analytics tracking"
+                    data-inr-list="Responsive on all devices (Mobile, Tablet &amp; Desktop)|WhatsApp Business chat &amp; inquiry integration|Google Map embed &amp; location pin|Lead form, SSL &amp; clean Google-ready SEO">
                     <div>
                       <span class="tier-badge">Launch Tier</span>
                       <h4 class="tier-name">Custom Business Website</h4>
@@ -1700,12 +1712,18 @@
                         <li><span class="check-icon">&#10003;</span> Mobile-first layout &amp; analytics tracking</li>
                       </ul>
                     </div>
-                    <button type="button" class="tier-cta-btn btn-service-inquire" data-service="New Website Development" data-budget="$1,500 - $3,500 (Starter / MVP)">
+                    <button type="button" class="tier-cta-btn btn-service-inquire" data-service="New Website Development" data-usd-budget="$1,500 - $3,500 (Starter / MVP)" data-inr-budget="&#8377;4,999 (5-Page Business Starter)" data-budget="$1,500 - $3,500 (Starter / MVP)">
                       Request Launch Scope &rarr;
                     </button>
                   </article>
 
-                  <article class="tier-card tier-card-featured glass-card">
+                  <article class="tier-card tier-card-featured glass-card"
+                    data-usd-title="Full-Stack SaaS MVP / E-Commerce"
+                    data-inr-title="Dynamic / Booking / E-Commerce"
+                    data-usd-price="$3,500 &ndash; $7,500"
+                    data-inr-price="&#8377;14,999 &ndash; &#8377;29,999"
+                    data-usd-time="Timeline: 4 &ndash; 6 Weeks"
+                    data-inr-time="6&ndash;12 Pages &bull; 7 &ndash; 14 Days">
                     <div>
                       <span class="tier-badge tier-badge-featured">Most Popular</span>
                       <h4 class="tier-name">Full-Stack SaaS MVP / E-Commerce</h4>
@@ -1718,12 +1736,18 @@
                         <li><span class="check-icon">&#10003;</span> Weekly sprint previews &amp; zero-downtime launch</li>
                       </ul>
                     </div>
-                    <button type="button" class="tier-cta-btn tier-cta-featured btn-service-inquire" data-service="SaaS Product Architecture &amp; MVPs" data-budget="$3,500 - $7,500 (Full-Stack / E-commerce)">
+                    <button type="button" class="tier-cta-btn tier-cta-featured btn-service-inquire" data-service="SaaS Product Architecture &amp; MVPs" data-usd-budget="$3,500 - $7,500 (Full-Stack / E-commerce)" data-inr-budget="&#8377;15,000&#8211;&#8377;30,000" data-budget="$3,500 - $7,500 (Full-Stack / E-commerce)">
                       Scope Your SaaS MVP &rarr;
                     </button>
                   </article>
 
-                  <article class="tier-card glass-card">
+                  <article class="tier-card glass-card"
+                    data-usd-title="Enterprise &amp; ServiceNow Architecture"
+                    data-inr-title="Custom SaaS / Enterprise Platform"
+                    data-usd-price="$7,500 &ndash; $15,000+"
+                    data-inr-price="&#8377;30,000 &ndash; &#8377;50,000+"
+                    data-usd-time="Timeline: 6 &ndash; 10+ Weeks"
+                    data-inr-time="Timeline: 3 &ndash; 6+ Weeks">
                     <div>
                       <span class="tier-badge">Enterprise Scale</span>
                       <h4 class="tier-name">Enterprise &amp; ServiceNow Architecture</h4>
@@ -1736,17 +1760,24 @@
                         <li><span class="check-icon">&#10003;</span> Dedicated senior engineering partner support</li>
                       </ul>
                     </div>
-                    <button type="button" class="tier-cta-btn btn-service-inquire" data-service="ServiceNow Platform Consultation" data-budget="$7,500 - $15,000+ (Enterprise &amp; AI)">
+                    <button type="button" class="tier-cta-btn btn-service-inquire" data-service="ServiceNow Platform Consultation" data-usd-budget="$7,500 - $15,000+ (Enterprise &amp; AI)" data-inr-budget="&#8377;30,000&#8211;&#8377;50,000" data-budget="$7,500 - $15,000+ (Enterprise &amp; AI)">
                       Book Executive Call &rarr;
                     </button>
                   </article>
                 </div>
 
                 <div class="services-inr-note glass-card">
-                  <span><strong>India &amp; Startup Packages:</strong> Flexible INR engagement tiers starting from <strong>&#8377;15,000+</strong> are available for domestic Indian businesses and early-stage teams.</span>
-                  <button type="button" class="inr-quick-btn btn-service-inquire" data-service="New Website Development" data-budget="&#8377;15,000&#8211;&#8377;30,000">
-                    Inquire in &#8377; INR &rarr;
-                  </button>
+                  <span><strong>India &amp; Global Fast-Track:</strong> Want a quick estimate or async review of your current site?</span>
+                  <div class="tiers-quick-actions">
+                    <a href="https://wa.me/919905608257?text=Hi%20Debashish%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20website%20or%20SaaS%20project." target="_blank" rel="noopener noreferrer" class="inr-quick-btn inr-whatsapp-btn">
+                      Chat on WhatsApp &#8599;
+                    </a>
+                    <button type="button" class="inr-quick-btn btn-service-inquire" data-service="Core Web Vitals &amp; SEO Audits" data-usd-budget="Flexible / Open for Discussion" data-inr-budget="Flexible / Open for Discussion">
+                      Free 5-Min Speed &amp; UX Audit &rarr;
+                    </button>
+                    <a href="/website-development-india" class="inr-quick-btn">India INR Plans &rarr;</a>
+                    <a href="/servicenow-consultant" class="inr-quick-btn">ServiceNow Hub &rarr;</a>
+                  </div>
                 </div>
               </div>
 
@@ -1762,7 +1793,7 @@
                 <div class="portfolio-faq-grid">
                   <details class="portfolio-faq-item glass-card" open>
                     <summary>How much does custom website development or a SaaS MVP cost with Debashish Paul?<span class="faq-plus">+</span></summary>
-                    <p class="faq-body">Global project tiers start at $1,500&ndash;$3,500 for custom business websites and starter platforms, $3,500&ndash;$7,500 for full-stack SaaS MVPs and e-commerce builds, and $7,500&ndash;$15,000+ for multi-tenant enterprise architectures and ServiceNow integrations. Flexible India INR project packages starting from &#8377;15,000+ are also available.</p>
+                    <p class="faq-body">Fixed-scope engagement pricing depends on your project complexity and region. Use the $ USD Global / &#8377; INR India currency toggle in the pricing tiers above for transparent packages, timelines, and deliverables, or explore regional INR packages on the <a href="website-development-india" style="color:#f59e0b;font-weight:600;text-decoration:none;">India Website Development</a> page.</p>
                   </details>
 
                   <details class="portfolio-faq-item glass-card">
@@ -2217,7 +2248,7 @@
     </button>
 
     <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
-    <script src="main.js?v=54"></script>
+    <script src="main.js?v=56"></script>
 </body>
 
 </html>

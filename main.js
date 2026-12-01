@@ -88,36 +88,54 @@
     });
   }
 
-  // Stream remaining frames asynchronously without blocking the main thread
+  // Analytics Conversion Helper (GA4 G-RQEHBYXQBG)
+  function trackEvent(eventName, params) {
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, params || {});
+      }
+    } catch (_) {}
+  }
+
+  // Stream remaining frames asynchronously without saturating slow mobile/metered connections
   function loadRemainingFrames(startIndex) {
-    const batchSize = 6;
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (conn && (conn.saveData || conn.effectiveType === 'slow-2g' || conn.effectiveType === '2g')) {
+      return;
+    }
+
+    const isLightweight = window.innerWidth <= 768 || (conn && conn.effectiveType === '3g');
+    const stride = isLightweight ? 2 : 1;
+    const batchSize = isLightweight ? 4 : 6;
     let nextIndex = startIndex;
 
     function loadNextBatch() {
       if (nextIndex >= CONFIG.frameCount) return;
 
-      const endIndex = Math.min(nextIndex + batchSize, CONFIG.frameCount);
-      for (let i = nextIndex; i < endIndex; i++) {
-        if (!images[i]) {
+      let loadedInBatch = 0;
+      while (nextIndex < CONFIG.frameCount && loadedInBatch < batchSize) {
+        const idx = nextIndex;
+        nextIndex += stride;
+        if (!images[idx]) {
           const img = new Image();
           img.decoding = 'async';
-          img.src = getFramePath(i);
+          img.src = getFramePath(idx);
           img.onload = () => {
-            images[i] = img;
+            images[idx] = img;
             loadedCount++;
           };
           img.onerror = () => {
             loadedCount++;
           };
+          loadedInBatch++;
         }
       }
 
-      nextIndex = endIndex;
       if (nextIndex < CONFIG.frameCount) {
         if ('requestIdleCallback' in window) {
-          requestIdleCallback(loadNextBatch, { timeout: 100 });
+          requestIdleCallback(loadNextBatch, { timeout: 120 });
         } else {
-          setTimeout(loadNextBatch, 30);
+          setTimeout(loadNextBatch, 35);
         }
       }
     }
@@ -389,7 +407,14 @@
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         const serviceVal = btn.getAttribute('data-service');
-        const budgetVal = btn.getAttribute('data-budget');
+        const activeTierCurr = document.getElementById('tiers-btn-inr')?.classList.contains('active') ? 'INR' : 'USD';
+        const budgetVal = btn.getAttribute(activeTierCurr === 'INR' ? 'data-inr-budget' : 'data-usd-budget') || btn.getAttribute('data-budget');
+        trackEvent('select_pricing_tier', {
+          event_category: 'engagement',
+          service: serviceVal || 'General',
+          budget: budgetVal || 'Custom',
+          currency: activeTierCurr
+        });
         const select = document.getElementById('lead-service');
         if (select && serviceVal) {
           for (let i = 0; i < select.options.length; i++) {
@@ -566,6 +591,31 @@
       }
     }
 
+    function completeFormSuccess(submittedName, submittedService, submittedBudget) {
+      if (!isSubmitting) return;
+      const waText = encodeURIComponent(`Hi Debashish! I just submitted a project inquiry (${submittedService}) as ${submittedName}. Would love to discuss next steps.`);
+      const successMessageHtml = `
+        <div class="feedback-success-card">
+          <div class="feedback-title">Your request is received and added to my priority queue.</div>
+          <p class="feedback-desc">Thank you, ${submittedName.replace(/[<>&"]/g, '')}! I'll review your scope and reply within 24 hours. Need an instant reply? <a href="https://wa.me/919905608257?text=${waText}" target="_blank" rel="noopener noreferrer" style="color:#4ade80;font-weight:700;text-decoration:underline;">Message on WhatsApp &nearr;</a></p>
+        </div>
+      `;
+      trackEvent('generate_lead', {
+        event_category: 'contact',
+        service: submittedService,
+        budget: submittedBudget,
+        currency: document.getElementById('curr-btn-inr')?.classList.contains('active') ? 'INR' : 'USD'
+      });
+      showFeedback(successMessageHtml, 'success', true);
+      form.reset();
+      resetFormVisualState();
+      submitBtn.classList.remove('loading');
+      submitBtn.disabled = false;
+      isSubmitting = false;
+    }
+
+    let pendingLeadMeta = { name: 'there', service: 'Project Inquiry', budget: 'Custom' };
+
     form.addEventListener('submit', (e) => {
       const name = (form.name.value || '').trim();
       const email = (form.email.value || '').trim();
@@ -587,55 +637,35 @@
         return;
       }
 
-      if (!rawPhone || phoneDigits.length < 7) {
+      // Phone is optional in form UI; only validate minimum digits if visitor entered a phone number
+      if (rawPhone.length > 0 && phoneDigits.length < 7) {
         e.preventDefault();
         form.phone.classList.add('is-invalid');
-        showFeedback('Please provide a valid Phone / WhatsApp number with country code.', 'error');
+        showFeedback('Please enter a valid Phone / WhatsApp number with country code, or leave it blank.', 'error');
         form.phone.focus();
         return;
       }
+
+      pendingLeadMeta = {
+        name,
+        service: document.getElementById('lead-service')?.value || 'Project Inquiry',
+        budget: document.getElementById('lead-budget')?.value || 'Custom'
+      };
 
       isSubmitting = true;
       submitBtn.classList.add('loading');
       submitBtn.disabled = true;
       feedback.style.display = 'none';
 
-      const successMessageHtml = `
-        <div class="feedback-success-card">
-          <div class="feedback-title">Your message has been securely delivered and added to my workflow.</div>
-          <p class="feedback-desc">Thank you for reaching out. I'll review your request and get back to you within 24-48 hours.</p>
-        </div>
-      `;
-
       // Fallback timer ensures user feedback even if iframe load event is suppressed
       setTimeout(() => {
-        if (isSubmitting) {
-          showFeedback(successMessageHtml, 'success', true);
-          form.reset();
-          resetFormVisualState();
-          submitBtn.classList.remove('loading');
-          submitBtn.disabled = false;
-          isSubmitting = false;
-        }
+        completeFormSuccess(pendingLeadMeta.name, pendingLeadMeta.service, pendingLeadMeta.budget);
       }, 1400);
     });
 
     if (iframe) {
       iframe.addEventListener('load', () => {
-        if (isSubmitting) {
-          const successMessageHtml = `
-            <div class="feedback-success-card">
-              <div class="feedback-title">Your message has been securely delivered and added to my workflow.</div>
-              <p class="feedback-desc">Thank you for reaching out. I'll review your request and get back to you within 24-48 hours.</p>
-            </div>
-          `;
-          showFeedback(successMessageHtml, 'success', true);
-          form.reset();
-          resetFormVisualState();
-          submitBtn.classList.remove('loading');
-          submitBtn.disabled = false;
-          isSubmitting = false;
-        }
+        completeFormSuccess(pendingLeadMeta.name, pendingLeadMeta.service, pendingLeadMeta.budget);
       });
     }
 
@@ -651,13 +681,25 @@
     }
   }
 
-  // Calendly Event Scheduled Listener -> Notifies Google Apps Script for instant WhatsApp alert
+  // Calendly Event Scheduled Listener + WhatsApp/Calendly Outbound Conversion Tracking
   function initCalendlyBookingTracker() {
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href*="wa.me"], a[href*="calendly.com"]');
+      if (!link) return;
+      const href = link.getAttribute('href') || '';
+      if (href.includes('wa.me')) {
+        trackEvent('whatsapp_inquiry', { event_category: 'lead', link_text: (link.textContent || '').trim().slice(0, 60) });
+      } else if (href.includes('calendly.com')) {
+        trackEvent('book_discovery_call', { event_category: 'lead', link_text: (link.textContent || '').trim().slice(0, 60) });
+      }
+    });
+
     window.addEventListener('message', (e) => {
       if (e.data && e.data.event === 'calendly.event_scheduled') {
         const payload = e.data.payload || {};
         const eventUri = payload.event && payload.event.uri ? payload.event.uri : '';
         const inviteeUri = payload.invitee && payload.invitee.uri ? payload.invitee.uri : '';
+        trackEvent('calendly_scheduled', { event_category: 'conversion', event_label: eventUri });
 
         const formData = new FormData();
         formData.append('type', 'calendly_booking');
@@ -1117,11 +1159,11 @@
 
     const inrOptions = [
       { value: "Flexible / Open for Discussion", text: "Flexible / Open to Discuss on Call" },
-      { value: "Under ₹5,000", text: "Under ₹5,000" },
-      { value: "₹5,000–₹15,000", text: "₹5,000–₹15,000" },
-      { value: "₹15,000–₹30,000", text: "₹15,000–₹30,000" },
-      { value: "₹30,000–₹50,000", text: "₹30,000–₹50,000" },
-      { value: "₹50,000+", text: "₹50,000+" },
+      { value: "₹4,999 (5-Page Business Starter)", text: "₹4,999 (5 Pages + WhatsApp + Google Map)" },
+      { value: "₹5,000–₹14,999", text: "₹5,000–₹14,999 (Landing Page / Custom Setup)" },
+      { value: "₹15,000–₹30,000", text: "₹15,000–₹30,000 (Growth Website / Booking)" },
+      { value: "₹30,000–₹50,000", text: "₹30,000–₹50,000 (E-Commerce / SaaS MVP)" },
+      { value: "₹50,000+", text: "₹50,000+ (Enterprise / Custom Architecture)" },
       { value: "Not sure yet", text: "Not sure yet" }
     ];
 
@@ -1133,7 +1175,43 @@
       { value: "Flexible Hourly / Advisory", text: "Flexible Hourly / Retainer Advisory" }
     ];
 
+    function syncPricingCardsCurrency(curr) {
+      const tiersUsdBtn = document.getElementById('tiers-btn-usd');
+      const tiersInrBtn = document.getElementById('tiers-btn-inr');
+      const cards = document.querySelectorAll('#services-pricing .tier-card');
+      cards.forEach((card) => {
+        const titleEl = card.querySelector('.tier-name');
+        const priceEl = card.querySelector('.tier-price');
+        const timeEl = card.querySelector('.tier-timeline');
+        const listEl = card.querySelector('.tier-list');
+        const titleVal = card.getAttribute(curr === 'INR' ? 'data-inr-title' : 'data-usd-title');
+        const priceVal = card.getAttribute(curr === 'INR' ? 'data-inr-price' : 'data-usd-price');
+        const timeVal = card.getAttribute(curr === 'INR' ? 'data-inr-time' : 'data-usd-time');
+        const listVal = card.getAttribute(curr === 'INR' ? 'data-inr-list' : 'data-usd-list');
+        if (titleEl && titleVal) titleEl.textContent = titleVal;
+        if (priceEl && priceVal) priceEl.textContent = priceVal;
+        if (timeEl && timeVal) timeEl.textContent = timeVal;
+        if (listEl && listVal) {
+          listEl.innerHTML = '';
+          listVal.split('|').forEach((item) => {
+            const li = document.createElement('li');
+            const chk = document.createElement('span');
+            chk.className = 'check-icon';
+            chk.textContent = '\u2713';
+            li.appendChild(chk);
+            li.appendChild(document.createTextNode(' ' + item.trim()));
+            listEl.appendChild(li);
+          });
+        }
+      });
+      if (tiersUsdBtn && tiersInrBtn) {
+        tiersUsdBtn.classList.toggle('active', curr === 'USD');
+        tiersInrBtn.classList.toggle('active', curr === 'INR');
+      }
+    }
+
     function setCurrency(curr) {
+      syncPricingCardsCurrency(curr);
       if (curr === 'USD' && btnUsd.classList.contains('active')) return;
       if (curr === 'INR' && btnInr.classList.contains('active')) return;
 
@@ -1159,6 +1237,21 @@
 
     // Expose for external calls (e.g. phone country code detector)
     window.__setBudgetCurrency = setCurrency;
+
+    const tiersBtnUsd = document.getElementById('tiers-btn-usd');
+    const tiersBtnInr = document.getElementById('tiers-btn-inr');
+    if (tiersBtnUsd) {
+      tiersBtnUsd.addEventListener('click', () => {
+        setCurrency('USD');
+        if (typeof window.__setPhoneCountry === 'function') window.__setPhoneCountry(false);
+      });
+    }
+    if (tiersBtnInr) {
+      tiersBtnInr.addEventListener('click', () => {
+        setCurrency('INR');
+        if (typeof window.__setPhoneCountry === 'function') window.__setPhoneCountry(true);
+      });
+    }
 
     btnInr.addEventListener('click', () => {
       setCurrency('INR');

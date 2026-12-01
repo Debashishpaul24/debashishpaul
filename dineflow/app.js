@@ -1767,21 +1767,6 @@
           </div>
         </div>
 
-        <!-- Entity Definition Summary (Point 15) -->
-        <section class="df-entity-summary" id="entity-overview" aria-label="DineFlow Platform Overview">
-          <h2 class="df-entity-summary-title">What is DineFlow? (Quick Reference)</h2>
-          <div class="df-entity-summary-grid">
-            <article class="df-entity-card">
-              <h3>Platform Definition</h3>
-              <p><strong>DineFlow</strong> (<a href="https://www.debashishpaul.in/dineflow/">debashishpaul.in/dineflow/</a>) is a browser-based, zero-commission QR restaurant ordering SaaS and real-time <strong>&lt;50ms Kitchen Display System (KDS)</strong> engineered by <strong>Debashish Paul</strong> (Admirers Creation). Distinct from unrelated tools using similar names, it requires zero mobile app downloads and zero proprietary hardware lock-in.</p>
-            </article>
-            <article class="df-entity-card">
-              <h3>Core Capabilities &amp; Pricing</h3>
-              <p>Includes dynamic merchant VPA UPI payments (PhonePe, Google Pay, Paytm, BHIM), 80mm ESC/POS thermal KOT &amp; CGST/SGST receipts, and Waiter Floor OS. Flat licensing: <strong>₹0</strong> for a 14-Day Free Pilot (up to 10 tables + acrylic QR stands), <strong>₹2,499/month</strong> Growth Outlet, and <strong>₹4,999/month</strong> Enterprise Fleet.</p>
-            </article>
-          </div>
-        </section>
-
         <footer style="margin-top: 3.5rem; text-align: center; font-size: 0.82rem; color: var(--text-dim);">
           DineFlow &bull; Engineered with Vanilla JS, BroadcastChannel Real-Time Engine &amp; Luxury Glassmorphism by 
           <a href="../" style="color: var(--brand-primary); font-weight: 700; text-decoration: none;">Debashish Paul</a>

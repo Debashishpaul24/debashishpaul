@@ -5599,3 +5599,64 @@ body.mobile-drawer-open #back-to-top {
     padding: 0.72rem 0.75rem;
   }
 }
+
+.tiers-currency-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 1.1rem;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tiers-curr-btn {
+  background: transparent;
+  border: 0;
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.tiers-curr-btn.active {
+  background: var(--accent-gradient);
+  color: #07090e;
+  font-weight: 800;
+}
+
+.tiers-quick-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.inr-whatsapp-btn {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.38);
+  color: #a7f3d0;
+  text-decoration: none;
+}
+
+.inr-whatsapp-btn:hover {
+  background: rgba(16, 185, 129, 0.28);
+}
+
+@media (max-width: 640px) {
+  .tiers-quick-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .tiers-quick-actions .inr-quick-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

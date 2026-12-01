@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RQEHBYXQBG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RQEHBYXQBG');
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Web Development &amp; SaaS Architecture — Debashish Paul</title>
@@ -178,7 +185,7 @@
             "name": "How much does custom website development or a SaaS MVP cost with Debashish Paul?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Global project tiers start at $1,500–$3,500 for custom business websites and starter platforms, $3,500–$7,500 for full-stack SaaS MVPs and e-commerce builds, and $7,500–$15,000+ for multi-tenant enterprise architectures and ServiceNow integrations. Flexible India INR project packages starting from ₹15,000+ are also available."
+              "text": "Fixed-scope engagement pricing depends on your project complexity and region. Use the $ USD Global / ₹ INR India currency toggle in the pricing tiers above for transparent packages, timelines, and deliverables, or explore regional INR packages on the India Website Development page."
             }
           },
           {
@@ -592,9 +599,66 @@
       background: rgba(56, 189, 248, 0.06);
       border: 1px solid rgba(56, 189, 248, 0.2);
       border-radius: 12px;
-      padding: 0.85rem 1.1rem;
+      padding: 0.95rem 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.85rem;
     }
     .inr-note strong { color: #e2e8f0; }
+    .tiers-curr-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-bottom: 1.5rem;
+      padding: 0.3rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .tiers-curr-btn {
+      background: transparent;
+      border: 0;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+    }
+    .tiers-curr-btn.active {
+      background: var(--accent);
+      color: #030712;
+      font-weight: 800;
+    }
+    .quick-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .quick-action-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.14);
+      color: #e0f2fe;
+    }
+    .quick-action-pill.whatsapp {
+      border-color: rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.16);
+      color: #a7f3d0;
+    }
 
     /* FAQ Accordion */
     .faq-grid {
@@ -688,35 +752,9 @@
       font-size: 0.84rem;
       color: var(--text-muted);
     }
-    .entity-summary-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.15rem;
-      margin-top: 1.5rem;
-    }
-    .entity-summary-card {
-      background: rgba(56, 189, 248, 0.04);
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      border-radius: 14px;
-      padding: 1.25rem 1.35rem;
-    }
-    .entity-summary-card h3 {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: #38bdf8;
-      margin-bottom: 0.45rem;
-    }
-    .entity-summary-card p {
-      font-size: 0.88rem;
-      color: #cbd5e1;
-      line-height: 1.58;
-    }
-    .entity-summary-card a { color: var(--accent); text-decoration: none; font-weight: 600; }
-    .entity-summary-card a:hover { text-decoration: underline; }
     @media (max-width: 960px) {
       .tiers-grid { grid-template-columns: 1fr; }
       .faq-grid { grid-template-columns: 1fr; }
-      .entity-summary-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       body { padding: 1.5rem 1rem 3rem; }
@@ -929,8 +967,23 @@
       <h2 class="section-heading">Engagement Tiers &amp; Delivery Timelines</h2>
       <p class="section-sub">Clear fixed-scope packages designed for ambitious founders, growing businesses, and enterprise teams across the US, UK, EU, UAE, and India.</p>
 
+      <div class="tiers-curr-wrap" role="group" aria-label="Currency Switcher">
+        <button type="button" class="tiers-curr-btn active" id="svc-btn-usd" data-curr="USD">$ USD Global</button>
+        <button type="button" class="tiers-curr-btn" id="svc-btn-inr" data-curr="INR">&#8377; INR India</button>
+      </div>
+
       <div class="tiers-grid">
-        <article class="tier-card">
+        <article class="tier-card"
+          data-usd-title="Custom Business Website"
+          data-inr-title="5-Page Business Website"
+          data-usd-price="$1,500 &ndash; $3,500"
+          data-inr-price="&#8377;4,999"
+          data-usd-time="Typical Timeline: 2 &ndash; 3 Weeks"
+          data-inr-time="Up to 5 Pages &bull; 3 &ndash; 5 Days"
+          data-usd-list="Custom responsive UI/UX tailored to your brand|Conversion funnel, lead capture &amp; calendar booking|Technical SEO, Schema.org JSON-LD &amp; 95+ Lighthouse|Mobile-first layout &amp; analytics setup"
+          data-inr-list="Responsive on all devices (Mobile, Tablet &amp; Desktop)|WhatsApp Business chat &amp; inquiry integration|Google Map embed &amp; location pin|Lead inquiry form, SSL &amp; clean Google SEO"
+          data-usd-href="../contact?service=New+Website+Development&curr=USD"
+          data-inr-href="../contact?service=New+Website+Development&budget=%E2%82%B94%2C999+(5-Page+Business+Starter)&curr=INR">
           <div>
             <span class="tier-badge">Launch Tier</span>
             <h3 class="tier-name">Custom Business Website</h3>
@@ -943,10 +996,18 @@
               <li><span class="check">&#10003;</span> Mobile-first layout &amp; analytics setup</li>
             </ul>
           </div>
-          <a href="../#contact" class="tier-cta-btn">Request Launch Scope &rarr;</a>
+          <a href="../contact?service=New+Website+Development&curr=USD" class="tier-cta-btn">Request Launch Scope &rarr;</a>
         </article>
 
-        <article class="tier-card featured">
+        <article class="tier-card featured"
+          data-usd-title="Full-Stack SaaS MVP / E-Commerce"
+          data-inr-title="Dynamic / Booking / E-Commerce"
+          data-usd-price="$3,500 &ndash; $7,500"
+          data-inr-price="&#8377;14,999 &ndash; &#8377;29,999"
+          data-usd-time="Typical Timeline: 4 &ndash; 6 Weeks"
+          data-inr-time="6&ndash;12 Pages &bull; 7 &ndash; 14 Days"
+          data-usd-href="../contact?service=SaaS+Product+Architecture+%26+MVPs&curr=USD"
+          data-inr-href="../contact?service=High-Converting+Business+Platforms&budget=%E2%82%B915%2C000%E2%80%93%E2%82%B930%2C000&curr=INR">
           <div>
             <span class="tier-badge">Most Popular</span>
             <h3 class="tier-name">Full-Stack SaaS MVP / E-Commerce</h3>
@@ -959,10 +1020,18 @@
               <li><span class="check">&#10003;</span> Weekly staging sprints &amp; production launch</li>
             </ul>
           </div>
-          <a href="../#contact" class="tier-cta-btn">Scope Your SaaS MVP &rarr;</a>
+          <a href="../contact?service=SaaS+Product+Architecture+%26+MVPs&curr=USD" class="tier-cta-btn">Scope Your SaaS MVP &rarr;</a>
         </article>
 
-        <article class="tier-card">
+        <article class="tier-card"
+          data-usd-title="Enterprise &amp; ServiceNow Architecture"
+          data-inr-title="Custom SaaS / Enterprise Platform"
+          data-usd-price="$7,500 &ndash; $15,000+"
+          data-inr-price="&#8377;30,000 &ndash; &#8377;50,000+"
+          data-usd-time="Typical Timeline: 6 &ndash; 10+ Weeks"
+          data-inr-time="Typical Timeline: 3 &ndash; 6+ Weeks"
+          data-usd-href="../contact?service=ServiceNow+Platform+Consultation&curr=USD"
+          data-inr-href="../contact?service=SaaS+Product+Architecture+%26+MVPs&budget=%E2%82%B930%2C000%E2%80%93%E2%82%B950%2C000&curr=INR">
           <div>
             <span class="tier-badge">Enterprise Scale</span>
             <h3 class="tier-name">Enterprise &amp; ServiceNow Architecture</h3>
@@ -975,12 +1044,18 @@
               <li><span class="check">&#10003;</span> Dedicated senior engineering partner support</li>
             </ul>
           </div>
-          <a href="../#contact" class="tier-cta-btn">Book Executive Call &rarr;</a>
+          <a href="../contact?service=ServiceNow+Platform+Consultation&curr=USD" class="tier-cta-btn">Book Executive Call &rarr;</a>
         </article>
       </div>
 
       <div class="inr-note">
-        <strong>India &amp; Startup Packages:</strong> Flexible INR engagement tiers starting from <strong>&#8377;15,000+</strong> are available for domestic Indian businesses, local hospitality brands, and early-stage teams. <a href="../contact" style="color:#38bdf8;font-weight:600;text-decoration:none;">Discuss INR pricing &rarr;</a>
+        <span><strong>Specialized Hubs &amp; Fast-Track:</strong> Explore dedicated ServiceNow or India INR website packages, or chat directly.</span>
+        <div class="quick-pills-row">
+          <a href="https://wa.me/919905608257?text=Hi%20Debashish%2C%20I%20would%20like%20to%20discuss%20website%20or%20SaaS%20development." target="_blank" rel="noopener noreferrer" class="quick-action-pill whatsapp">WhatsApp Inquiry &#8599;</a>
+          <a href="../website-development-india" class="quick-action-pill">India INR Websites &rarr;</a>
+          <a href="../servicenow-consultant" class="quick-action-pill">ServiceNow Consulting &rarr;</a>
+          <a href="../contact?service=Core+Web+Vitals+%26+SEO+Audits" class="quick-action-pill">Free 5-Min UX Audit &rarr;</a>
+        </div>
       </div>
     </section>
 
@@ -993,7 +1068,7 @@
       <div class="faq-grid">
         <details class="faq-item" open>
           <summary>How much does custom website development or a SaaS MVP cost with Debashish Paul?<span class="faq-icon">+</span></summary>
-          <div class="faq-answer">Global project tiers start at $1,500&ndash;$3,500 for custom business websites and starter platforms, $3,500&ndash;$7,500 for full-stack SaaS MVPs and e-commerce builds, and $7,500&ndash;$15,000+ for multi-tenant enterprise architectures and ServiceNow integrations. Flexible India INR project packages starting from &#8377;15,000+ are also available.</div>
+          <div class="faq-answer">Fixed-scope engagement pricing depends on your project complexity and region. Use the $ USD Global / &#8377; INR India currency toggle in the pricing tiers above for transparent packages, timelines, and deliverables, or explore regional INR packages on the <a href="../website-development-india" style="color:var(--accent);font-weight:600;text-decoration:none;">India Website Development</a> page.</div>
         </details>
 
         <details class="faq-item">
@@ -1021,17 +1096,6 @@
           <div class="faq-answer">Yes. Clients across the US, UK, Canada, Europe, UAE, Singapore, and India collaborate directly with Debashish Paul with timezone overlap, async-first sprint visibility, and &lt;24h response times.</div>
         </details>
       </div>
-
-      <div class="entity-summary-grid" aria-label="Quick Entity Definitions">
-        <article class="entity-summary-card">
-          <h3>Who is Debashish Paul?</h3>
-          <p><strong>Debashish Paul</strong> is a Senior Software Engineer at <strong>TATA Consultancy Services (TCS)</strong> (Ex-Wipro) with 8+ years of experience, ServiceNow Consultant, and Full-Stack SaaS Architect founding <strong>Admirers Creation</strong> in Kolkata for clients worldwide.</p>
-        </article>
-        <article class="entity-summary-card">
-          <h3>What is DineFlow?</h3>
-          <p><strong>DineFlow</strong> (<a href="../dineflow/">debashishpaul.in/dineflow/</a>) is Debashish Paul's zero-commission QR restaurant ordering SaaS and <strong>&lt;50ms Kitchen Display System (KDS)</strong> with 80mm thermal KOT/GST printing and direct UPI billing, licensed from &#8377;0 (14-Day Pilot) and &#8377;2,499/mo.</p>
-        </article>
-      </div>
     </section>
 
     <!-- CTA Strip -->
@@ -1044,5 +1108,49 @@
       </div>
     </div>
   </div>
+  <script>
+    (function () {
+      var btnUsd = document.getElementById('svc-btn-usd');
+      var btnInr = document.getElementById('svc-btn-inr');
+      function setSvcCurrency(curr) {
+        document.querySelectorAll('#pricing .tier-card').forEach(function (card) {
+          var t = card.querySelector('.tier-name');
+          var p = card.querySelector('.tier-price');
+          var tm = card.querySelector('.tier-timeline');
+          var ul = card.querySelector('.tier-list');
+          var cta = card.querySelector('.tier-cta-btn');
+          var listVal = card.getAttribute(curr === 'INR' ? 'data-inr-list' : 'data-usd-list');
+          if (t) t.textContent = card.getAttribute(curr === 'INR' ? 'data-inr-title' : 'data-usd-title');
+          if (p) p.textContent = card.getAttribute(curr === 'INR' ? 'data-inr-price' : 'data-usd-price');
+          if (tm) tm.textContent = card.getAttribute(curr === 'INR' ? 'data-inr-time' : 'data-usd-time');
+          if (ul && listVal) {
+            ul.innerHTML = '';
+            listVal.split('|').forEach(function (item) {
+              var li = document.createElement('li');
+              var chk = document.createElement('span');
+              chk.className = 'check';
+              chk.textContent = '\u2713';
+              li.appendChild(chk);
+              li.appendChild(document.createTextNode(' ' + item.trim()));
+              ul.appendChild(li);
+            });
+          }
+          if (cta) cta.href = card.getAttribute(curr === 'INR' ? 'data-inr-href' : 'data-usd-href');
+        });
+        if (btnUsd && btnInr) {
+          btnUsd.classList.toggle('active', curr === 'USD');
+          btnInr.classList.toggle('active', curr === 'INR');
+        }
+      }
+      if (btnUsd) btnUsd.addEventListener('click', function () { setSvcCurrency('USD'); });
+      if (btnInr) btnInr.addEventListener('click', function () { setSvcCurrency('INR'); });
+
+      var tz = '';
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+      if (tz.indexOf('Kolkata') !== -1 || tz.indexOf('Calcutta') !== -1 || new Date().getTimezoneOffset() === -330) {
+        setSvcCurrency('INR');
+      }
+    })();
+  </script>
 </body>
 </html>

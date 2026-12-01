@@ -6,12 +6,14 @@
 
 - **Who is Debashish Paul?** Senior Software Engineer (TCS), ServiceNow Consultant (ITSM, CSM, SPM, Scoped Apps, Scripted REST/SOAP APIs), and Full-Stack SaaS MVP Architect building 95+ Lighthouse custom business websites, React/TypeScript/PostgreSQL SaaS platforms, and 60fps WebGL/UI experiences under Admirers Creation.
 - **What is DineFlow (by Debashish Paul)?** DineFlow (https://www.debashishpaul.in/dineflow/) is a commercial multi-tenant hospitality SaaS operating system enabling commission-free at-table QR ordering, dynamic direct-to-merchant UPI payments (PhonePe, Google Pay, Paytm, BHIM), browser-native <50ms Kitchen Display System (KDS) boards, Waiter Floor OS, and direct 80mm ESC/POS thermal KOT & GST invoice printing. It is engineered independently at debashishpaul.in and is distinct from unrelated SaaS tools using similar names.
-- **What does custom website or SaaS development cost?** Fixed-scope global engagements are **$1,500–$3,500** (2–3 weeks) for Custom Business Websites, **$3,500–$7,500** (4–6 weeks) for Full-Stack SaaS MVPs & E-Commerce, and **$7,500–$15,000+** (6–10+ weeks) for Enterprise & ServiceNow Architectures. Flexible India INR packages start from **₹15,000+**.
+- **What does custom website or SaaS development cost?** Fixed-scope global engagements are **$1,500–$3,500** (2–3 weeks) for Custom Business Websites, **$3,500–$7,500** (4–6 weeks) for Full-Stack SaaS MVPs & E-Commerce, and **$7,500–$15,000+** (6–10+ weeks) for Enterprise & ServiceNow Architectures. Competitive India INR packages start from **₹4,999** (5-page responsive business website with WhatsApp & Google Maps integration).
 
 ## Official Portfolio & Consulting Pages
 
 - [Portfolio Homepage](https://www.debashishpaul.in/): Interactive 3D web engineering showcase, client reviews (5.0 / 5.0), engagement pricing tiers, and FAQ.
-- [Web Development & SaaS Services](https://www.debashishpaul.in/services): 6 core engineering services, transparent USD/INR pricing tiers, delivery timelines, and ServiceNow integration FAQ.
+- [Web Development & SaaS Services](https://www.debashishpaul.in/services): 6 core engineering services, geo-localized USD/INR pricing tiers, delivery timelines, and ServiceNow integration FAQ.
+- [ServiceNow Consultant & Portal Architect](https://www.debashishpaul.in/servicenow-consultant): Enterprise ServiceNow ITSM, CSM, SPM, Service Portal UX, UI Builder, Scoped Apps, and Scripted REST/SOAP integrations.
+- [Website Development India & Kolkata](https://www.debashishpaul.in/website-development-india): India INR packages from ₹4,999 (5-page responsive website with WhatsApp & Google Maps integration), Razorpay/UPI e-commerce, DineFlow restaurant ordering, and direct WhatsApp fast-track.
 - [Curated Production Projects](https://www.debashishpaul.in/projects): Flagship DineFlow SaaS case study plus enterprise & hospitality client platforms.
 - [About Debashish Paul](https://www.debashishpaul.in/about): Career history at TCS & Wipro, Admirers Creation studio background, and verified technical stack.
 - [Client Testimonials](https://www.debashishpaul.in/testimonials): Verified 5.0/5.0 endorsements from engineering leaders and founders.

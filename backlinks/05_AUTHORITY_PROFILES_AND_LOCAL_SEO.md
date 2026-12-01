@@ -27,7 +27,7 @@ Senior Software Engineer with 8+ years of production experience architecting ent
 
 - **[DineFlow — Zero-Commission QR Restaurant Ordering & Real-Time Kitchen KDS](https://www.debashishpaul.in/dineflow/)**: Multi-tenant digital dining operating system with sub-50ms Kitchen Display System (KDS) Kanban, native 80mm ESC/POS thermal printing, dynamic UPI table billing (₹0 14-Day Pilot / ₹2,499/mo / ₹4,999/mo), and an interactive [Dual-Device Operations Simulator](https://www.debashishpaul.in/dineflow/demo.html).
 - **[Interactive 3D Motion Portfolio](https://www.debashishpaul.in/)**: Zero-dependency 60fps canvas scroll engine running 240 hardware-accelerated frames with sub-pixel LERP physics.
-- **[Specialized Web Development & SaaS Consulting ($1,500–$15,000+ / ₹15,000+ INR)](https://www.debashishpaul.in/services)**: Custom websites (2–3 wks), full-stack SaaS MVPs (4–6 wks), ServiceNow ITSM/CSM/SPM integrations, and 95+ Lighthouse Core Web Vitals audits.
+- **[Specialized Web Development & SaaS Consulting ($1,500–$15,000+ / From ₹4,999 INR)](https://www.debashishpaul.in/services)**: Custom 5-page India business websites from ₹4,999 (responsive all-device, WhatsApp & Google Maps), global business websites (2–3 wks), full-stack SaaS MVPs (4–6 wks), ServiceNow ITSM/CSM/SPM integrations, and 95+ Lighthouse Core Web Vitals audits.
 
 ---
 
