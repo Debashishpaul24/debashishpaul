@@ -59,6 +59,85 @@ function parseBody(req) {
   return null;
 }
 
+/**
+ * Reads Vercel's active invocation context to schedule post-response background work
+ * via waitUntil without external dependencies; returns null in non-Vercel environments.
+ */
+function getVercelWaitUntil() {
+  try {
+    const reqCtx = globalThis[Symbol.for('@vercel/request-context')];
+    const ctx = reqCtx && typeof reqCtx.get === 'function' ? reqCtx.get() : null;
+    if (ctx && typeof ctx.waitUntil === 'function') {
+      return ctx.waitUntil.bind(ctx);
+    }
+  } catch {
+    // Fall back cleanly to synchronous delivery when context is absent
+  }
+  return null;
+}
+
+/**
+ * Performs one POST attempt to the Google Apps Script webhook with a 25s abort guard.
+ */
+async function postToWebhook(webhookUrl, payload) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 25000);
+
+  try {
+    const upstreamRes = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      redirect: 'follow',
+      signal: controller.signal
+    });
+
+    const rawText = await upstreamRes.text();
+    let parsed = null;
+    try {
+      parsed = JSON.parse(rawText);
+    } catch {
+      parsed = null;
+    }
+
+    if (!upstreamRes.ok || (parsed && parsed.result === 'error')) {
+      const transient = !upstreamRes.ok && (upstreamRes.status >= 500 || upstreamRes.status === 429);
+      return {
+        ok: false,
+        transient,
+        error: (parsed && parsed.error) ? parsed.error : `Upstream status ${upstreamRes.status}`,
+        userError: (parsed && parsed.error) ? parsed.error : 'Unable to record your inquiry right now. Please message directly on WhatsApp.'
+      };
+    }
+
+    return { ok: true };
+  } catch (err) {
+    return {
+      ok: false,
+      transient: true,
+      error: (err && err.message) ? err.message : 'Network error',
+      userError: 'Temporary connection issue while sending your brief. Please try again or reach out via WhatsApp.'
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * Forwards a validated payload to Apps Script, optionally retrying once on transient failure.
+ */
+async function deliverLead(webhookUrl, payload, { retryOnTransient }) {
+  let result = await postToWebhook(webhookUrl, payload);
+  if (!result.ok && result.transient && retryOnTransient) {
+    await new Promise((resolve) => setTimeout(resolve, 1200));
+    result = await postToWebhook(webhookUrl, payload);
+  }
+  if (!result.ok) {
+    console.error('[api/lead] upstream delivery failed:', result.error);
+  }
+  return result;
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -158,40 +237,23 @@ module.exports = async function handler(req, res) {
     webhook_secret: (process.env.LEAD_WEBHOOK_SECRET || '').trim()
   };
 
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 15000);
-
-  try {
-    const upstreamRes = await fetch(webhookUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(enrichedPayload),
-      redirect: 'follow',
-      signal: controller.signal
-    });
-    clearTimeout(timer);
-
-    const rawText = await upstreamRes.text();
-    let parsed = null;
-    try {
-      parsed = JSON.parse(rawText);
-    } catch {
-      parsed = null;
-    }
-
-    if (!upstreamRes.ok || (parsed && parsed.result === 'error')) {
-      return res.status(502).json({
-        result: 'error',
-        error: (parsed && parsed.error) ? parsed.error : 'Unable to record your inquiry right now. Please message directly on WhatsApp.'
-      });
-    }
-
-    return res.status(200).json({ result: 'success', message: 'Consultation request recorded.' });
-  } catch (err) {
-    clearTimeout(timer);
-    return res.status(502).json({
-      result: 'error',
-      error: 'Temporary connection issue while sending your brief. Please try again or reach out via WhatsApp.'
+  const waitUntilFn = getVercelWaitUntil();
+  if (typeof waitUntilFn === 'function') {
+    waitUntilFn(deliverLead(webhookUrl, enrichedPayload, { retryOnTransient: true }));
+    return res.status(200).json({
+      result: 'success',
+      message: 'Consultation request recorded.',
+      delivery: 'queued'
     });
   }
+
+  const delivery = await deliverLead(webhookUrl, enrichedPayload, { retryOnTransient: false });
+  if (!delivery.ok) {
+    return res.status(502).json({
+      result: 'error',
+      error: delivery.userError
+    });
+  }
+
+  return res.status(200).json({ result: 'success', message: 'Consultation request recorded.' });
 };
