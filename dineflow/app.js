@@ -1767,12 +1767,12 @@
           </div>
         </div>
 
-        <footer style="margin-top: 3.5rem; text-align: center; font-size: 0.82rem; color: var(--text-dim);">
-          DineFlow &bull; Engineered with Vanilla JS, BroadcastChannel Real-Time Engine &amp; Luxury Glassmorphism by 
-          <a href="../" style="color: var(--brand-primary); font-weight: 700; text-decoration: none;">Debashish Paul</a>
-        </footer>
       </main>
+      <div id="df-hub-footer-slot"></div>
     `;
+    if (typeof window.mountSubpageChrome === 'function') {
+      window.mountSubpageChrome();
+    }
   }
 
   // ------------------------------------------------------------------------------
