@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#061411"/>
+      <stop offset="38%" stop-color="#0C241E"/>
+      <stop offset="68%" stop-color="#193A32"/>
+      <stop offset="86%" stop-color="#294D43"/>
+      <stop offset="100%" stop-color="#071512"/>
+    </linearGradient>
+
+    <radialGradient id="duskGlow" cx="62%" cy="67%" r="46%">
+      <stop offset="0%" stop-color="#C8BEB0" stop-opacity="0.32"/>
+      <stop offset="32%" stop-color="#7D948B" stop-opacity="0.16"/>
+      <stop offset="70%" stop-color="#193A32" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#061411" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="claretMist" cx="30%" cy="72%" r="36%">
+      <stop offset="0%" stop-color="#7A1E2C" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#4A171F" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#061411" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="waterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1A3932" stop-opacity="0.92"/>
+      <stop offset="35%" stop-color="#0F2620" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#061310"/>
+    </linearGradient>
+
+    <linearGradient id="waterShimmer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C8BEB0" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#D8CFC0" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#C8BEB0" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="softBlur" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <filter id="subtleBlur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <!-- Dusk Sky -->
+  <rect width="1600" height="900" fill="url(#skyGrad)"/>
+
+  <!-- Atmospheric Cloud & Horizon Haze Layers -->
+  <g filter="url(#softBlur)" opacity="0.55">
+    <ellipse cx="420" cy="430" rx="460" ry="62" fill="#2A4E44"/>
+    <ellipse cx="1080" cy="470" rx="520" ry="70" fill="#355A4F"/>
+    <ellipse cx="960" cy="575" rx="440" ry="54" fill="#637A72" opacity="0.45"/>
+    <ellipse cx="260" cy="540" rx="310" ry="44" fill="#234139"/>
+  </g>
+
+  <rect width="1600" height="900" fill="url(#duskGlow)"/>
+  <rect width="1600" height="900" fill="url(#claretMist)"/>
+
+  <!-- Far Financial District & Heritage Skyline Silhouette -->
+  <g fill="#0A1D18" opacity="0.72">
+    <rect x="0" y="610" width="1600" height="70"/>
+    <rect x="90" y="545" width="46" height="90"/>
+    <rect x="148" y="512" width="58" height="120"/>
+    <rect x="218" y="560" width="72" height="75"/>
+    <rect x="1150" y="535" width="64" height="100"/>
+    <rect x="1226" y="486" width="52" height="150"/>
+    <polygon points="1226,486 1252,462 1278,486"/>
+    <rect x="1294" y="520" width="76" height="115"/>
+    <rect x="1388" y="555" width="90" height="80"/>
+  </g>
+
+  <!-- Classical Waterfront Courthouse & Columns Complex (Left-Center Anchor) -->
+  <g fill="#081713">
+    <!-- Stepped Base -->
+    <rect x="255" y="628" width="470" height="22"/>
+    <rect x="275" y="616" width="430" height="12"/>
+    <!-- Left & Right Wings -->
+    <rect x="285" y="546" width="108" height="70"/>
+    <rect x="587" y="546" width="108" height="70"/>
+    <!-- Central Rotunda Dome -->
+    <rect x="440" y="502" width="100" height="26"/>
+    <path d="M446,502 C446,458 534,458 534,502 Z"/>
+    <rect x="488" y="446" width="4" height="16"/>
+    <!-- Pediment & Architrave -->
+    <polygon points="382,538 490,494 598,538"/>
+    <rect x="388" y="538" width="204" height="14"/>
+    <!-- Classical Columns -->
+    <rect x="398" y="552" width="12" height="64"/>
+    <rect x="424" y="552" width="12" height="64"/>
+    <rect x="450" y="552" width="12" height="64"/>
+    <rect x="484" y="552" width="12" height="64"/>
+    <rect x="518" y="552" width="12" height="64"/>
+    <rect x="544" y="552" width="12" height="64"/>
+    <rect x="570" y="552" width="12" height="64"/>
+  </g>
+
+  <!-- Warm Subtle Chamber Window Lights -->
+  <g fill="#C9A878" opacity="0.34">
+    <rect x="304" y="564" width="6" height="18"/>
+    <rect x="322" y="564" width="6" height="18"/>
+    <rect x="340" y="564" width="6" height="18"/>
+    <rect x="358" y="564" width="6" height="18"/>
+    <rect x="606" y="564" width="6" height="18"/>
+    <rect x="624" y="564" width="6" height="18"/>
+    <rect x="642" y="564" width="6" height="18"/>
+    <rect x="660" y="564" width="6" height="18"/>
+    <rect x="1240" y="520" width="4" height="7"/>
+    <rect x="1256" y="520" width="4" height="7"/>
+    <rect x="1240" y="542" width="4" height="7"/>
+    <rect x="1318" y="548" width="5" height="9"/>
+    <rect x="1334" y="548" width="5" height="9"/>
+  </g>
+
+  <!-- Calm Harbor / River Plane -->
+  <rect x="0" y="646" width="1600" height="254" fill="url(#waterGrad)"/>
+  <line x1="0" y1="646" x2="1600" y2="646" stroke="#8CA098" stroke-opacity="0.22" stroke-width="1.2"/>
+
+  <!-- Soft Reflected Light & Shimmer on Water -->
+  <g filter="url(#subtleBlur)" opacity="0.45">
+    <rect x="240" y="662" width="780" height="5" fill="url(#waterShimmer)"/>
+    <rect x="440" y="684" width="640" height="4" fill="url(#waterShimmer)"/>
+    <rect x="620" y="714" width="520" height="4" fill="url(#waterShimmer)"/>
+    <rect x="820" y="752" width="420" height="3" fill="url(#waterShimmer)"/>
+    <ellipse cx="490" cy="705" rx="180" ry="18" fill="#7A1E2C" opacity="0.22"/>
+    <ellipse cx="990" cy="685" rx="220" ry="14" fill="#D4CAB9" opacity="0.18"/>
+  </g>
+
+  <!-- Subtle Fine Hairline Meridian Arc behind Horizon -->
+  <path d="M180,646 A620,620 0 0,1 1420,646" fill="none" stroke="#B6C4BE" stroke-opacity="0.06" stroke-width="1"/>
+</svg>
