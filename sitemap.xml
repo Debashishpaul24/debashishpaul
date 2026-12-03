@@ -3,13 +3,13 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.debashishpaul.in/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://www.debashishpaul.in/assets/og-preview.png</image:loc>
-      <image:title>Debashish Paul - Senior Full-Stack Engineer &amp; SaaS MVP Architect</image:title>
-      <image:caption>Portfolio of Debashish Paul, Senior Full-Stack Engineer &amp; SaaS MVP Architect</image:caption>
+      <image:title>Debashish Paul - Full-Stack Developer &amp; SaaS Architect</image:title>
+      <image:caption>Portfolio of Debashish Paul, Senior Full-Stack Developer &amp; SaaS MVP Architect</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.debashishpaul.in/assets/nexus-showcase.jpg</image:loc>
@@ -24,8 +24,8 @@
       <image:title>Hebrew Marketing Agency - B2B Digital Platform</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://www.debashishpaul.in/assets/project4.jpg</image:loc>
-      <image:title>Robert's Legal Consultation Platform</image:title>
+      <image:loc>https://www.debashishpaul.in/assets/roberts-legal-showcase.jpg</image:loc>
+      <image:title>Roberts Legal LLP - International Corporate Law &amp; Cross-Border Counsel</image:title>
     </image:image>
   </url>
   <url>
@@ -63,6 +63,10 @@
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.debashishpaul.in/assets/roberts-legal-showcase.jpg</image:loc>
+      <image:title>Roberts Legal LLP - International Corporate Law &amp; Cross-Border Counsel</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.debashishpaul.in/nexus-engineering/</loc>
@@ -76,7 +80,7 @@
   </url>
   <url>
     <loc>https://www.debashishpaul.in/dineflow/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -113,13 +117,13 @@
   </url>
   <url>
     <loc>https://www.debashishpaul.in/about</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.debashishpaul.in/services</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -130,25 +134,25 @@
   </url>
   <url>
     <loc>https://www.debashishpaul.in/servicenow-consultant</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.debashishpaul.in/website-development-india</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.debashishpaul.in/testimonials</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.debashishpaul.in/contact</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>

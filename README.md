@@ -96,6 +96,7 @@ Animated Portfolio website/
 ├── main.js                    # Canvas LERP scroll engine, lazy loading, modal controllers
 ├── sitemap.xml                # Comprehensive XML sitemap for Google, Bing & search engines
 ├── robots.txt                 # Search engine spider directives pointing to sitemap.xml
+├── llms.txt                   # AI search & LLM discovery profile (Geo, Pricing, Services, Case Studies)
 ├── BingSiteAuth.xml           # Bing Webmaster Tools site verification key
 ├── CNAME                      # Custom domain mapping (debashishpaul.in)
 ├── serve.ps1                  # Zero-dependency PowerShell HTTP local development server
@@ -121,9 +122,14 @@ Animated Portfolio website/
 │   └── index.html
 ├── contact/                   # Dedicated SEO Hub: Project Intake & Consultation Form
 │   └── index.html
+├── servicenow-consultant/     # Dedicated SEO Hub: ServiceNow ITSM/CSM/Portal Advisory
+│   └── index.html
+├── website-development-india/ # Dedicated SEO Hub: India INR Website & SaaS Packages
+│   └── index.html
 │
+├── roberts-legal/             # Client Showcase: International Corporate Law & Cross-Border Counsel
 ├── nexus-engineering/         # Client Showcase: Industrial Engineering Platform
-├── sterling-vance/            # Client Showcase: Luxury Architectural & Interior Design Agency
+├── sterling-vance/            # Client Showcase: Corporate & Trial Attorneys LLP
 ├── leaf-and-life/             # Client Showcase: Eco-Conscious Organic Lifestyle Showcase
 ├── across-the-street/         # Client Showcase: Boutique Hospitality & Cafe Showcase
 │

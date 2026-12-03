@@ -4,6 +4,11 @@
       "source": "/dineflow",
       "destination": "/dineflow/",
       "permanent": true
+    },
+    {
+      "source": "/roberts-legal",
+      "destination": "/roberts-legal/",
+      "permanent": true
     }
   ],
   "headers": [
