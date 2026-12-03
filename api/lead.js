@@ -117,10 +117,6 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ result: 'error', error: 'Please enter a valid Phone / WhatsApp number with country code, or leave it blank.' });
     }
 
-    if (message.length < 5 || /^(.)\1{4,}$/.test(message.replace(/\s+/g, ''))) {
-      return res.status(400).json({ result: 'error', error: 'Please share a brief description of your project requirement.' });
-    }
-
     if (body.attachment_data && String(body.attachment_data).length > 4400000) {
       return res.status(413).json({ result: 'error', error: 'Attachment exceeds 3MB limit. Please upload a smaller file or paste a Drive link.' });
     }
