@@ -469,6 +469,13 @@
       color: #a7f3d0;
     }
 
+    .feedback.err {
+      display: block;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fecaca;
+    }
+
     @media (max-width: 900px) {
       .contact-grid {
         grid-template-columns: 1fr;
@@ -571,10 +578,8 @@
         <h2>Project Consultation Brief</h2>
         <p class="form-sub">Share your scope below - you will receive a direct response within 24 hours.</p>
 
-        <iframe name="gform_iframe" id="gform_iframe" style="display:none;" title="Submission Frame"></iframe>
-        <form id="contact-form"
-          action="https://script.google.com/macros/s/AKfycbzaWRIAD6dz6M2uqDyA6_xKQRvRI6ZWRrFJc5WERO66nZFjhMDmh_ZBiKubz-jyYZGh9A/exec"
-          method="POST" target="gform_iframe">
+        <form id="contact-form" action="/api/lead" method="POST">
+          <input type="text" name="hp_website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;padding:0;border:0;opacity:0;overflow:hidden;pointer-events:none;">
           <div class="form-row">
             <div class="form-group">
               <label for="lead-name">Name <span class="req">*</span></label>
@@ -727,27 +732,92 @@
         gtag('event', link.href.indexOf('wa.me') !== -1 ? 'whatsapp_inquiry' : 'book_discovery_call', { event_category: 'lead' });
       });
 
-      form.addEventListener('submit', function () {
+      var formLoadedAt = Date.now();
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
         var rawName = (document.getElementById('lead-name').value || '').trim();
+        var rawBusiness = (document.getElementById('lead-business').value || '').trim();
+        var rawEmail = (document.getElementById('lead-email').value || '').trim();
+        var rawPhone = (phoneInput ? phoneInput.value : '').trim();
+        var rawMsg = (document.getElementById('lead-message').value || '').trim();
+        var hpInput = form.querySelector('input[name="hp_website"]');
         var svcVal = serviceSelect ? serviceSelect.value : 'Project Inquiry';
         var budgetVal = budgetSelect ? budgetSelect.value : 'Custom';
+        var currVal = inrBtn.classList.contains('active') ? 'INR' : 'USD';
+        var phoneDigits = rawPhone.replace(/\D/g, '');
+
+        feedback.className = 'feedback';
+        feedback.textContent = '';
+
+        if (!rawName || !rawEmail || !rawMsg) {
+          feedback.className = 'feedback err';
+          feedback.textContent = 'Please fill out all required fields (*).';
+          return;
+        }
+        if (rawPhone.length > 0 && phoneDigits.length < 7) {
+          feedback.className = 'feedback err';
+          feedback.textContent = 'Please enter a valid Phone / WhatsApp number with country code, or leave it blank.';
+          return;
+        }
+
         if (typeof gtag === 'function') {
           gtag('event', 'generate_lead', {
             event_category: 'contact_page',
             service: svcVal,
             budget: budgetVal,
-            currency: inrBtn.classList.contains('active') ? 'INR' : 'USD'
+            currency: currVal
           });
         }
+
         submitBtn.disabled = true;
         submitBtn.textContent = 'Sending Request...';
-        setTimeout(function () {
-          var waUrl = 'https://wa.me/919905608257?text=' + encodeURIComponent('Hi Debashish, I just submitted a brief on your contact page (' + svcVal + ') as ' + rawName + '.');
-          feedback.className = 'feedback ok';
-          feedback.innerHTML = 'Thank you! Your brief has been transmitted directly to Debashish Paul. Expect a reply within 24 hours. <a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" style="color:#4ade80;font-weight:700;text-decoration:underline;">Chat on WhatsApp &nearr;</a>';
+
+        var tzVal = '';
+        try { tzVal = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (err) {}
+
+        var payload = {
+          name: rawName,
+          business_name: rawBusiness,
+          email: rawEmail,
+          phone: rawPhone,
+          service: svcVal,
+          budget: budgetVal,
+          message: rawMsg,
+          hp_website: hpInput ? hpInput.value : '',
+          form_loaded_at: formLoadedAt,
+          visitor_timezone: tzVal,
+          visitor_language: navigator.language || '',
+          submitted_currency: currVal,
+          source_page: window.location.pathname + window.location.search,
+          referrer: document.referrer || ''
+        };
+
+        try {
+          var res = await fetch('/api/lead', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          var resData = {};
+          try { resData = await res.json(); } catch (err) {}
+
+          if (res.ok && resData.result === 'success') {
+            var waUrl = 'https://wa.me/919905608257?text=' + encodeURIComponent('Hi Debashish, I just submitted a brief on your contact page (' + svcVal + ') as ' + rawName + '.');
+            feedback.className = 'feedback ok';
+            feedback.innerHTML = 'Thank you! Your brief has been transmitted directly to Debashish Paul. Expect a reply within 24 hours. <a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" style="color:#4ade80;font-weight:700;text-decoration:underline;">Chat on WhatsApp &nearr;</a>';
+            form.reset();
+            renderBudget(currVal);
+          } else {
+            feedback.className = 'feedback err';
+            feedback.innerHTML = (resData && resData.error ? resData.error : 'Could not send request right now.') + ' You can also reach out directly on <a href="https://wa.me/919905608257" target="_blank" rel="noopener noreferrer" style="color:#4ade80;font-weight:700;text-decoration:underline;">WhatsApp &nearr;</a>.';
+          }
+        } catch (err) {
+          feedback.className = 'feedback err';
+          feedback.innerHTML = 'Connection error while sending brief. Please message directly on <a href="https://wa.me/919905608257" target="_blank" rel="noopener noreferrer" style="color:#4ade80;font-weight:700;text-decoration:underline;">WhatsApp &nearr;</a>.';
+        } finally {
           submitBtn.disabled = false;
           submitBtn.textContent = 'Send Consultation Request \u2192';
-        }, 1200);
+        }
       });
     })();
   </script>

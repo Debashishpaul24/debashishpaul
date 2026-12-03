@@ -12,8 +12,8 @@
     ext: '.webp',
     lerpSpeed: 0.08, // Buttery smoothing factor for scroll interpolation
     criticalFrames: 12, // Ultra-fast unlock after first 12 frames loaded (~300ms)
-    // Google Apps Script Web App Deployment URL for saving leads to Google Sheets:
-    googleScriptUrl: 'https://script.google.com/macros/s/AKfycbzaWRIAD6dz6M2uqDyA6_xKQRvRI6ZWRrFJc5WERO66nZFjhMDmh_ZBiKubz-jyYZGh9A/exec'
+    // Same-origin Vercel geo-proxy endpoint (hides Apps Script URL & adds IP/City/Country):
+    leadEndpoint: '/api/lead'
   };
 
   // DOM Elements
@@ -346,10 +346,9 @@
     });
   }
 
-  // Contact Form & Google Sheets Integration (100% Reliable Cross-Origin Submission)
+  // Contact Form & Geo-Attributed Lead Submission (/api/lead)
   function initContactForm() {
     const form = document.getElementById('contact-form');
-    const iframe = document.getElementById('gform_iframe');
     const submitBtn = document.getElementById('submit-btn');
     const feedback = document.getElementById('form-feedback');
 
@@ -490,8 +489,8 @@
     function handleFile(file) {
       if (!file) return;
 
-      if (file.size > 10 * 1024 * 1024) {
-        showFeedback('Selected file exceeds 10MB limit. Please choose a smaller file.', 'error');
+      if (file.size > 3 * 1024 * 1024) {
+        showFeedback('Selected file exceeds 3MB limit. Please choose a smaller file or share a Drive link in your brief.', 'error');
         return;
       }
 
@@ -614,9 +613,12 @@
       isSubmitting = false;
     }
 
-    let pendingLeadMeta = { name: 'there', service: 'Project Inquiry', budget: 'Custom' };
+    const formLoadedAt = Date.now();
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (isSubmitting) return;
+
       const name = (form.name.value || '').trim();
       const email = (form.email.value || '').trim();
       const rawPhone = (form.phone.value || '').trim();
@@ -624,13 +626,11 @@
       const message = (form.message.value || '').trim();
 
       if (!name || !email || !message) {
-        e.preventDefault();
         showFeedback('Please fill out all required fields (*).', 'error');
         return;
       }
 
       if (!isValidEmail(email)) {
-        e.preventDefault();
         form.email.classList.add('is-invalid');
         showFeedback('Please provide a valid email address (e.g. name@company.com).', 'error');
         form.email.focus();
@@ -639,17 +639,38 @@
 
       // Phone is optional in form UI; only validate minimum digits if visitor entered a phone number
       if (rawPhone.length > 0 && phoneDigits.length < 7) {
-        e.preventDefault();
         form.phone.classList.add('is-invalid');
         showFeedback('Please enter a valid Phone / WhatsApp number with country code, or leave it blank.', 'error');
         form.phone.focus();
         return;
       }
 
-      pendingLeadMeta = {
+      const submittedService = document.getElementById('lead-service')?.value || 'Project Inquiry';
+      const submittedBudget = document.getElementById('lead-budget')?.value || 'Custom';
+      const submittedCurr = document.getElementById('curr-btn-inr')?.classList.contains('active') ? 'INR' : 'USD';
+      const hpInput = form.querySelector('input[name="hp_website"]');
+      const attachDataInput = form.querySelector('input[name="attachment_data"]');
+      const attachNameInput = form.querySelector('input[name="attachment_name"]');
+      let visitorTz = '';
+      try { visitorTz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (err) {}
+
+      const payload = {
         name,
-        service: document.getElementById('lead-service')?.value || 'Project Inquiry',
-        budget: document.getElementById('lead-budget')?.value || 'Custom'
+        business_name: (form.business_name?.value || '').trim(),
+        email,
+        phone: rawPhone,
+        service: submittedService,
+        budget: submittedBudget,
+        message,
+        attachment_name: attachNameInput ? attachNameInput.value : '',
+        attachment_data: attachDataInput ? attachDataInput.value : '',
+        hp_website: hpInput ? hpInput.value : '',
+        form_loaded_at: formLoadedAt,
+        visitor_timezone: visitorTz,
+        visitor_language: navigator.language || '',
+        submitted_currency: submittedCurr,
+        source_page: window.location.pathname + window.location.search,
+        referrer: document.referrer || ''
       };
 
       isSubmitting = true;
@@ -657,17 +678,31 @@
       submitBtn.disabled = true;
       feedback.style.display = 'none';
 
-      // Fallback timer ensures user feedback even if iframe load event is suppressed
-      setTimeout(() => {
-        completeFormSuccess(pendingLeadMeta.name, pendingLeadMeta.service, pendingLeadMeta.budget);
-      }, 1400);
-    });
+      try {
+        const res = await fetch(CONFIG.leadEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        let resData = {};
+        try { resData = await res.json(); } catch (err) {}
 
-    if (iframe) {
-      iframe.addEventListener('load', () => {
-        completeFormSuccess(pendingLeadMeta.name, pendingLeadMeta.service, pendingLeadMeta.budget);
-      });
-    }
+        if (res.ok && resData.result === 'success') {
+          completeFormSuccess(name, submittedService, submittedBudget);
+        } else {
+          const safeErr = String((resData && resData.error) || 'Unable to send inquiry right now.').replace(/[<>&"]/g, '');
+          showFeedback(`${safeErr} You can also reach out directly on WhatsApp (+91 99056 08257).`, 'error');
+          submitBtn.classList.remove('loading');
+          submitBtn.disabled = false;
+          isSubmitting = false;
+        }
+      } catch (err) {
+        showFeedback('Connection issue while sending your brief. Please try again or reach out directly on WhatsApp (+91 99056 08257).', 'error');
+        submitBtn.classList.remove('loading');
+        submitBtn.disabled = false;
+        isSubmitting = false;
+      }
+    });
 
     function showFeedback(content, type, isHtml = false) {
       if (isHtml) {
@@ -701,18 +736,26 @@
         const inviteeUri = payload.invitee && payload.invitee.uri ? payload.invitee.uri : '';
         trackEvent('calendly_scheduled', { event_category: 'conversion', event_label: eventUri });
 
-        const formData = new FormData();
-        formData.append('type', 'calendly_booking');
-        formData.append('eventUri', eventUri);
-        formData.append('inviteeUri', inviteeUri);
+        let visitorTz = '';
+        try { visitorTz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (err) {}
+        const beaconBody = JSON.stringify({
+          type: 'calendly_booking',
+          eventUri,
+          inviteeUri,
+          visitor_timezone: visitorTz,
+          visitor_language: navigator.language || '',
+          source_page: window.location.pathname + window.location.search,
+          referrer: document.referrer || ''
+        });
 
         if (navigator.sendBeacon) {
-          navigator.sendBeacon(CONFIG.googleScriptUrl, formData);
+          navigator.sendBeacon(CONFIG.leadEndpoint, new Blob([beaconBody], { type: 'application/json' }));
         } else {
-          fetch(CONFIG.googleScriptUrl, {
+          fetch(CONFIG.leadEndpoint, {
             method: 'POST',
-            mode: 'no-cors',
-            body: formData
+            headers: { 'Content-Type': 'application/json' },
+            body: beaconBody,
+            keepalive: true
           }).catch(() => {});
         }
       }

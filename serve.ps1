@@ -46,6 +46,32 @@ while ($listener.IsListening) {
     $response = $context.Response
 
     $urlPath = $request.Url.LocalPath
+    if ($request.HttpMethod -eq "POST" -and $urlPath -eq "/api/lead") {
+      $reader = New-Object System.IO.StreamReader($request.InputStream, [System.Text.Encoding]::UTF8)
+      $rawJson = $reader.ReadToEnd()
+      $statusCode = 200
+      $resObj = @{ result = "success"; localMock = $true; message = "Local preview mock recorded (Vercel Edge Geo runs in production)." }
+      try {
+        $payload = $rawJson | ConvertFrom-Json
+        if ($payload.hp_website) {
+          $resObj = @{ result = "success"; filtered = $true; localMock = $true }
+        } elseif ($payload.email -and ($payload.email -match "@(example\.com|example\.org|test\.com|mailinator\.com)$")) {
+          $statusCode = 400
+          $resObj = @{ result = "error"; error = "Please use your real work or personal email address." }
+        }
+      } catch {
+        $statusCode = 400
+        $resObj = @{ result = "error"; error = "Invalid JSON payload." }
+      }
+      $jsonBytes = [System.Text.Encoding]::UTF8.GetBytes(($resObj | ConvertTo-Json -Compress))
+      $response.ContentType = "application/json; charset=utf-8"
+      $response.StatusCode = $statusCode
+      $response.ContentLength64 = $jsonBytes.Length
+      $response.OutputStream.Write($jsonBytes, 0, $jsonBytes.Length)
+      $response.OutputStream.Close()
+      continue
+    }
+
     if ($urlPath -eq "/") {
       $urlPath = "/index.html"
     } elseif ($urlPath -eq "/dineflow" -or $urlPath -eq "/dineflow/") {

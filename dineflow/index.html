@@ -1177,6 +1177,7 @@
         </p>
 
         <form id="lead-capture-form" onsubmit="return false;">
+          <input type="text" name="hp_website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;padding:0;border:0;opacity:0;overflow:hidden;pointer-events:none;">
           <div class="df-lead-form-group">
             <label for="lead-restaurant-name">Restaurant / Cafe Name *</label>
             <input type="text" id="lead-restaurant-name" class="df-lead-input" placeholder="e.g. The Urban Plate, Cafe Mocha" required>
@@ -1351,6 +1352,7 @@
       });
 
       // Submit Lead Form
+      const dfFormLoadedAt = Date.now();
       document.getElementById('lead-capture-form')?.addEventListener('submit', (e) => {
         e.preventDefault();
         const rName = document.getElementById('lead-restaurant-name')?.value.trim() || 'My Restaurant';
@@ -1359,6 +1361,9 @@
         const tables = document.getElementById('lead-tables')?.value || '20';
         const contact = document.getElementById('lead-contact')?.value.trim() || '';
         const email = document.getElementById('lead-email')?.value.trim() || '';
+        const hpVal = document.querySelector('#lead-capture-form input[name="hp_website"]')?.value || '';
+        let visitorTz = '';
+        try { visitorTz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (err) {}
 
         // Store locally in CRM
         try {
@@ -1376,8 +1381,7 @@
           localStorage.setItem('dineflow_leads', JSON.stringify(leads));
         } catch(err) {}
 
-        // Send to Debashish's Google Apps Script Webhook (Google Sheets + Instant Gmail alert)
-        const scriptUrl = 'https://script.google.com/macros/s/AKfycbzaWRIAD6dz6M2uqDyA6_xKQRvRI6ZWRrFJc5WERO66nZFjhMDmh_ZBiKubz-jyYZGh9A/exec';
+        // Send via Vercel geo-proxy -> Google Apps Script (adds verified city/country/IP & anti-spam)
         const payload = {
           name: oName,
           business_name: `${rName} (${city})`,
@@ -1386,13 +1390,19 @@
           service: 'DineFlow 14-Day Free Pilot',
           requirement_tier: `Hospitality QR SaaS Onboarding (${tables} Dining Tables)`,
           budget: '₹0 - 14-Day Free Pilot',
-          message: `DineFlow 14-Day Free Pilot Request from ${oName} (${rName}, ${city}). Venue has ${tables} dining tables. Requested free acrylic QR table stands and live menu onboarding.`
+          message: `DineFlow 14-Day Free Pilot Request from ${oName} (${rName}, ${city}). Venue has ${tables} dining tables. Requested free acrylic QR table stands and live menu onboarding.`,
+          hp_website: hpVal,
+          form_loaded_at: dfFormLoadedAt,
+          visitor_timezone: visitorTz,
+          visitor_language: navigator.language || '',
+          submitted_currency: 'INR',
+          source_page: window.location.pathname + window.location.search,
+          referrer: document.referrer || ''
         };
 
         try {
-          fetch(scriptUrl, {
+          fetch('/api/lead', {
             method: 'POST',
-            mode: 'no-cors',
             headers: {
               'Content-Type': 'application/json'
             },
