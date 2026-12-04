@@ -28,12 +28,15 @@
       position: fixed !important;
       inset: 0 !important;
       z-index: 999999 !important;
-      background: #07090E !important;
+      background: #111A2E !important;
       align-items: center !important;
       justify-content: center !important;
       flex-direction: column !important;
       gap: 1rem !important;
       color: #fff !important;
+    }
+    html.df-deep-loading.df-boot-customer #df-boot-loader {
+      background: #121829 !important;
     }
   </style>
   <script>
@@ -52,6 +55,9 @@
         }
         if (s.indexOf('r=') !== -1 || s.indexOf('view=') !== -1 || (h.length > 1 && h.indexOf('section') === -1)) {
           document.documentElement.classList.add('df-deep-loading');
+          if (s.indexOf('view=admin') === -1 && s.indexOf('view=os') === -1 && s.indexOf('view=staff') === -1 && s.indexOf('view=kds') === -1 && s.indexOf('view=super-admin') === -1 && s.indexOf('view=login') === -1 && s.indexOf('view=onboarding') === -1 && s.indexOf('r=') !== -1) {
+            document.documentElement.classList.add('df-boot-customer');
+          }
         }
       } catch(e) {}
 
@@ -336,7 +342,7 @@
   <link rel="alternate" type="text/plain" title="LLM Context Summary" href="/llms.txt">
 
   <!-- Design Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=3.4.5">
+  <link rel="stylesheet" href="style.css?v=3.4.10">
   <link rel="stylesheet" href="/subpage-chrome.css?v=3">
   <noscript><style>#df-boot-loader { display: none !important; }</style></noscript>
 
@@ -1267,7 +1273,7 @@
   <script src="dineflow-db.js?v=3.4.0"></script>
   <!-- High-Precision Thermal Receipt & KOT Engine (80mm ESC/POS + Dynamic UPI) -->
   <script src="thermal-printer.js?v=2.5.1"></script>
-  <script src="app.js?v=3.4.2"></script>
+  <script src="app.js?v=3.4.4"></script>
   <script src="/subpage-chrome.js?v=3" defer></script>
 
   <!-- Commercial Growth Engine: Live ROI Simulator & Lead Hooks -->

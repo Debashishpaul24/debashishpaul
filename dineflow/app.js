@@ -822,7 +822,7 @@
     }
 
     // Tenant-isolated Staff OS view: ?r=<tenant>&view=admin
-    if (viewParam === 'admin') {
+    if (viewParam === 'admin' || viewParam === 'os' || viewParam === 'staff' || viewParam === 'kds') {
       const tabParam = searchParams.get('tab');
       if (tabParam) currentAdminTab = tabParam;
       return {
@@ -1102,6 +1102,9 @@
     const route = parseRoute();
     const appEl = document.getElementById('app');
     if (!appEl) return;
+
+    document.body.classList.toggle('df-theme-customer', route.view === 'customer');
+    document.body.classList.toggle('df-theme-os', route.view === 'login' || route.view === 'admin' || route.view === 'super-admin' || route.view === 'onboarding');
 
     // Ensure active tenant cloud synchronization across mobile and desktop
     if (typeof DineFlowCloudSync !== 'undefined') {

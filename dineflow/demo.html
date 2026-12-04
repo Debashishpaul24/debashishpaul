@@ -143,39 +143,39 @@
 
     /* Consolidated Theater Sandbox Header (Single Sleek Bar) */
     .sandbox-header {
-      background: rgba(20, 28, 48, 0.84);
+      background: rgba(16, 23, 40, 0.88);
       border-bottom: 1px solid var(--border-subtle);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      padding: 0.5rem 1.25rem;
+      padding: 0.45rem 1.15rem;
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 120;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.45rem 0.75rem;
+      flex-wrap: nowrap;
+      gap: 0.6rem;
     }
 
     .header-left {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.55rem;
       flex-shrink: 0;
     }
 
     .btn-back-hub {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      padding: 0.35rem 0.65rem;
-      font-size: 0.75rem;
+      gap: 0.3rem;
+      padding: 0.34rem 0.62rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--text-muted);
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border-subtle);
-      border-radius: 6px;
+      border-radius: 7px;
       text-decoration: none;
       transition: all 0.18s;
       white-space: nowrap;
@@ -183,102 +183,124 @@
 
     .btn-back-hub:hover {
       color: #fff;
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.22);
     }
 
     .brand-pill {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.48rem;
       text-decoration: none;
       color: #fff;
     }
 
     .brand-icon {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 8px;
       background: linear-gradient(135deg, #E5A93C, #FF5E3A);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
-      box-shadow: 0 4px 12px rgba(229, 169, 60, 0.3);
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(229, 169, 60, 0.28);
       flex-shrink: 0;
     }
 
     .brand-info h1 {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.38rem;
       white-space: nowrap;
     }
 
     .brand-info h1 span.tag {
-      font-size: 0.64rem;
+      font-size: 0.63rem;
       padding: 0.12rem 0.45rem;
-      background: rgba(229, 169, 60, 0.15);
+      background: rgba(229, 169, 60, 0.14);
       border: 1px solid var(--border-glow);
       color: var(--brand-primary);
       border-radius: 999px;
       font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
     }
 
-    /* Center: Hero Simulation Launcher & Compact Timeline Track */
+    /* Center: Unified Simulation Capsule (Play CTA + 6 Dining Steps) */
     .header-center {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
-      flex-wrap: nowrap;
+      justify-content: center;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .sandbox-sim-capsule {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 3px;
+      background: rgba(9, 14, 26, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      max-width: 100%;
     }
 
     .btn-hero-sim {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      padding: 0.42rem 1rem;
-      font-size: 0.82rem;
+      gap: 0.4rem;
+      padding: 0.36rem 0.88rem;
+      font-size: 0.78rem;
       font-weight: 800;
       color: #07090E;
       background: linear-gradient(135deg, #E5A93C, #F59E0B);
       border: 1px solid #E5A93C;
       border-radius: 999px;
       cursor: pointer;
-      box-shadow: 0 0 16px rgba(229, 169, 60, 0.35);
+      box-shadow: 0 0 14px rgba(229, 169, 60, 0.32);
       transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .btn-hero-sim:hover {
       background: linear-gradient(135deg, #F59E0B, #D97706);
-      transform: translateY(-1px) scale(1.02);
-      box-shadow: 0 0 24px rgba(229, 169, 60, 0.55);
+      transform: translateY(-1px);
+      box-shadow: 0 0 20px rgba(229, 169, 60, 0.5);
     }
 
     .btn-hero-sim .sim-play {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
     }
 
     .mission-buttons {
       display: flex;
       align-items: center;
-      gap: 0.25rem;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-subtle);
-      border-radius: 999px;
-      padding: 0.18rem 0.35rem;
+      gap: 0.12rem;
+      background: transparent;
+      border: none;
+      padding: 0 0.2rem 0 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .mission-buttons::-webkit-scrollbar {
+      display: none;
     }
 
     .mission-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.25rem;
-      padding: 0.24rem 0.5rem;
-      font-size: 0.72rem;
+      padding: 0.24rem 0.46rem;
+      font-size: 0.71rem;
       font-weight: 700;
       color: var(--text-muted);
       background: transparent;
@@ -287,6 +309,7 @@
       cursor: pointer;
       transition: all 0.15s ease;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .mission-btn:hover {
@@ -295,7 +318,7 @@
     }
 
     .mission-btn.active {
-      background: rgba(229, 169, 60, 0.25);
+      background: rgba(229, 169, 60, 0.24);
       color: var(--brand-primary);
     }
 
@@ -312,28 +335,12 @@
       justify-content: center;
     }
 
-    /* Right: Utilities & Free Pilot CTA */
+    /* Right: Compact Icon Utilities, Overflow Menu & Free Pilot CTA */
     .header-right {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.38rem;
       flex-shrink: 0;
-    }
-
-    .sync-status {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-      background: rgba(16, 185, 129, 0.08);
-      border: 1px solid rgba(16, 185, 129, 0.22);
-      padding: 0.28rem 0.6rem;
-      border-radius: 999px;
-      font-size: 0.68rem;
-      color: #34D399;
-      font-weight: 700;
-      font-family: var(--font-mono);
-      letter-spacing: 0.03em;
-      white-space: nowrap;
     }
 
     .sync-dot {
@@ -343,6 +350,7 @@
       border-radius: 50%;
       box-shadow: 0 0 6px #10B981;
       animation: pulseGlow 1.8s infinite;
+      flex-shrink: 0;
     }
 
     @keyframes pulseGlow {
@@ -353,38 +361,138 @@
     .btn-action {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      padding: 0.35rem 0.7rem;
+      justify-content: center;
+      gap: 0.32rem;
+      padding: 0.35rem 0.72rem;
       font-size: 0.74rem;
       font-weight: 700;
       color: #E2E8F0;
-      background: var(--bg-card);
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border-subtle);
       border-radius: 7px;
       cursor: pointer;
       text-decoration: none;
       transition: all 0.18s;
       white-space: nowrap;
+      height: 32px;
     }
 
     .btn-action:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.22);
       color: #fff;
       transform: translateY(-1px);
+    }
+
+    .btn-icon-action {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      font-size: 0.85rem;
     }
 
     .btn-action.primary {
       background: linear-gradient(135deg, #E5A93C, #F59E0B);
       color: #07090E;
       border-color: #E5A93C;
-      box-shadow: 0 4px 12px rgba(229, 169, 60, 0.3);
+      box-shadow: 0 4px 12px rgba(229, 169, 60, 0.28);
+      font-weight: 800;
     }
 
     .btn-action.primary:hover {
       background: linear-gradient(135deg, #F59E0B, #D97706);
       transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(229, 169, 60, 0.45);
+      box-shadow: 0 6px 16px rgba(229, 169, 60, 0.42);
+    }
+
+    .header-more-wrap {
+      position: relative;
+    }
+
+    .header-more-btn .caret {
+      font-size: 0.65rem;
+      opacity: 0.75;
+      transition: transform 0.18s ease;
+    }
+
+    .header-more-wrap.open .header-more-btn .caret {
+      transform: rotate(180deg);
+    }
+
+    .header-more-wrap.open .header-more-btn {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.24);
+      color: #fff;
+    }
+
+    .header-more-dropdown {
+      position: absolute;
+      top: calc(100% + 7px);
+      right: 0;
+      min-width: 248px;
+      max-width: calc(100vw - 1.5rem);
+      background: rgba(16, 23, 42, 0.98);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 11px;
+      padding: 0.4rem;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      z-index: 250;
+      display: none;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .header-more-wrap.open .header-more-dropdown {
+      display: flex;
+    }
+
+    .header-dropdown-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      width: 100%;
+      padding: 0.5rem 0.68rem;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: #E2E8F0;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: left;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .header-dropdown-item:hover {
+      background: rgba(229, 169, 60, 0.14);
+      color: #fff;
+    }
+
+    .header-dropdown-item .item-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .header-dropdown-item .item-badge {
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--brand-primary);
+      background: rgba(229, 169, 60, 0.14);
+      padding: 0.12rem 0.38rem;
+      border-radius: 999px;
+    }
+
+    .header-dropdown-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      margin: 0.2rem 0.35rem;
     }
 
     /* Live Visual Spotlight HUD Toast */
@@ -436,7 +544,7 @@
     .sandbox-stage {
       flex: 1;
       display: grid;
-      grid-template-columns: 285px 1fr;
+      grid-template-columns: 285px minmax(0, 1fr);
       gap: 1.25rem;
       padding: 0.85rem 1.25rem 3.5rem;
       max-width: 1560px;
@@ -458,50 +566,61 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 0.45rem;
       width: 100%;
       max-width: 275px;
-      padding: 0.35rem 0.65rem;
+      padding: 0.4rem 0.6rem;
       font-size: 0.74rem;
       color: var(--text-muted);
       font-weight: 600;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
     }
 
     .badge-identity {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
+      min-width: 0;
+      flex: 1;
     }
 
     .role-icon {
-      font-size: 1.15rem;
+      font-size: 1.05rem;
+      flex-shrink: 0;
     }
 
     .badge-identity strong {
       display: block;
       color: #fff;
-      font-size: 0.8rem;
+      font-size: 0.73rem;
       font-weight: 800;
-      line-height: 1.2;
+      line-height: 1.22;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .role-caption {
-      font-size: 0.66rem;
+      font-size: 0.62rem;
       color: var(--text-muted);
-      margin: 0;
-      line-height: 1.2;
+      margin: 0.1rem 0 0;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .role-tag {
-      font-size: 0.64rem;
+      font-size: 0.58rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 0.18rem 0.55rem;
+      letter-spacing: 0.04em;
+      padding: 0.18rem 0.45rem;
       border-radius: 999px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .guest-tag {
@@ -538,11 +657,11 @@
     /* Dynamic Island */
     .dynamic-island {
       position: absolute;
-      top: 13px;
+      top: 12px;
       left: 50%;
       transform: translateX(-50%);
-      width: 84px;
-      height: 22px;
+      width: 82px;
+      height: 20px;
       background: #000;
       border-radius: 14px;
       z-index: 60;
@@ -575,8 +694,12 @@
       height: 100%;
       border-radius: 28px;
       overflow: hidden;
-      background: #07090E;
+      background: #131A2D;
       position: relative;
+      display: flex;
+      flex-direction: column;
+      padding-top: 30px;
+      box-sizing: border-box;
       scrollbar-width: none;
       -ms-overflow-style: none;
     }
@@ -590,8 +713,10 @@
     .screen-iframe {
       width: 100%;
       height: 100%;
+      flex: 1;
+      min-height: 0;
       border: none;
-      background: #07090E;
+      background: #121829;
       scrollbar-width: none;
       -ms-overflow-style: none;
     }
@@ -626,6 +751,8 @@
       background: #0b0f19;
       display: flex;
       flex-direction: column;
+      padding-top: 30px;
+      box-sizing: border-box;
       overflow: hidden;
       transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -922,6 +1049,7 @@
       flex-direction: column;
       gap: 0.65rem;
       width: 100%;
+      min-width: 0;
       height: 100%;
     }
 
@@ -955,6 +1083,7 @@
       gap: 0.65rem;
       flex-wrap: nowrap;
       min-height: 44px;
+      overflow: hidden;
     }
 
     .window-controls {
@@ -982,7 +1111,8 @@
       overflow-x: auto;
       scrollbar-width: none;
       -ms-overflow-style: none;
-      flex-shrink: 0;
+      flex: 1 1 auto;
+      min-width: 0;
     }
 
     .window-tabs::-webkit-scrollbar {
@@ -1436,7 +1566,7 @@
         display: flex !important;
       }
       .sandbox-stage {
-        grid-template-columns: 260px 1fr !important;
+        grid-template-columns: 260px minmax(0, 1fr) !important;
         gap: 0.85rem;
         padding: 0.5rem 0.85rem 3rem;
       }
@@ -1459,7 +1589,7 @@
         font-size: 0.74rem;
       }
       .sandbox-stage {
-        grid-template-columns: 240px 1fr !important;
+        grid-template-columns: 240px minmax(0, 1fr) !important;
         gap: 0.65rem;
         padding: 0.35rem 0.65rem 2.25rem;
       }
@@ -1484,27 +1614,48 @@
       }
     }
 
+    /* Compact Tablet / Small Laptop Header Wrap */
+    @media (max-width: 1120px) {
+      .sandbox-header {
+        flex-wrap: wrap;
+        padding: 0.45rem 0.9rem;
+        gap: 0.45rem 0.65rem;
+      }
+      .header-center {
+        order: 3;
+        flex: 0 0 100%;
+        justify-content: center;
+      }
+      .sandbox-sim-capsule {
+        max-width: 100%;
+      }
+    }
+
     /* Smaller Mobile Portrait Rules */
     @media (max-width: 768px) and (orientation: portrait) {
       .sandbox-header {
         padding: 0.45rem 0.75rem;
       }
+      .sandbox-sim-capsule {
+        width: 100%;
+        justify-content: flex-start;
+      }
       .btn-hero-sim {
         font-size: 0.76rem;
-        padding: 0.35rem 0.75rem;
+        padding: 0.34rem 0.75rem;
       }
       .mission-buttons {
         overflow-x: auto;
-        max-width: 100%;
+        flex: 1 1 auto;
       }
       .mission-btn span:last-child {
         display: none;
       }
       .mission-btn {
-        padding: 0.2rem 0.35rem;
+        padding: 0.2rem 0.42rem;
       }
       .btn-action span {
-        font-size: 0.7rem;
+        font-size: 0.72rem;
       }
       .desktop-window {
         height: 560px;
@@ -1521,16 +1672,40 @@
     }
 
     @media (max-width: 480px) and (orientation: portrait) {
+      .sandbox-header {
+        padding: 0.4rem 0.65rem;
+        gap: 0.4rem 0.45rem;
+      }
+      .header-left {
+        gap: 0.35rem;
+      }
+      .btn-back-hub {
+        padding: 0.28rem 0.48rem;
+        font-size: 0.7rem;
+      }
       .brand-info h1 {
         font-size: 0.85rem;
+      }
+      .brand-info h1 span.tag {
+        display: none;
       }
       .brand-icon {
         width: 28px;
         height: 28px;
-        font-size: 0.95rem;
+        font-size: 0.92rem;
       }
-      .sync-status {
-        display: none;
+      .header-right {
+        gap: 0.25rem;
+      }
+      .btn-action {
+        height: 28px;
+        padding: 0.24rem 0.48rem;
+        font-size: 0.7rem;
+      }
+      .btn-icon-action {
+        width: 28px;
+        height: 28px;
+        font-size: 0.78rem;
       }
       .desktop-window {
         height: 500px;
@@ -1557,81 +1732,91 @@
 
 <body>
 
-  <!-- Top Consolidated Theater Header -->
+  <!-- Top Consolidated Single-Row Theater Header -->
   <header class="sandbox-header">
     <div class="header-left">
-      <a href="../" class="btn-back-hub" style="color: #38bdf8; border-color: rgba(56,189,248,0.35); background: rgba(56,189,248,0.08);" title="Back to Debashish Paul Portfolio">
-        <span>← Portfolio</span>
-      </a>
       <a href="./?view=hub" class="btn-back-hub" title="Back to DineFlow Hub">
-        <span>Hub</span>
+        <span>&larr; Hub</span>
       </a>
-      <a href="../services" class="btn-back-hub" style="color: #c084fc; border-color: rgba(192,132,252,0.35); background: rgba(192,132,252,0.08);" title="Hire for Custom SaaS Architecture">
-        <span>Services ↗</span>
-      </a>
-      <a href="./?view=hub&section=restaurant-directory" class="btn-back-hub" style="color: var(--brand-primary); border-color: rgba(229,169,60,0.35); background: rgba(229,169,60,0.08);" title="View all 3 Partner Restaurants Directory">
-        <span>🏢 3 Outlets</span>
-      </a>
-      <div class="brand-pill">
+      <div class="brand-pill" title="Real-time cross-frame BroadcastChannel link active (<50ms)">
         <div class="brand-icon">🍽️</div>
         <div class="brand-info">
-          <h1>DineFlow <span class="tag">Dual-Device Sandbox</span></h1>
+          <h1>DineFlow <span class="tag">Sandbox</span><span class="sync-dot" aria-label="Live sync active"></span></h1>
         </div>
       </div>
     </div>
 
-    <!-- Center: Primary Walkthrough Action & 6 Dining Steps -->
+    <!-- Center: Unified Simulation Capsule (Play CTA + 6 Dining Steps) -->
     <div class="header-center">
-      <button id="btn-auto-demo" class="btn-hero-sim" title="Run full automated 6-stage end-to-end walkthrough">
-        <span class="sim-play">▶</span>
-        <span>Play 30s Simulation</span>
-      </button>
+      <div class="sandbox-sim-capsule">
+        <button id="btn-auto-demo" class="btn-hero-sim" title="Run full automated 6-stage end-to-end walkthrough">
+          <span class="sim-play">▶</span>
+          <span>Play 30s Demo</span>
+        </button>
 
-      <div class="mission-buttons">
-        <button id="mission-1" class="mission-btn" title="Stage 1: Scan Table T12 QR Stand">
-          <span class="mission-step">1</span>
-          <span>Scan</span>
-        </button>
-        <button id="mission-2" class="mission-btn" title="Stage 2: Guest places food order via UPI">
-          <span class="mission-step">2</span>
-          <span>Order</span>
-        </button>
-        <button id="mission-3" class="mission-btn" title="Stage 3: Kitchen KDS cooks and serves with live tracking">
-          <span class="mission-step">3</span>
-          <span>Cook</span>
-        </button>
-        <button id="mission-4" class="mission-btn" title="Stage 4: Guest calls waiter for table service">
-          <span class="mission-step">4</span>
-          <span>Call</span>
-        </button>
-        <button id="mission-5" class="mission-btn" title="Stage 5: Guest requests bill &amp; cashier settles payment">
-          <span class="mission-step">5</span>
-          <span>Bill</span>
-        </button>
-        <button id="mission-6" class="mission-btn" title="Stage 6: Guest submits 5-star review">
-          <span class="mission-step">6</span>
-          <span>Review</span>
-        </button>
+        <div class="mission-buttons" role="group" aria-label="6-stage walkthrough">
+          <button id="mission-1" class="mission-btn" title="Stage 1: Scan Table T12 QR Stand">
+            <span class="mission-step">1</span>
+            <span>Scan</span>
+          </button>
+          <button id="mission-2" class="mission-btn" title="Stage 2: Guest places food order via UPI">
+            <span class="mission-step">2</span>
+            <span>Order</span>
+          </button>
+          <button id="mission-3" class="mission-btn" title="Stage 3: Kitchen KDS cooks and serves with live tracking">
+            <span class="mission-step">3</span>
+            <span>Cook</span>
+          </button>
+          <button id="mission-4" class="mission-btn" title="Stage 4: Guest calls waiter for table service">
+            <span class="mission-step">4</span>
+            <span>Call</span>
+          </button>
+          <button id="mission-5" class="mission-btn" title="Stage 5: Guest requests bill &amp; cashier settles payment">
+            <span class="mission-step">5</span>
+            <span>Bill</span>
+          </button>
+          <button id="mission-6" class="mission-btn" title="Stage 6: Guest submits 5-star review">
+            <span class="mission-step">6</span>
+            <span>Review</span>
+          </button>
+        </div>
       </div>
     </div>
 
-    <!-- Right: Utilities & Pilot CTA -->
+    <!-- Right: Compact Utilities, Overflow Menu & Free Pilot CTA -->
     <div class="header-right">
-      <div class="sync-status" title="Real-time cross-frame BroadcastChannel link active (<50ms)">
-        <span class="sync-dot"></span>
-        <span>&lt;50ms SYNC</span>
+      <button id="btn-reset-demo" class="btn-action btn-icon-action" aria-label="Reset sandbox demo" title="Reset all orders and restore pristine table scan state">
+        🔄
+      </button>
+      <button id="btn-toggle-sound" class="btn-action btn-icon-action" aria-label="Toggle sound effects" aria-pressed="true" title="Sound: ON (Click to mute)">
+        <span id="sound-icon">🔊</span>
+      </button>
+      <div class="header-more-wrap" id="header-more-wrap">
+        <button id="btn-header-menu" class="btn-action header-more-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="header-more-menu" title="Architecture, Partner Outlets &amp; Portfolio Links">
+          <span>More</span>
+          <span class="caret" aria-hidden="true">▾</span>
+        </button>
+        <div id="header-more-menu" class="header-more-dropdown" role="menu">
+          <button id="btn-open-arch" class="header-dropdown-item" type="button" role="menuitem">
+            <span class="item-label">📐 System Architecture</span>
+            <span class="item-badge">Specs</span>
+          </button>
+          <div class="header-dropdown-divider" role="separator"></div>
+          <a href="./?view=hub&amp;section=restaurant-directory" class="header-dropdown-item" role="menuitem">
+            <span class="item-label">🏢 3 Partner Outlets</span>
+            <span class="item-badge">Live</span>
+          </a>
+          <a href="../services" class="header-dropdown-item" role="menuitem">
+            <span class="item-label">💼 Custom SaaS Services</span>
+            <span>↗</span>
+          </a>
+          <a href="../" class="header-dropdown-item" role="menuitem">
+            <span class="item-label">&larr; Portfolio Home</span>
+          </a>
+        </div>
       </div>
-      <button id="btn-reset-demo" class="btn-action" title="Reset all orders and restore pristine table scan state">
-        <span>🔄 Reset</span>
-      </button>
-      <button id="btn-toggle-sound" class="btn-action" title="Toggle synthesized acoustic chimes">
-        <span id="sound-icon">🔊 Sound</span>
-      </button>
-      <button id="btn-open-arch" class="btn-action" title="View technical architecture">
-        <span>📐 Architecture</span>
-      </button>
       <a href="./?section=roi-calculator" class="btn-action primary" title="Simulate revenue gains and claim 14-day free pilot">
-        <span>📊 Free Pilot &rarr;</span>
+        <span>Free Pilot &rarr;</span>
       </a>
     </div>
   </header>
@@ -1671,9 +1856,9 @@
       <div class="device-title-badge">
         <div class="badge-identity">
           <span class="role-icon">📱</span>
-          <div>
-            <strong>CUSTOMER'S PHONE (Table T12)</strong>
-            <p class="role-caption">Scan Table QR &bull; Contactless UPI Ordering</p>
+          <div style="min-width: 0; flex: 1;">
+            <strong>Guest Phone &bull; T12</strong>
+            <p class="role-caption">QR Menu &bull; Direct UPI</p>
           </div>
         </div>
         <span class="role-tag guest-tag">Front-of-House</span>
@@ -1785,7 +1970,7 @@
             </div>
           </div>
 
-          <iframe id="mobile-iframe" class="screen-iframe" src="./?r=the-urban-plate&t=T12&v=3.0.0" title="DineFlow Guest Mobile Ordering"></iframe>
+          <iframe id="mobile-iframe" class="screen-iframe" src="./?r=the-urban-plate&t=T12&v=3.1.3" title="DineFlow Guest Mobile Ordering"></iframe>
         </div>
 
         <!-- iOS Home Indicator -->
@@ -1840,7 +2025,7 @@
         </div>
 
         <!-- Desktop Screen Iframe -->
-        <iframe id="desktop-iframe" class="desktop-iframe" src="./?view=admin&v=3.0.0" title="DineFlow Operations & Governance Console"></iframe>
+        <iframe id="desktop-iframe" class="desktop-iframe" src="./?view=admin&v=3.1.3" title="DineFlow Operations & Governance Console"></iframe>
       </div>
     </section>
 
@@ -2698,21 +2883,56 @@
         } catch (e) {}
       });
 
+      function syncSoundButtonUI() {
+        const soundBtn = document.getElementById('btn-toggle-sound');
+        const soundIcon = document.getElementById('sound-icon');
+        if (soundIcon) {
+          soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
+        }
+        if (soundBtn) {
+          soundBtn.setAttribute('aria-pressed', String(soundEnabled));
+          soundBtn.title = soundEnabled ? 'Sound: ON (Click to mute)' : 'Sound: Muted (Click to enable)';
+        }
+      }
+
       // Sound Toggle
       document.getElementById('btn-toggle-sound')?.addEventListener('click', () => {
         soundEnabled = !soundEnabled;
-        const soundText = document.getElementById('sound-icon');
-        if (soundText) {
-          soundText.textContent = soundEnabled ? '🔊 Sound: ON' : '🔇 Sound: OFF';
-        }
+        syncSoundButtonUI();
         if (soundEnabled) playChime('advance');
         updateSandboxUrlQuery({ sound: soundEnabled ? null : 'false' });
         logTelemetry(`Audio notification state: ${soundEnabled ? 'Enabled' : 'Muted'}`, soundEnabled ? '🔊' : '🔇');
       });
 
+      // Header Overflow Menu Dropdown ("More ▾")
+      const headerMoreWrap = document.getElementById('header-more-wrap');
+      const headerMoreBtn = document.getElementById('btn-header-menu');
+      function setHeaderMenuOpen(isOpen) {
+        if (!headerMoreWrap || !headerMoreBtn) return;
+        headerMoreWrap.classList.toggle('open', isOpen);
+        headerMoreBtn.setAttribute('aria-expanded', String(isOpen));
+      }
+      headerMoreBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isCurrentlyOpen = headerMoreWrap?.classList.contains('open');
+        setHeaderMenuOpen(!isCurrentlyOpen);
+      });
+      document.addEventListener('click', (e) => {
+        if (headerMoreWrap?.classList.contains('open') && !headerMoreWrap.contains(e.target)) {
+          setHeaderMenuOpen(false);
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && headerMoreWrap?.classList.contains('open')) {
+          setHeaderMenuOpen(false);
+          headerMoreBtn?.focus();
+        }
+      });
+
       // Architecture Modal
       const archModal = document.getElementById('arch-modal-backdrop');
       document.getElementById('btn-open-arch')?.addEventListener('click', () => {
+        setHeaderMenuOpen(false);
         archModal?.classList.add('open');
       });
       document.getElementById('btn-close-arch')?.addEventListener('click', () => {
@@ -2869,8 +3089,7 @@
 
         if (initialSound === 'false' || initialSound === '0' || initialSound === 'mute') {
           soundEnabled = false;
-          const soundText = document.getElementById('sound-icon');
-          if (soundText) soundText.textContent = '🔇 Sound: OFF';
+          syncSoundButtonUI();
         }
 
         if (initialRole === 'saas' || initialRole === 'super-admin' || initialRole === 'hq') {
