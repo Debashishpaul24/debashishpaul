@@ -68,9 +68,9 @@
 
   <style>
     :root {
-      --bg-dark: #07090E;
-      --bg-surface: #0E131F;
-      --bg-card: #141A29;
+      --bg-dark: #141C2E;
+      --bg-surface: #1B253B;
+      --bg-card: #1F2A44;
       --brand-primary: #E5A93C;
       --brand-primary-rgb: 229, 169, 60;
       --brand-secondary: #0F172A;
@@ -95,21 +95,55 @@
 
     body {
       background-color: var(--bg-dark);
-      background-image:
-        radial-gradient(ellipse 60% 40% at 20% 0%, rgba(229, 169, 60, 0.09) 0%, transparent 60%),
-        radial-gradient(ellipse 70% 50% at 80% 10%, rgba(99, 102, 241, 0.12) 0%, transparent 70%),
-        radial-gradient(circle at 50% 100%, rgba(14, 19, 31, 0.8) 0%, transparent 100%);
       color: var(--text-main);
       font-family: var(--font-sans);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      position: relative;
       overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: -18px;
+      right: -18px;
+      bottom: -18px;
+      left: -18px;
+      z-index: 0;
+      pointer-events: none;
+      background-color: #141C2E;
+      background-image: url('/assets/dineflow-showcase.jpg');
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      filter: blur(10px) saturate(1.12) brightness(0.9);
+      opacity: 0.46;
+      transform: scale(1.02);
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 68% 48% at 24% 8%, rgba(229, 169, 60, 0.2) 0%, transparent 65%),
+        radial-gradient(ellipse 66% 52% at 80% 18%, rgba(99, 102, 241, 0.22) 0%, transparent 68%),
+        radial-gradient(ellipse 56% 50% at 50% 92%, rgba(56, 189, 248, 0.14) 0%, transparent 70%),
+        linear-gradient(180deg, rgba(18, 25, 43, 0.36) 0%, rgba(16, 22, 38, 0.56) 65%, rgba(14, 20, 35, 0.72) 100%);
+    }
+
+    .sandbox-stage {
+      position: relative;
+      z-index: 1;
     }
 
     /* Consolidated Theater Sandbox Header (Single Sleek Bar) */
     .sandbox-header {
-      background: rgba(10, 14, 23, 0.94);
+      background: rgba(20, 28, 48, 0.84);
       border-bottom: 1px solid var(--border-subtle);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
@@ -120,7 +154,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.75rem;
     }
 
     .header-left {

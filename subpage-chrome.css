@@ -121,7 +121,7 @@ body:not([data-sp-mode="footer-only"])::after {
 /* DineFlow Showcase Hub Backdrop (active only on Hub, excluded from POS/Menu views) */
 body.df-hub-active,
 body[data-sp-mode="footer-only"]:has(.df-hub-layout) {
-  background-color: #0b101d;
+  background-color: #131b2e;
 }
 
 body.df-hub-active #app,
@@ -140,13 +140,13 @@ body[data-sp-mode="footer-only"]:has(.df-hub-layout)::before {
   left: -18px;
   z-index: 0;
   pointer-events: none;
-  background-color: #0b101d;
+  background-color: #131b2e;
   background-image: url('/assets/dineflow-showcase.jpg');
   background-position: center center;
   background-size: cover;
   background-repeat: no-repeat;
-  filter: blur(9px) saturate(1.12) brightness(0.76);
-  opacity: 0.44;
+  filter: blur(9px) saturate(1.14) brightness(0.88);
+  opacity: 0.54;
   transform: scale(1.02);
 }
 
@@ -158,10 +158,10 @@ body[data-sp-mode="footer-only"]:has(.df-hub-layout)::after {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 68% 46% at 50% 10%, rgba(229, 169, 60, 0.22) 0%, transparent 65%),
-    radial-gradient(ellipse 56% 46% at 12% 36%, rgba(56, 189, 248, 0.15) 0%, transparent 65%),
-    radial-gradient(ellipse 56% 46% at 88% 58%, rgba(255, 94, 58, 0.15) 0%, transparent 65%),
-    linear-gradient(180deg, rgba(11, 16, 29, 0.46) 0%, rgba(9, 13, 24, 0.62) 55%, rgba(7, 9, 15, 0.80) 100%);
+    radial-gradient(ellipse 68% 46% at 50% 10%, rgba(229, 169, 60, 0.24) 0%, transparent 65%),
+    radial-gradient(ellipse 56% 46% at 12% 36%, rgba(56, 189, 248, 0.18) 0%, transparent 65%),
+    radial-gradient(ellipse 56% 46% at 88% 58%, rgba(255, 94, 58, 0.17) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(16, 23, 40, 0.36) 0%, rgba(13, 19, 34, 0.5) 55%, rgba(11, 16, 29, 0.68) 100%);
 }
 
 /* ==========================================================================
@@ -200,7 +200,7 @@ body[data-sp-mode="footer-only"]:has(.df-hub-layout)::after {
   gap: 1rem;
 }
 
-.sp-header-inner > * {
+.sp-header-inner>* {
   pointer-events: auto;
 }
 
@@ -322,9 +322,18 @@ body[data-sp-mode="footer-only"]:has(.df-hub-layout)::after {
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease, width 0.2s ease;
 }
 
-.sp-menu-toggle.active .bar-1 { transform: translateY(7px) rotate(45deg); }
-.sp-menu-toggle.active .bar-2 { opacity: 0; transform: scaleX(0); }
-.sp-menu-toggle.active .bar-3 { transform: translateY(-7px) rotate(-45deg); }
+.sp-menu-toggle.active .bar-1 {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.sp-menu-toggle.active .bar-2 {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.sp-menu-toggle.active .bar-3 {
+  transform: translateY(-7px) rotate(-45deg);
+}
 
 .sp-mobile-drawer {
   display: none;
@@ -583,7 +592,7 @@ body.sp-drawer-open #sp-back-top {
 }
 
 /* Keep primary container inner width balanced with clearance below fixed header */
-body:not([data-sp-mode="footer-only"]) > .container {
+body:not([data-sp-mode="footer-only"])>.container {
   position: relative;
   z-index: 1;
   width: 100%;
@@ -1054,7 +1063,7 @@ body:not([data-sp-mode="footer-only"]) .nav-pill:not(.active) {
     padding: 0 2rem;
   }
 
-  body:not([data-sp-mode="footer-only"]) > .container {
+  body:not([data-sp-mode="footer-only"])>.container {
     padding: 6rem 1.5rem 3rem;
   }
 
@@ -1134,13 +1143,13 @@ body:not([data-sp-mode="footer-only"]) .nav-pill:not(.active) {
     display: block;
   }
 
-  body:not([data-sp-mode="footer-only"]) > .container {
+  body:not([data-sp-mode="footer-only"])>.container {
     padding: 5.5rem 1.25rem 2.75rem;
   }
 }
 
 @media (max-width: 640px) {
-  body:not([data-sp-mode="footer-only"]) > .container {
+  body:not([data-sp-mode="footer-only"])>.container {
     padding: 5.25rem 1rem 2.75rem;
   }
 
@@ -1177,7 +1186,7 @@ body:not([data-sp-mode="footer-only"]) .nav-pill:not(.active) {
 }
 
 @media (max-width: 480px) {
-  .sp-header .sp-header-cta {
+  .sp-header-cta {
     display: none;
   }
 }

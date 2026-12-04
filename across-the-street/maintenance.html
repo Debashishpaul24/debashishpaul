@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -35,7 +35,7 @@
     }
 
     body {
-      background-color: #060a08;
+      background-color: #121c16;
       color: #edeae2;
       font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
       min-height: 100vh;
@@ -45,9 +45,9 @@
       position: relative;
       overflow-x: hidden;
       background-image: 
-        radial-gradient(circle at 15% 15%, rgba(245, 179, 56, 0.06) 0%, transparent 45%),
-        radial-gradient(circle at 85% 60%, rgba(34, 81, 59, 0.1) 0%, transparent 50%),
-        radial-gradient(circle at 50% 85%, rgba(245, 179, 56, 0.04) 0%, transparent 55%);
+        radial-gradient(circle at 15% 15%, rgba(245, 179, 56, 0.14) 0%, transparent 50%),
+        radial-gradient(circle at 85% 60%, rgba(34, 81, 59, 0.22) 0%, transparent 55%),
+        radial-gradient(circle at 50% 85%, rgba(245, 179, 56, 0.08) 0%, transparent 55%);
     }
 
     /* Top Demo Bar */
@@ -297,6 +297,17 @@
         padding: 2rem 1.2rem;
       }
 
+      .card-badge,
+      .status-pill {
+        white-space: normal;
+        max-width: 100%;
+      }
+
+      .top-left {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
       .action-group {
         flex-direction: column;
         width: 100%;
@@ -304,11 +315,14 @@
 
       .action-group .btn {
         width: 100%;
+        white-space: normal !important;
+        text-align: center;
       }
 
       .top-bar {
         justify-content: center;
         text-align: center;
+        padding: 0.6rem 1rem;
       }
     }
   </style>
