@@ -124,66 +124,6 @@
       margin: 0 auto;
     }
 
-    .subpage-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      padding-bottom: 1.5rem;
-      margin-bottom: 1.75rem;
-      border-bottom: 1px solid var(--card-border);
-    }
-
-    .subpage-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      color: #fff;
-      font-weight: 800;
-      font-size: 1rem;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .subpage-brand span {
-      color: var(--accent);
-    }
-
-    .subpage-links {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-
-    .nav-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.42rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      text-decoration: none;
-      white-space: nowrap;
-      transition: border-color 0.2s, color 0.2s;
-    }
-
-    .nav-pill:hover {
-      color: #fff;
-      border-color: rgba(56, 189, 248, 0.4);
-    }
-
-    .nav-pill.active {
-      color: #030712;
-      background: var(--accent);
-      border-color: var(--accent);
-      font-weight: 700;
-    }
-
     .breadcrumb {
       font-size: 0.85rem;
       color: var(--text-muted);
@@ -495,30 +435,39 @@
         padding: 1.4rem 1.15rem;
       }
     }
-
-    @media (max-width: 400px) {
-      .nav-pill {
-        padding: 0.36rem 0.68rem;
-        font-size: 0.76rem;
-      }
-    }
   </style>
-  <link rel="stylesheet" href="/subpage-chrome.css?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/subpage-chrome.css?v=3">
 </head>
 
 <body>
-  <div class="container">
-    <header class="subpage-nav">
-      <a href="../" class="subpage-brand">Debashish <span>Paul</span></a>
-      <nav class="subpage-links" aria-label="Primary Navigation">
-        <a href="../" class="nav-pill">Home</a>
-        <a href="../about" class="nav-pill">About</a>
-        <a href="../projects" class="nav-pill">Projects</a>
-        <a href="../services" class="nav-pill">Services</a>
-        <a href="../testimonials" class="nav-pill">Testimonials</a>
-        <a href="../contact" class="nav-pill active" aria-current="page">Contact</a>
+  <header class="sp-header" id="sp-header">
+    <div class="sp-header-inner">
+      <a href="/" class="sp-logo-top" aria-label="Debashish Paul Homepage">DEBASHISH</a>
+      <nav class="sp-nav-pill" aria-label="Primary Navigation">
+        <a href="/about" class="sp-nav-link">About</a>
+        <a href="/projects" class="sp-nav-link">Projects</a>
+        <a href="/services" class="sp-nav-link">Services</a>
+        <a href="/testimonials" class="sp-nav-link">Testimonials</a>
+        <a href="/contact" class="sp-nav-link active" aria-current="page">Contact</a>
       </nav>
-    </header>
+      <div class="sp-header-actions">
+        <a href="/contact" class="sp-header-cta">
+          <span>Start a Project</span>
+          <svg class="sp-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg>
+        </a>
+        <button type="button" class="sp-menu-toggle" id="sp-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="sp-mobile-drawer">
+          <span class="sp-hamburger-bar bar-1"></span>
+          <span class="sp-hamburger-bar bar-2"></span>
+          <span class="sp-hamburger-bar bar-3"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
 
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="../">Home</a> &rsaquo; <span>Contact</span>
@@ -822,7 +771,7 @@
       });
     })();
   </script>
-  <script src="/subpage-chrome.js?v=2" defer></script>
+  <script src="/subpage-chrome.js?v=3" defer></script>
 </body>
 
 </html>
