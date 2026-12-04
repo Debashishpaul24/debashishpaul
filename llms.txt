@@ -34,6 +34,7 @@
 ## Selected Client Case Studies
 
 - [NEXUS Engineering & Advisory](https://www.debashishpaul.in/nexus-engineering/): B2B architectural and interior engineering advisory web platform.
+- [Roberts Legal LLP](https://www.debashishpaul.in/roberts-legal/): International corporate law, cross-border M&A, regulatory compliance, and corridor arbitration showcase.
 - [Sterling & Vance LLP](https://www.debashishpaul.in/sterling-vance/): Corporate law firm digital authority platform and retainer intake funnel.
 - [Leaf & Life Café & Bistro](https://www.debashishpaul.in/leaf-and-life/): Botanical hospitality portal with table reservation flows.
 - [Across The Street](https://www.debashishpaul.in/across-the-street/): European cottage dining showcase designed for editorial storytelling and fast LCP.
