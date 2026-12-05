@@ -205,10 +205,15 @@ function doPost(e) {
     ]);
 
     // 3. Send instant Email Notification to your Gmail with Location, IP & Attribution
-    sendEmailNotification(name, business, email, rawPhone, service, requirementTier, budget, message, attachmentUrl, attachmentName, meta);
+    var emailStatus = sendEmailNotification(name, business, email, rawPhone, service, requirementTier, budget, message, attachmentUrl, attachmentName, meta);
 
     return ContentService
-      .createTextOutput(JSON.stringify({ result: 'success', message: 'Lead saved successfully with attachment!' }))
+      .createTextOutput(JSON.stringify({
+        result: 'success',
+        message: 'Lead saved successfully with attachment!',
+        email_sent: emailStatus ? emailStatus.sent : false,
+        email_error: emailStatus && emailStatus.error ? emailStatus.error : null
+      }))
       .setMimeType(ContentService.MimeType.JSON);
 
   } catch (error) {
@@ -311,14 +316,30 @@ function sendEmailNotification(name, business, email, phone, service, requiremen
       "Tell us about your requirement:\n" + message + "\n\n" +
       "Recorded in your Google Sheet & Drive automatically.";
 
-    MailApp.sendEmail({
+    var mailPayload = {
       to: recipient,
-      replyTo: email,
       subject: subject,
       body: plainText,
       htmlBody: htmlBody
-    });
+    };
+    var cleanReplyTo = String(email || '').trim();
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanReplyTo)) {
+      mailPayload.replyTo = cleanReplyTo;
+    }
+
+    try {
+      MailApp.sendEmail(mailPayload);
+    } catch (replyErr) {
+      if (mailPayload.replyTo) {
+        delete mailPayload.replyTo;
+        MailApp.sendEmail(mailPayload);
+      } else {
+        throw replyErr;
+      }
+    }
+    return { sent: true };
   } catch (err) {
     Logger.log("Email notification error: " + err.toString());
+    return { sent: false, error: err.toString() };
   }
 }

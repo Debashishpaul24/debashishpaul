@@ -2039,11 +2039,42 @@ const DineFlowStore = {
   _dbState: null,
   _isDatabaseLoaded: false,
 
+  isValidVisibleBrandColor(hex) {
+    if (typeof hex !== 'string' || !/^#[0-9a-f]{6}$/i.test(hex.trim())) return false;
+    const clean = hex.trim().slice(1);
+    const r = parseInt(clean.substring(0, 2), 16);
+    const g = parseInt(clean.substring(2, 4), 16);
+    const b = parseInt(clean.substring(4, 6), 16);
+    const lin = c => {
+      const s = c / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    };
+    const relLum = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+    // Reject pure/near-black accidental defaults (< 0.04 luminance, e.g. #000000 from empty <input type="color">)
+    return relLum >= 0.04;
+  },
+
   getBrandingOverrides() {
     try {
       if (typeof localStorage !== 'undefined') {
         const raw = localStorage.getItem(this.BRANDING_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            let healed = false;
+            Object.keys(parsed).forEach(slug => {
+              const entry = parsed[slug];
+              if (entry && entry.primaryColor && !this.isValidVisibleBrandColor(entry.primaryColor)) {
+                delete entry.primaryColor;
+                healed = true;
+              }
+            });
+            if (healed) {
+              localStorage.setItem(this.BRANDING_KEY, JSON.stringify(parsed));
+            }
+            return parsed;
+          }
+        }
       }
     } catch (e) {}
     return {};
@@ -2053,7 +2084,11 @@ const DineFlowStore = {
     try {
       if (typeof localStorage !== 'undefined' && slug) {
         const current = this.getBrandingOverrides();
-        current[slug] = { ...(current[slug] || {}), ...data };
+        const sanitized = { ...(data || {}) };
+        if (sanitized.primaryColor && !this.isValidVisibleBrandColor(sanitized.primaryColor)) {
+          delete sanitized.primaryColor;
+        }
+        current[slug] = { ...(current[slug] || {}), ...sanitized };
         localStorage.setItem(this.BRANDING_KEY, JSON.stringify(current));
       }
     } catch (e) {}

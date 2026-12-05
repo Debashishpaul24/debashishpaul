@@ -38,33 +38,33 @@
   // ------------------------------------------------------------------------------
   window.dfGetDishSvgFallback = function (categoryId, itemName = '') {
     const configs = {
-      'cat-specials': { icon: '👨‍🍳', label: "Chef's Special", g1: '#2e1c0d', g2: '#120f09', accent: '#E5A93C' },
-      'cat-starters': { icon: '🥟', label: 'Starters & Bites', g1: '#281c12', g2: '#120e09', accent: '#F59E0B' },
-      'cat-biryani': { icon: '🍲', label: 'Royal Dum Biryani', g1: '#2d1808', g2: '#140c06', accent: '#F97316' },
-      'cat-pizza': { icon: '🍕', label: 'Gourmet Pizza', g1: '#2c1414', g2: '#140a0a', accent: '#EF4444' },
-      'cat-burgers': { icon: '🍔', label: 'Artisanal Burger', g1: '#281a0e', g2: '#130d07', accent: '#EAB308' },
-      'cat-pasta': { icon: '🍝', label: 'Handcrafted Pasta', g1: '#251e13', g2: '#120f09', accent: '#D97706' },
-      'cat-mains': { icon: '🥘', label: 'Signature Main', g1: '#2b150c', g2: '#140905', accent: '#EA580C' },
-      'cat-kebabs': { icon: '🍢', label: 'Tandoor & Kebab', g1: '#29120c', g2: '#140805', accent: '#DC2626' },
-      'cat-desserts': { icon: '🍰', label: 'Decadent Dessert', g1: '#291321', g2: '#140810', accent: '#EC4899' },
-      'cat-beverages': { icon: '🍹', label: 'Craft Beverage', g1: '#0e222a', g2: '#061116', accent: '#06B6D4' },
+      'cat-specials': { icon: '👨‍🍳', label: "Chef's Special", g1: '#443628', g2: '#2B2421', accent: '#F5C463' },
+      'cat-starters': { icon: '🥟', label: 'Starters & Bites', g1: '#423526', g2: '#2A231F', accent: '#FBBF24' },
+      'cat-biryani': { icon: '🍲', label: 'Royal Dum Biryani', g1: '#473022', g2: '#2C201C', accent: '#FB923C' },
+      'cat-pizza': { icon: '🍕', label: 'Gourmet Pizza', g1: '#452A2C', g2: '#2B1D20', accent: '#F87171' },
+      'cat-burgers': { icon: '🍔', label: 'Artisanal Burger', g1: '#413224', g2: '#28211C', accent: '#FACC15' },
+      'cat-pasta': { icon: '🍝', label: 'Handcrafted Pasta', g1: '#3D3429', g2: '#27221E', accent: '#F59E0B' },
+      'cat-mains': { icon: '🥘', label: 'Signature Main', g1: '#452D23', g2: '#2B1E1A', accent: '#FB923C' },
+      'cat-kebabs': { icon: '🍢', label: 'Tandoor & Kebab', g1: '#422825', g2: '#291B1B', accent: '#F87171' },
+      'cat-desserts': { icon: '🍰', label: 'Decadent Dessert', g1: '#432A39', g2: '#2A1D26', accent: '#F472B6' },
+      'cat-beverages': { icon: '🍹', label: 'Craft Beverage', g1: '#233D47', g2: '#1A2930', accent: '#22D3EE' },
       // Bella Vista Ristorante (Italian)
-      'cat-bv-antipasti': { icon: '🥗', label: 'Antipasti & Crudo', g1: '#1f2913', g2: '#0f1409', accent: '#84CC16' },
-      'cat-bv-pizza': { icon: '🍕', label: 'Woodfired Pizza', g1: '#2c1414', g2: '#140a0a', accent: '#EF4444' },
-      'cat-bv-pasta': { icon: '🍝', label: 'Handmade Pasta', g1: '#2c1f10', g2: '#140e07', accent: '#F59E0B' },
-      'cat-bv-secondi': { icon: '🥩', label: 'Secondi & Grills', g1: '#2b1414', g2: '#130808', accent: '#DC2626' },
-      'cat-bv-dolci': { icon: '🍨', label: 'Artisanal Dolci', g1: '#281324', g2: '#130811', accent: '#D946EF' },
-      'cat-bv-vini': { icon: '🍷', label: 'Vini & Aperitivi', g1: '#260f1c', g2: '#12060c', accent: '#E11D48' },
+      'cat-bv-antipasti': { icon: '🥗', label: 'Antipasti & Crudo', g1: '#334227', g2: '#222A1E', accent: '#A3E635' },
+      'cat-bv-pizza': { icon: '🍕', label: 'Woodfired Pizza', g1: '#452A2C', g2: '#2B1D20', accent: '#F87171' },
+      'cat-bv-pasta': { icon: '🍝', label: 'Handmade Pasta', g1: '#423526', g2: '#2A231E', accent: '#FBBF24' },
+      'cat-bv-secondi': { icon: '🥩', label: 'Secondi & Grills', g1: '#442A2C', g2: '#2A1D1F', accent: '#F87171' },
+      'cat-bv-dolci': { icon: '🍨', label: 'Artisanal Dolci', g1: '#412A3E', g2: '#291D29', accent: '#E879F9' },
+      'cat-bv-vini': { icon: '🍷', label: 'Vini & Aperitivi', g1: '#422634', g2: '#291A22', accent: '#FB7185' },
       // Sakura Modern Asian
-      'cat-sk-dimsum': { icon: '🥟', label: 'Dim Sum & Baos', g1: '#261a12', g2: '#130c08', accent: '#F59E0B' },
-      'cat-sk-sushi': { icon: '🍣', label: 'Nigiri & Maki', g1: '#261219', g2: '#12080c', accent: '#F43F5E' },
-      'cat-sk-robata': { icon: '🍢', label: 'Robata Skewers', g1: '#27170e', g2: '#130a06', accent: '#FB923C' },
-      'cat-sk-ramen': { icon: '🍜', label: 'Ramen & Broths', g1: '#291e0f', g2: '#140e06', accent: '#EAB308' },
-      'cat-sk-wok': { icon: '🥢', label: 'Signature Wok', g1: '#24141d', g2: '#11090d', accent: '#EC4899' },
-      'cat-sk-desserts': { icon: '🍵', label: 'Matcha Sweets', g1: '#142517', g2: '#09130b', accent: '#10B981' },
-      'cat-sk-drinks': { icon: '🍶', label: 'Sake & Mixology', g1: '#121f28', g2: '#080f14', accent: '#06B6D4' }
+      'cat-sk-dimsum': { icon: '🥟', label: 'Dim Sum & Baos', g1: '#403227', g2: '#28211D', accent: '#FBBF24' },
+      'cat-sk-sushi': { icon: '🍣', label: 'Nigiri & Maki', g1: '#422832', g2: '#291C22', accent: '#FB7185' },
+      'cat-sk-robata': { icon: '🍢', label: 'Robata Skewers', g1: '#432F25', g2: '#291F1B', accent: '#FB923C' },
+      'cat-sk-ramen': { icon: '🍜', label: 'Ramen & Broths', g1: '#423523', g2: '#29221A', accent: '#FACC15' },
+      'cat-sk-wok': { icon: '🥢', label: 'Signature Wok', g1: '#3F2A38', g2: '#271D25', accent: '#F472B6' },
+      'cat-sk-desserts': { icon: '🍵', label: 'Matcha Sweets', g1: '#273F2D', g2: '#1C2B21', accent: '#34D399' },
+      'cat-sk-drinks': { icon: '🍶', label: 'Sake & Mixology', g1: '#263744', g2: '#1B252E', accent: '#38BDF8' }
     };
-    const cfg = configs[categoryId] || { icon: '🍽️', label: 'Culinary Delicacy', g1: '#1c1f2b', g2: '#0d1017', accent: '#E5A93C' };
+    const cfg = configs[categoryId] || { icon: '🍽️', label: 'Culinary Delicacy', g1: '#3B3442', g2: '#25212B', accent: '#F5C463' };
 
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
       <defs>
@@ -73,15 +73,15 @@
           <stop offset="100%" stop-color="${cfg.g2}"/>
         </radialGradient>
         <linearGradient id="df-stroke-${categoryId}" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="${cfg.accent}" stop-opacity="0.8"/>
-          <stop offset="100%" stop-color="#E5A93C" stop-opacity="0.2"/>
+          <stop offset="0%" stop-color="${cfg.accent}" stop-opacity="0.75"/>
+          <stop offset="100%" stop-color="#E5A93C" stop-opacity="0.25"/>
         </linearGradient>
       </defs>
       <rect width="300" height="300" fill="url(#df-grad-${categoryId})"/>
-      <circle cx="150" cy="122" r="70" fill="none" stroke="url(#df-stroke-${categoryId})" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.45"/>
-      <circle cx="150" cy="122" r="54" fill="${cfg.accent}" fill-opacity="0.08" stroke="${cfg.accent}" stroke-width="1" opacity="0.65"/>
+      <circle cx="150" cy="122" r="70" fill="none" stroke="url(#df-stroke-${categoryId})" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.5"/>
+      <circle cx="150" cy="122" r="54" fill="${cfg.accent}" fill-opacity="0.1" stroke="${cfg.accent}" stroke-width="1" opacity="0.65"/>
       <text x="150" y="140" font-size="52" text-anchor="middle" dominant-baseline="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif">${cfg.icon}</text>
-      <rect x="25" y="214" width="250" height="28" rx="14" fill="rgba(15, 23, 42, 0.88)" stroke="${cfg.accent}" stroke-width="1" stroke-opacity="0.35"/>
+      <rect x="25" y="214" width="250" height="28" rx="14" fill="rgba(36, 32, 42, 0.85)" stroke="${cfg.accent}" stroke-width="1" stroke-opacity="0.4"/>
       <text x="150" y="232" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="${cfg.accent}" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" text-transform="uppercase">${cfg.label}</text>
     </svg>`;
 
@@ -821,7 +821,7 @@
       };
     }
 
-    // Tenant-isolated Staff OS view: ?r=<tenant>&view=admin
+    // Tenant-isolated Staff OS view: ?r=<tenant>&view=admin (or alias ?view=os / staff / kds)
     if (viewParam === 'admin' || viewParam === 'os' || viewParam === 'staff' || viewParam === 'kds') {
       const tabParam = searchParams.get('tab');
       if (tabParam) currentAdminTab = tabParam;
@@ -882,19 +882,70 @@
     return state.tenants[currentSlug] || state.tenants['the-urban-plate'];
   }
 
-  // Apply Tenant Brand Variables to CSS Root
+  // Apply Tenant Brand Variables to CSS Root (with contrast & dark-fallback guard)
+  function getTenantDefaultPrimary(slug) {
+    if (slug === 'bella-vista') return '#10B981';
+    if (slug === 'sakura-asian') return '#E11D48';
+    return '#E5A93C';
+  }
+
+  function resolveVisibleBrandHex(rawHex, slug) {
+    const fallback = getTenantDefaultPrimary(slug);
+    const cleaned = String(rawHex || '').trim();
+    if (!/^#[0-9a-f]{6}$/i.test(cleaned)) return fallback;
+    const h = cleaned.slice(1);
+    const r = parseInt(h.substring(0, 2), 16);
+    const g = parseInt(h.substring(2, 4), 16);
+    const b = parseInt(h.substring(4, 6), 16);
+    const lin = c => {
+      const s = c / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    };
+    const relLum = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+    return relLum >= 0.04 ? cleaned : fallback;
+  }
+
   function applyTenantBranding(tenant) {
     if (!tenant) return;
     const root = document.documentElement;
-    root.style.setProperty('--brand-primary', tenant.primaryColor || '#E5A93C');
-    root.style.setProperty('--brand-secondary', tenant.secondaryColor || '#0F172A');
+    const slug = tenant.slug || tenant.id;
+    const rawPrimary = tenant.primaryColor || (tenant.theme && tenant.theme.primaryColor);
+    const primaryHex = resolveVisibleBrandHex(rawPrimary, slug);
+    tenant.primaryColor = primaryHex;
 
-    // Hex to RGB
-    const hex = (tenant.primaryColor || '#E5A93C').replace('#', '');
-    const r = parseInt(hex.substring(0, 2), 16) || 229;
-    const g = parseInt(hex.substring(2, 4), 16) || 169;
-    const b = parseInt(hex.substring(4, 6), 16) || 60;
+    root.style.setProperty('--brand-primary', primaryHex);
+    root.style.setProperty('--brand-secondary', tenant.secondaryColor || (tenant.theme && tenant.theme.secondaryColor) || '#0F172A');
+
+    const hex = primaryHex.slice(1);
+    const pr = parseInt(hex.substring(0, 2), 16);
+    const pg = parseInt(hex.substring(2, 4), 16);
+    const pb = parseInt(hex.substring(4, 6), 16);
+    const r = Number.isNaN(pr) ? 229 : pr;
+    const g = Number.isNaN(pg) ? 169 : pg;
+    const b = Number.isNaN(pb) ? 60 : pb;
     root.style.setProperty('--brand-primary-rgb', `${r}, ${g}, ${b}`);
+
+    const lin = c => {
+      const s = c / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    };
+    const relLum = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+    root.style.setProperty('--brand-on-primary', relLum > 0.30 ? '#0F172A' : '#FFFFFF');
+
+    // Compute brighter tint for brand-colored text over twilight/slate cards
+    const tintMix = relLum < 0.34 ? 0.38 : 0;
+    const tr = Math.min(255, Math.round(r + (255 - r) * tintMix));
+    const tg = Math.min(255, Math.round(g + (255 - g) * tintMix));
+    const tb = Math.min(255, Math.round(b + (255 - b) * tintMix));
+    const inkLight = `rgb(${tr}, ${tg}, ${tb})`;
+    root.style.setProperty('--brand-ink-light', inkLight);
+    root.style.setProperty('--brand-ink', inkLight);
+
+    // Darker hover shade derived from brand hex so button hover matches tenant hue
+    const hr = Math.max(0, Math.round(r * 0.9));
+    const hg = Math.max(0, Math.round(g * 0.9));
+    const hb = Math.max(0, Math.round(b * 0.9));
+    root.style.setProperty('--brand-primary-hover', `rgb(${hr}, ${hg}, ${hb})`);
 
     document.title = `${tenant.name} | QR Digital Dining Experience`;
 
@@ -1104,7 +1155,10 @@
     if (!appEl) return;
 
     document.body.classList.toggle('df-theme-customer', route.view === 'customer');
-    document.body.classList.toggle('df-theme-os', route.view === 'login' || route.view === 'admin' || route.view === 'super-admin' || route.view === 'onboarding');
+    document.body.classList.toggle(
+      'df-theme-os',
+      route.view === 'login' || route.view === 'admin' || route.view === 'super-admin' || route.view === 'onboarding'
+    );
 
     // Ensure active tenant cloud synchronization across mobile and desktop
     if (typeof DineFlowCloudSync !== 'undefined') {
@@ -1872,17 +1926,17 @@
     }
     const devId = (typeof DineFlowStore.getDeviceId === 'function') ? DineFlowStore.getDeviceId() : 'UNKNOWN';
     lockEl.innerHTML = `
-      <div class="df-modal-backdrop" style="position: fixed; inset: 0; z-index: 99999; background: rgba(10, 15, 29, 0.96); backdrop-filter: blur(16px); display: flex; align-items: center; justify-content: center; padding: 1.5rem;">
+      <div class="df-modal-backdrop" style="position: fixed; inset: 0; z-index: 99999; background: var(--df-lockout-backdrop, rgba(10, 15, 29, 0.96)); backdrop-filter: blur(16px); display: flex; align-items: center; justify-content: center; padding: 1.5rem;">
         <div class="df-modal" style="max-width: 480px; text-align: center; border: 1px solid rgba(239, 68, 68, 0.45); box-shadow: 0 30px 60px -12px rgba(239, 68, 68, 0.35);">
           <div style="font-size: 3rem; margin-bottom: 1rem;">🚨</div>
           <h2 style="color: #EF4444; font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem;">Terminal Access Revoked</h2>
-          <div style="background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 8px; padding: 0.85rem; font-size: 0.85rem; color: #FCA5A5; margin-bottom: 1.25rem; line-height: 1.45;">
+          <div style="background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 8px; padding: 0.85rem; font-size: 0.85rem; color: var(--df-danger-sub, #FCA5A5); margin-bottom: 1.25rem; line-height: 1.45;">
             ${reason || 'This hardware terminal has been deactivated by Platform Administrator Debashish Paul.'}
           </div>
-          <div style="font-size: 0.75rem; color: #94A3B8; margin-bottom: 1.5rem;">
-            Hardware Fingerprint: <code style="color: #F59E0B; background: rgba(0,0,0,0.5); padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.78rem;">${devId}</code>
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+            Hardware Fingerprint: <code style="color: var(--df-amber-ink, #F59E0B); background: var(--df-surface-chip); padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.78rem;">${devId}</code>
           </div>
-          <p style="font-size: 0.82rem; color: #CBD5E1; margin-bottom: 1.5rem; line-height: 1.5;">
+          <p style="font-size: 0.82rem; color: var(--df-ink-sub); margin-bottom: 1.5rem; line-height: 1.5;">
             Local session tokens and terminal privileges have been wiped remotely. Contact Debashish Paul to request authorization.
           </p>
           <div style="display: flex; gap: 0.75rem; justify-content: center;">
@@ -2066,7 +2120,7 @@
           <a href="?r=${activeTenant.slug}&t=T12" class="df-pill-btn" title="Return to Guest Dining Experience">
             <span>🍽️ <span class="df-hide-mobile">Guest </span>Dining</span>
           </a>
-          <a href="?view=super-admin" class="df-pill-btn" style="border-color: rgba(99,102,241,0.4); color: #818CF8;" title="Platform Super Admin HQ">
+          <a href="?view=super-admin" class="df-pill-btn" style="border-color: rgba(99,102,241,0.4); color: var(--df-indigo-ink, #818CF8);" title="Platform Super Admin HQ">
             <span>Owner HQ ⚡</span>
           </a>
         </div>
@@ -2075,7 +2129,7 @@
       <main class="df-login-container">
         <div class="df-login-card">
           <div class="df-login-header">
-            <div class="df-login-icon-badge" style="background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(16,185,129,0.2)); color: #10B981; border: 1px solid rgba(16,185,129,0.35);">
+            <div class="df-login-icon-badge" style="background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(16,185,129,0.2)); color: var(--df-emerald-ink, #10B981); border: 1px solid rgba(16,185,129,0.35);">
               🛡️
             </div>
             <h2 class="df-login-title">Operations Terminal Login</h2>
@@ -2086,26 +2140,26 @@
 
           <!-- Scope Context Banner -->
           ${targetTenant ? `
-            <div style="display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.6rem 0.9rem; margin-bottom: 0.85rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between; background: var(--df-surface-panel); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.6rem 0.9rem; margin-bottom: 0.85rem;">
               <div style="display: flex; align-items: center; gap: 0.55rem; min-width: 0; flex: 1;">
                 <span style="font-size: 1.2rem; flex-shrink: 0;">🏢</span>
                 <div style="min-width: 0; flex: 1;">
-                  <div style="font-size: 0.82rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${targetTenant.name}</div>
+                  <div style="font-size: 0.82rem; font-weight: 700; color: var(--df-ink-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${targetTenant.name}</div>
                   <div style="font-size: 0.68rem; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${targetTenant.branch || 'Restaurant Terminal'} &bull; Suggested Outlet</div>
                 </div>
               </div>
-              <span class="df-staff-scope-pill staff-only" style="font-size: 0.66rem; background: rgba(16,185,129,0.15); color: #10B981; border: 1px solid rgba(16,185,129,0.3); border-radius: 4px; padding: 0.2rem 0.55rem; font-weight: 700; white-space: nowrap; flex-shrink: 0;">Universal Keypad 🌐</span>
+              <span class="df-staff-scope-pill staff-only" style="font-size: 0.66rem; background: rgba(16,185,129,0.15); color: var(--df-emerald-ink, #10B981); border: 1px solid rgba(16,185,129,0.3); border-radius: 4px; padding: 0.2rem 0.55rem; font-weight: 700; white-space: nowrap; flex-shrink: 0;">Universal Keypad 🌐</span>
             </div>
           ` : `
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; background: rgba(99, 102, 241, 0.08); border: 1px solid rgba(99, 102, 241, 0.25); border-radius: 8px; padding: 0.6rem 0.9rem; margin-bottom: 0.85rem;">
               <div style="display: flex; align-items: center; gap: 0.55rem; min-width: 0; flex: 1;">
                 <span style="font-size: 1.2rem; flex-shrink: 0;">🌐</span>
                 <div style="min-width: 0; flex: 1;">
-                  <div style="font-size: 0.82rem; font-weight: 700; color: #818CF8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Universal Platform Gateway</div>
-                  <div style="font-size: 0.68rem; color: #CBD5E1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Multi-Outlet Floor Staff &bull; Platform Owner HQ</div>
+                  <div style="font-size: 0.82rem; font-weight: 700; color: var(--df-indigo-ink, #818CF8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Universal Platform Gateway</div>
+                  <div style="font-size: 0.68rem; color: var(--df-ink-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Multi-Outlet Floor Staff &bull; Platform Owner HQ</div>
                 </div>
               </div>
-              <span style="font-size: 0.66rem; background: rgba(99,102,241,0.2); color: #C7D2FE; border: 1px solid rgba(99,102,241,0.4); border-radius: 4px; padding: 0.2rem 0.55rem; font-weight: 700; white-space: nowrap; flex-shrink: 0;">1 Keypad &bull; All Portals</span>
+              <span style="font-size: 0.66rem; background: rgba(99,102,241,0.16); color: var(--df-indigo-sub, #C7D2FE); border: 1px solid rgba(99,102,241,0.35); border-radius: 4px; padding: 0.2rem 0.55rem; font-weight: 700; white-space: nowrap; flex-shrink: 0;">1 Keypad &bull; All Portals</span>
             </div>
           `}
 
@@ -2113,7 +2167,7 @@
           <div class="df-demo-box">
             <div class="df-demo-box-label">
               <span>⚡ Authorized Profiles (1-Click)</span>
-              <span style="font-size: 0.65rem; color: #10B981; font-weight: 700; white-space: nowrap;">
+              <span style="font-size: 0.65rem; color: var(--df-emerald-ink, #10B981); font-weight: 700; white-space: nowrap;">
                 ${allAccounts.length} Active Profiles
               </span>
             </div>
@@ -2124,7 +2178,13 @@
         ? 'Platform Owner HQ'
         : ((state.tenants && state.tenants[acc.tenantId]?.name) || acc.tenantId || 'Partner Outlet');
       const badgeLabel = isSuper ? 'Owner HQ ⚡' : 'Staff Terminal 👨‍🍳';
-      const badgeColor = isSuper ? '#818CF8' : (acc.tenantId === 'bella-vista' ? '#F59E0B' : (acc.tenantId === 'sakura-asian' ? '#EC4899' : '#10B981'));
+      const badgeColor = isSuper
+        ? 'var(--df-indigo-ink, #818CF8)'
+        : (acc.tenantId === 'bella-vista'
+          ? 'var(--df-amber-ink, #F59E0B)'
+          : (acc.tenantId === 'sakura-asian'
+            ? 'var(--df-rose-ink, #EC4899)'
+            : 'var(--df-emerald-ink, #10B981)'));
       return `
                   <button class="df-demo-btn btn-quick-login" data-pin="${acc.pin}" title="Login as ${acc.name}">
                     <div class="df-demo-btn-info">
@@ -2132,12 +2192,12 @@
                       <div class="df-demo-btn-text">
                         <div class="df-demo-btn-title">
                           <span>${acc.name}</span>
-                          <span class="df-demo-role-badge" style="background: rgba(255,255,255,0.08); color: ${badgeColor};">${badgeLabel}</span>
+                          <span class="df-demo-role-badge" style="background: var(--df-track-bg); color: ${badgeColor};">${badgeLabel}</span>
                         </div>
                         <div class="df-demo-btn-sub" title="${acc.roleTitle} • ${tenantName}">${acc.roleTitle} &bull; ${tenantName}</div>
                       </div>
                     </div>
-                    <div class="df-demo-btn-pin" style="color: ${badgeColor}; border-color: rgba(255,255,255,0.15);">PIN: ${acc.pin}</div>
+                    <div class="df-demo-btn-pin" style="color: ${badgeColor}; border-color: var(--border-light);">PIN: ${acc.pin}</div>
                   </button>
                 `;
     }).join('')}
@@ -2199,7 +2259,7 @@
 
           <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--text-dim);">
             <span>🔒 Single Universal Operations Gateway</span>
-            <a href="?view=hub&section=restaurant-directory" style="color: var(--brand-primary); text-decoration: none; font-weight: 600;">Browse Outlets →</a>
+            <a href="?view=hub&section=restaurant-directory" style="color: var(--brand-ink, var(--brand-primary)); text-decoration: none; font-weight: 600;">Browse Outlets →</a>
           </div>
         </div>
 
@@ -2207,9 +2267,9 @@
         <div class="df-login-prospect-card">
           <div style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 0.4rem;">
             <span style="font-size: 1.25rem; flex-shrink: 0;">🚀</span>
-            <h3 style="font-size: 0.98rem; font-weight: 800; color: #fff; margin: 0;">Interested in Deploying DineFlow?</h3>
+            <h3 style="font-size: 0.98rem; font-weight: 800; color: var(--df-ink-strong); margin: 0;">Interested in Deploying DineFlow?</h3>
           </div>
-          <p style="font-size: 0.78rem; color: #CBD5E1; line-height: 1.5; margin: 0 0 1.1rem 0;">
+          <p style="font-size: 0.78rem; color: var(--df-ink-sub); line-height: 1.5; margin: 0 0 1.1rem 0;">
             Schedule a 1-on-1 walkthrough with SaaS Creator <strong>Debashish Paul</strong> to activate a commercial license, pilot tabletop QR stands, or request custom features.
           </p>
           <div class="df-prospect-actions-grid">
@@ -2222,7 +2282,7 @@
             <a href="https://wa.me/919905608257?text=Hi%20Debashish,%20I'm%20interested%20in%20a%20commercial%20pilot%20of%20DineFlow" target="_blank" class="df-pill-btn btn-whatsapp-glow">
               <span>💬 WhatsApp</span>
             </a>
-            <a href="pitch-deck.html" target="_blank" class="df-pill-btn" style="background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.2); color: #E2E8F0;" title="Open printable 1-Pager Commercial Pitch Deck PDF">
+            <a href="pitch-deck.html" target="_blank" class="df-pill-btn" style="background: var(--df-track-bg); border-color: var(--border-light); color: var(--df-ink-soft);" title="Open printable 1-Pager Commercial Pitch Deck PDF">
               <span>📄 Pitch Deck</span>
             </a>
           </div>
@@ -2472,7 +2532,7 @@
       return `
         <div style="text-align: center; padding: 4rem 1rem; color: var(--text-dim);">
           <div style="font-size: 3rem; margin-bottom: 0.5rem;">🍽️</div>
-          <h4 style="font-size: 1.1rem; color: #fff; margin-bottom: 0.35rem;">No dishes match your search</h4>
+          <h4 style="font-size: 1.1rem; color: var(--df-ink-strong); margin-bottom: 0.35rem;">No dishes match your search</h4>
           <p style="font-size: 0.85rem;">Try clearing your search query or toggling filters.</p>
         </div>
       `;
@@ -2598,7 +2658,7 @@
               <div class="df-welcome-chips">
                 <div class="df-welcome-chip" id="chip-guest-wifi" title="Tap to copy Wi-Fi password">
                   <span>📶 Guest Wi-Fi: <strong>${tenant.wifiName}</strong></span>
-                  <span style="font-size: 0.68rem; color: #38BDF8; margin-left: 0.35rem;">(Tap to copy)</span>
+                  <span style="font-size: 0.68rem; color: var(--df-sky-ink, #38BDF8); margin-left: 0.35rem;">(Tap to copy)</span>
                 </div>
                 <div class="df-welcome-chip">
                   <span>⚡ <strong>&lt;50ms Edge Sync</strong></span>
@@ -2648,8 +2708,8 @@
           ${offers.length ? `
             <div class="df-offers-scroll">
               ${offers.map(o => {
-                const isHundred = (o.type === 'percentage' && Number(o.value) >= 100);
-                return `
+      const isHundred = (o.type === 'percentage' && Number(o.value) >= 100);
+      return `
                   <div class="df-offer-badge-card" data-code="${o.code}">
                     <div class="df-offer-icon-box">${isHundred ? '👑' : '🏷️'}</div>
                     <div class="df-offer-details">
@@ -2661,7 +2721,7 @@
                     </div>
                   </div>
                 `;
-              }).join('')}
+    }).join('')}
             </div>
           ` : ''}
 
@@ -2965,7 +3025,7 @@
         if (code && navigator.clipboard) {
           navigator.clipboard.writeText(code).then(() => {
             showToast(`Promo code "${code}" copied! Enter it in cart for your discount 🎉`, '🏷️');
-          }).catch(() => {});
+          }).catch(() => { });
         }
       });
     });
@@ -2995,7 +3055,7 @@
         if (typeof sessionStorage !== 'undefined') {
           sessionStorage.setItem(`df_welcome_${tenant.slug}_${table.id}`, 'true');
         }
-      } catch (e) {}
+      } catch (e) { }
     });
 
     document.getElementById('chip-guest-wifi')?.addEventListener('click', () => {
@@ -3075,7 +3135,7 @@
                         <input type="checkbox" class="addon-checkbox" data-name="${add.name}" data-price="${add.price}">
                         <span style="font-size: 0.85rem; font-weight: 600;">${add.name}</span>
                       </div>
-                      <span style="font-size: 0.85rem; font-weight: 700; color: var(--brand-primary);">+${tenant.currency}${add.price}</span>
+                      <span style="font-size: 0.85rem; font-weight: 700; color: var(--brand-ink, var(--brand-primary));">+${tenant.currency}${add.price}</span>
                     </label>
                   `).join('')}
                 </div>
@@ -3203,7 +3263,7 @@
             <div class="df-sheet-header">
               <div>
                 <h3 style="font-size: 1.2rem; font-weight: 700;">Your Cart</h3>
-                <span style="font-size: 0.75rem; color: var(--brand-primary); font-weight: 700;">Table ${table.id} • ${table.section}</span>
+                <span style="font-size: 0.75rem; color: var(--brand-ink, var(--brand-primary)); font-weight: 700;">Table ${table.id} • ${table.section}</span>
               </div>
               <button class="df-sheet-close" id="btn-close-cart">✕</button>
             </div>
@@ -3223,7 +3283,7 @@
                           ${item.customizations?.addOns?.length ? ` • Add-ons: ${item.customizations.addOns.join(', ')}` : ''}
                           ${item.specialInstructions ? ` • "${item.specialInstructions}"` : ''}
                         </div>
-                        <div style="font-size: 0.85rem; font-weight: 800; color: #fff; margin-top: 0.25rem;">
+                        <div style="font-size: 0.85rem; font-weight: 800; color: var(--df-ink-strong); margin-top: 0.25rem;">
                           ${tenant.currency}${item.price * item.quantity}
                         </div>
                       </div>
@@ -3252,7 +3312,7 @@
                     <span>${tenant.currency}${subtotal.toFixed(2)}</span>
                   </div>
                   ${discountAmount > 0 ? `
-                    <div class="df-bill-row" style="color: #10B981; font-weight: 700;">
+                    <div class="df-bill-row" style="color: var(--df-emerald-ink, #10B981); font-weight: 700;">
                       <span>Coupon Discount (${appliedCoupon?.code}${isFullDiscount ? ' • 100% Family Pass' : ''})</span>
                       <span>−${tenant.currency}${discountAmount.toFixed(2)}</span>
                     </div>
@@ -3265,7 +3325,7 @@
                     <span>Service Charge (${serviceRate}%)</span>
                     <span>${isFullDiscount ? '₹0.00 (Waived)' : `${tenant.currency}${service.toFixed(2)}`}</span>
                   </div>
-                  <div class="df-bill-row total" style="${isFullDiscount ? 'color: #10B981;' : ''}">
+                  <div class="df-bill-row total" style="${isFullDiscount ? 'color: var(--df-emerald-ink, #10B981);' : ''}">
                     <span>Grand Total</span>
                     <span>${isFullDiscount ? `${tenant.currency}0.00 (100% VIP Pass)` : `${tenant.currency}${grandTotal.toFixed(2)}`}</span>
                   </div>
@@ -3279,14 +3339,14 @@
 
                 <!-- Place Order CTA -->
                 <button class="df-splash-btn" id="btn-place-order" style="width: 100%; text-align: center; padding: 1rem; ${isFullDiscount ? 'background: linear-gradient(135deg, #10B981 0%, #059669 100%);' : ''}">
-                  ${isFullDiscount 
-                    ? `Place Order • ${tenant.currency}0.00 (VIP Family Pass) 🚀`
-                    : `Place Order • ${tenant.currency}${grandTotal.toFixed(2)} 🚀`}
+                  ${isFullDiscount
+            ? `Place Order • ${tenant.currency}0.00 (VIP Family Pass) 🚀`
+            : `Place Order • ${tenant.currency}${grandTotal.toFixed(2)} 🚀`}
                 </button>
               ` : `
                 <div style="text-align: center; padding: 3rem 1rem;">
                   <div style="font-size: 3.5rem; margin-bottom: 0.75rem;">🛒</div>
-                  <h4 style="font-size: 1.2rem; color: #fff; margin-bottom: 0.35rem;">Your Cart is Empty</h4>
+                  <h4 style="font-size: 1.2rem; color: var(--df-ink-strong); margin-bottom: 0.35rem;">Your Cart is Empty</h4>
                   <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Explore the chef's culinary specials and add dishes to start dining.</p>
                   <button class="df-pill-btn primary" id="btn-browse-empty-cart" style="padding: 0.65rem 1.5rem;">Browse Menu</button>
                 </div>
@@ -3489,19 +3549,19 @@
           <div class="df-sheet-header">
             <div>
               <h3 style="font-size: 1.2rem; font-weight: 700;">Live Order Tracking</h3>
-              <span style="font-size: 0.75rem; color: var(--brand-primary); font-weight: 700;">Table ${table.id} • ${table.section || 'Indoor'}</span>
+              <span style="font-size: 0.75rem; color: var(--brand-ink, var(--brand-primary)); font-weight: 700;">Table ${table.id} • ${table.section || 'Indoor'}</span>
             </div>
             <button class="df-sheet-close" id="btn-close-orders">✕</button>
           </div>
 
           <div class="df-sheet-body">
             ${activeOrder ? (
-              activeOrder.status === 'CANCELLED' ? `
-                <div class="df-order-tracking-card" style="border: 1.5px solid rgba(239, 68, 68, 0.45); background: linear-gradient(180deg, rgba(239, 68, 68, 0.12), rgba(15, 23, 42, 0.95)); padding: 1.25rem;">
+        activeOrder.status === 'CANCELLED' ? `
+                <div class="df-order-tracking-card" style="border: 1.5px solid rgba(239, 68, 68, 0.45); background: var(--df-alert-red-bg, linear-gradient(180deg, rgba(239, 68, 68, 0.12), rgba(15, 23, 42, 0.95))); padding: 1.25rem;">
                   <div class="df-tracking-header" style="border-bottom: 1px solid rgba(239, 68, 68, 0.25); padding-bottom: 0.75rem; margin-bottom: 1rem;">
                     <div>
-                      <span class="df-order-badge" style="background: rgba(239, 68, 68, 0.2); color: #EF4444; border: 1px solid rgba(239, 68, 68, 0.45);">#${activeOrder.id} • CANCELLED</span>
-                      <h4 style="font-size: 1.05rem; font-weight: 800; color: #fff; margin-top: 0.4rem;">
+                      <span class="df-order-badge" style="background: rgba(239, 68, 68, 0.2); color: var(--df-danger-title, #EF4444); border: 1px solid rgba(239, 68, 68, 0.45);">#${activeOrder.id} • CANCELLED</span>
+                      <h4 style="font-size: 1.05rem; font-weight: 800; color: var(--df-ink-strong); margin-top: 0.4rem;">
                         ${activeOrder.customerName}
                       </h4>
                     </div>
@@ -3509,10 +3569,10 @@
                   </div>
 
                   <div style="text-align: center; padding: 0.5rem 0 1rem 0;">
-                    <div style="font-size: 1.05rem; font-weight: 800; color: #EF4444; margin-bottom: 0.35rem;">
+                    <div style="font-size: 1.05rem; font-weight: 800; color: var(--df-danger-title, #EF4444); margin-bottom: 0.35rem;">
                       Order Not Confirmed
                     </div>
-                    <p style="font-size: 0.8rem; color: #FCA5A5; line-height: 1.45; margin: 0 auto 1.25rem auto; max-width: 340px;">
+                    <p style="font-size: 0.8rem; color: var(--df-danger-sub, #FCA5A5); line-height: 1.45; margin: 0 auto 1.25rem auto; max-width: 340px;">
                       ${activeOrder.cancelReason || `Floor staff was unable to verify diners seated at Table ${table.id}. No food was cooked.`}
                     </p>
                     <div style="display: flex; gap: 0.65rem; justify-content: center; flex-wrap: wrap;">
@@ -3530,7 +3590,7 @@
                   <div class="df-tracking-header">
                     <div>
                       <span class="df-order-badge">#${activeOrder.id}</span>
-                      <h4 style="font-size: 1.05rem; font-weight: 800; color: #fff; margin-top: 0.4rem;">
+                      <h4 style="font-size: 1.05rem; font-weight: 800; color: var(--df-ink-strong); margin-top: 0.4rem;">
                         ${activeOrder.customerName}
                       </h4>
                     </div>
@@ -3547,8 +3607,8 @@
                     <div class="df-customer-verify-alert" style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(217, 119, 6, 0.08)); border: 1.5px dashed rgba(245, 158, 11, 0.55); border-radius: 8px; padding: 0.7rem 0.85rem; margin-bottom: 1.15rem; display: flex; align-items: center; gap: 0.75rem;">
                       <span style="font-size: 1.4rem; animation: pulse 1.5s infinite;">⏳</span>
                       <div>
-                        <div style="font-size: 0.82rem; font-weight: 800; color: #FBBF24;">Awaiting Table Verification</div>
-                        <div style="font-size: 0.72rem; color: #FDE68A; line-height: 1.35; margin-top: 2px;">
+                        <div style="font-size: 0.82rem; font-weight: 800; color: var(--df-warn-title, #FBBF24);">Awaiting Table Verification</div>
+                        <div style="font-size: 0.72rem; color: var(--df-warn-sub, #FDE68A); line-height: 1.35; margin-top: 2px;">
                           Floor captain is verifying guests seated at <strong>Table ${table.id}</strong>. Cooking will start in seconds!
                         </div>
                       </div>
@@ -3557,8 +3617,8 @@
                     <div class="df-customer-verify-alert" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(5, 150, 105, 0.06)); border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 8px; padding: 0.65rem 0.85rem; margin-bottom: 1.15rem; display: flex; align-items: center; gap: 0.75rem;">
                       <span style="font-size: 1.25rem;">✅</span>
                       <div>
-                        <div style="font-size: 0.82rem; font-weight: 800; color: #34D399;">Table ${table.id} Verified & Accepted</div>
-                        <div style="font-size: 0.72rem; color: #A7F3D0; line-height: 1.35; margin-top: 2px;">
+                        <div style="font-size: 0.82rem; font-weight: 800; color: var(--df-ok-title, #34D399);">Table ${table.id} Verified & Accepted</div>
+                        <div style="font-size: 0.72rem; color: var(--df-ok-sub, #A7F3D0); line-height: 1.35; margin-top: 2px;">
                           Captain confirmed your table. Your dishes are being cooked fresh by our chef brigade!
                         </div>
                       </div>
@@ -3568,14 +3628,14 @@
                   <!-- 5-Step Animated Visual Stepper -->
                   <div class="df-stepper-track">
                     ${statusSteps.map((step, idx) => {
-                      const statusOrder = ['RECEIVED', 'CONFIRMED', 'PREPARING', 'READY', 'SERVED', 'COMPLETED'];
-                      const currentIdx = statusOrder.indexOf(activeOrder.status);
-                      const stepIdx = statusOrder.indexOf(step.key);
+          const statusOrder = ['RECEIVED', 'CONFIRMED', 'PREPARING', 'READY', 'SERVED', 'COMPLETED'];
+          const currentIdx = statusOrder.indexOf(activeOrder.status);
+          const stepIdx = statusOrder.indexOf(step.key);
 
-                      const isDone = currentIdx > stepIdx;
-                      const isActive = currentIdx === stepIdx;
+          const isDone = currentIdx > stepIdx;
+          const isActive = currentIdx === stepIdx;
 
-                      return `
+          return `
                         <div class="df-step-node ${isDone ? 'completed' : ''} ${isActive ? 'active' : ''}">
                           <div class="df-step-circle">
                             ${isDone ? '✓' : idx + 1}
@@ -3584,25 +3644,25 @@
                           <div class="df-step-time">${step.desc}</div>
                         </div>
                       `;
-                    }).join('')}
+        }).join('')}
                   </div>
                 </div>
 
                 <!-- Ordered Items List -->
-                <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1rem; margin-bottom: 1.5rem;">
+                <div style="background: var(--df-surface-panel); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1rem; margin-bottom: 1.5rem;">
                   <h4 style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.75rem; text-transform: uppercase;">
                     Ordered Items
                   </h4>
                   ${activeOrder.items.map(item => `
-                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); font-size: 0.85rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0; border-bottom: 1px solid var(--border-subtle); font-size: 0.85rem;">
                       <div>
-                        <span style="font-weight: 700; color: #fff;">${item.quantity} ×</span>
+                        <span style="font-weight: 700; color: var(--df-ink-strong);">${item.quantity} ×</span>
                         <span>${item.name}</span>
                       </div>
                       <span style="font-weight: 700;">${tenant.currency}${item.price * item.quantity}</span>
                     </div>
                   `).join('')}
-                  <div style="display: flex; justify-content: space-between; margin-top: 0.75rem; font-weight: 800; font-size: 0.95rem; color: var(--brand-primary);">
+                  <div style="display: flex; justify-content: space-between; margin-top: 0.75rem; font-weight: 800; font-size: 0.95rem; color: var(--brand-ink, var(--brand-primary));">
                     <span>Total Amount</span>
                     <span>${tenant.currency}${activeOrder.total.toFixed(2)}</span>
                   </div>
@@ -3618,10 +3678,10 @@
                   </button>
                 </div>
               `
-            ) : `
+      ) : `
               <div style="text-align: center; padding: 3rem 1rem;">
                 <div style="font-size: 3rem; margin-bottom: 0.75rem;">📋</div>
-                <h4 style="font-size: 1.15rem; color: #fff; margin-bottom: 0.35rem;">No Active Orders Yet</h4>
+                <h4 style="font-size: 1.15rem; color: var(--df-ink-strong); margin-bottom: 0.35rem;">No Active Orders Yet</h4>
                 <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Browse our chef's specials and place an order for Table ${table.id}.</p>
                 <button class="df-pill-btn primary" id="btn-browse-orders">Browse Menu</button>
               </div>
@@ -3667,7 +3727,7 @@
           <div class="df-sheet-header">
             <div>
               <h3 style="font-size: 1.2rem; font-weight: 700;">What do you need?</h3>
-              <span style="font-size: 0.75rem; color: var(--brand-primary); font-weight: 700;">Staff notification for Table ${table.id}</span>
+              <span style="font-size: 0.75rem; color: var(--brand-ink, var(--brand-primary)); font-weight: 700;">Staff notification for Table ${table.id}</span>
             </div>
             <button class="df-sheet-close" id="btn-close-staff">✕</button>
           </div>
@@ -3779,7 +3839,7 @@
             <div class="df-sheet-header">
               <div>
                 <h3 style="font-size: 1.2rem; font-weight: 700;">Table Bill Status</h3>
-                <span style="font-size: 0.75rem; color: var(--brand-primary); font-weight: 700;">Table ${table.id} • ${table.section}</span>
+                <span style="font-size: 0.75rem; color: var(--brand-ink, var(--brand-primary)); font-weight: 700;">Table ${table.id} • ${table.section}</span>
               </div>
               <button class="df-sheet-close" id="btn-close-bill">✕</button>
             </div>
@@ -3787,10 +3847,10 @@
             <div class="df-sheet-body">
               <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: var(--radius-md); padding: 1.5rem 1.25rem; text-align: center; margin-bottom: 1.25rem;">
                 <div style="font-size: 2.5rem; margin-bottom: 0.35rem;">✅</div>
-                <span class="df-micro-badge" style="background: rgba(16, 185, 129, 0.2); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.4); font-size: 0.75rem; padding: 0.2rem 0.65rem; margin-bottom: 0.5rem;">
+                <span class="df-micro-badge" style="background: rgba(16, 185, 129, 0.2); color: var(--df-emerald-ink, #10B981); border: 1px solid rgba(16, 185, 129, 0.4); font-size: 0.75rem; padding: 0.2rem 0.65rem; margin-bottom: 0.5rem;">
                   Paid &amp; Settled ✓
                 </span>
-                <div style="font-size: 2.2rem; font-weight: 800; font-family: var(--font-heading); color: #10B981; margin: 0.35rem 0 0.2rem;">
+                <div style="font-size: 2.2rem; font-weight: 800; font-family: var(--font-heading); color: var(--df-emerald-ink, #10B981); margin: 0.35rem 0 0.2rem;">
                   ${tenant.currency}0.00
                 </div>
                 <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">
@@ -3799,14 +3859,14 @@
               </div>
 
               ${settledOrders.length > 0 || latestSettledBill ? `
-                <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin-bottom: 1.25rem;">
+                <div style="background: var(--df-surface-panel); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin-bottom: 1.25rem;">
                   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
                     <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Settled Receipt Summary</span>
-                    <span style="font-size: 0.75rem; color: #10B981; font-weight: 700;">Completed</span>
+                    <span style="font-size: 0.75rem; color: var(--df-emerald-ink, #10B981); font-weight: 700;">Completed</span>
                   </div>
-                  <div style="display: flex; justify-content: space-between; font-size: 0.85rem; padding: 0.25rem 0; color: #fff;">
+                  <div style="display: flex; justify-content: space-between; font-size: 0.85rem; padding: 0.25rem 0; color: var(--df-ink-strong);">
                     <span>Total Amount Paid</span>
-                    <strong style="color: var(--brand-primary);">${tenant.currency}${settledTotal > 0 ? settledTotal.toFixed(2) : '0.00'}</strong>
+                    <strong style="color: var(--brand-ink, var(--brand-primary));">${tenant.currency}${settledTotal > 0 ? settledTotal.toFixed(2) : '0.00'}</strong>
                   </div>
                   ${latestSettledBill ? `
                     <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-dim); margin-top: 0.2rem;">
@@ -3856,25 +3916,25 @@
           <div class="df-sheet-header">
             <div>
               <h3 style="font-size: 1.2rem; font-weight: 700;">Request Table Bill</h3>
-              <span style="font-size: 0.75rem; color: var(--brand-primary); font-weight: 700;">Table ${table.id} • ${table.section}</span>
+              <span style="font-size: 0.75rem; color: var(--brand-ink, var(--brand-primary)); font-weight: 700;">Table ${table.id} • ${table.section}</span>
             </div>
             <button class="df-sheet-close" id="btn-close-bill">✕</button>
           </div>
 
           <div class="df-sheet-body">
-            <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.25rem; text-align: center; margin-bottom: 1.25rem;">
+            <div style="background: var(--df-surface-panel); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.25rem; text-align: center; margin-bottom: 1.25rem;">
               <span style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;">Total Table Balance</span>
-              <div style="font-size: 2.25rem; font-weight: 800; font-family: var(--font-heading); color: var(--brand-primary); margin: 0.25rem 0 0.5rem;">
+              <div style="font-size: 2.25rem; font-weight: 800; font-family: var(--font-heading); color: var(--brand-ink, var(--brand-primary)); margin: 0.25rem 0 0.5rem;">
                 ${tenant.currency}${totalAmount.toFixed(2)}
               </div>
               <p style="font-size: 0.75rem; color: var(--text-muted); margin: 0;">Includes 5% GST and 5% Service Charge</p>
             </div>
 
             <!-- Ordered Dishes Summary Breakdown -->
-            <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 0.85rem 1rem; margin-bottom: 1.25rem;">
+            <div style="background: var(--df-surface-panel); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 0.85rem 1rem; margin-bottom: 1.25rem;">
               <div style="font-size: 0.72rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; margin-bottom: 0.5rem;">Unpaid Items (${unpaidOrders.length} order${unpaidOrders.length > 1 ? 's' : ''})</div>
               ${unpaidOrders.flatMap(o => o.items || []).map(item => `
-                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; padding: 0.25rem 0; color: #e2e8f0;">
+                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; padding: 0.25rem 0; color: var(--df-ink-soft);">
                   <span>${item.quantity} × ${item.name}</span>
                   <strong>${tenant.currency}${(item.price * item.quantity).toFixed(2)}</strong>
                 </div>
@@ -3884,7 +3944,7 @@
             ${pendingBill ? `
               <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: var(--radius-md); padding: 0.85rem 1rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.65rem;">
                 <span style="font-size: 1.25rem;">⏳</span>
-                <div style="font-size: 0.8rem; color: #F59E0B;">
+                <div style="font-size: 0.8rem; color: var(--df-amber-ink, #F59E0B);">
                   <strong>Bill Request Pending:</strong> Server notified (${pendingBill.paymentMethod}). Bringing bill to Table ${table.id}.
                 </div>
               </div>
@@ -4050,7 +4110,7 @@
           <div class="df-sheet-header">
             <div>
               <h3 style="font-size: 1.2rem; font-weight: 700;">Rate Your Experience</h3>
-              <span style="font-size: 0.75rem; color: var(--brand-primary); font-weight: 700;">Dining at Table ${table.id}</span>
+              <span style="font-size: 0.75rem; color: var(--brand-ink, var(--brand-primary)); font-weight: 700;">Dining at Table ${table.id}</span>
             </div>
             <button class="df-sheet-close" id="btn-close-feedback">✕</button>
           </div>
@@ -4067,7 +4127,7 @@
         { key: 'ambience', label: 'Restaurant Ambience & Music' }
       ].map(dim => `
               <div style="margin-bottom: 1rem;">
-                <label style="font-size: 0.82rem; font-weight: 700; color: #fff;">${dim.label}</label>
+                <label style="font-size: 0.82rem; font-weight: 700; color: var(--df-ink-strong);">${dim.label}</label>
                 <div class="df-rating-stars" data-dim="${dim.key}">
                   ${[1, 2, 3, 4, 5].map(star => `
                     <span class="star active" data-val="${star}">★</span>
@@ -4077,12 +4137,12 @@
             `).join('')}
 
             <div style="margin-bottom: 1rem;">
-              <label style="font-size: 0.82rem; font-weight: 700; color: #fff; margin-bottom: 0.4rem; display: block;">Your Name (Optional)</label>
-              <input type="text" id="feedback-name" placeholder="e.g. Purba, Krish, Sneha..." style="width: 100%; font-size: 0.85rem; padding: 0.65rem 0.85rem; background: rgba(255,255,255,0.06); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: #fff; box-sizing: border-box;">
+              <label style="font-size: 0.82rem; font-weight: 700; color: var(--df-ink-strong); margin-bottom: 0.4rem; display: block;">Your Name (Optional)</label>
+              <input type="text" id="feedback-name" placeholder="e.g. Purba, Krish, Sneha..." style="width: 100%; font-size: 0.85rem; padding: 0.65rem 0.85rem; background: var(--df-surface-chip); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: var(--df-ink-strong); box-sizing: border-box;">
             </div>
 
             <div style="margin-bottom: 1.5rem;">
-              <label style="font-size: 0.82rem; font-weight: 700; color: #fff; margin-bottom: 0.4rem; display: block;">Your Review (Optional)</label>
+              <label style="font-size: 0.82rem; font-weight: 700; color: var(--df-ink-strong); margin-bottom: 0.4rem; display: block;">Your Review (Optional)</label>
               <textarea id="feedback-comment" rows="3" placeholder="Tell us what you loved, or what we can do better..." style="width: 100%; resize: none; font-size: 0.85rem;"></textarea>
             </div>
 
@@ -4242,20 +4302,20 @@
               <a href="?view=hub&section=restaurant-directory" class="df-venue-footer-link">
                 <span>🏢 Outlets Directory ↗</span>
               </a>
-              <a href="?view=super-admin" class="df-venue-footer-link" style="color: #818CF8;">
+              <a href="?view=super-admin" class="df-venue-footer-link" style="color: var(--df-indigo-ink, #818CF8);">
                 <span>⚡ Platform HQ</span>
               </a>
             </div>
           </div>
         </div>
         <div class="df-top-actions">
-          <div class="df-cloud-sync-pill" title="Live PostgreSQL Realtime Stream Active" style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.72rem; font-weight: 700; background: rgba(16, 185, 129, 0.12); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.35); padding: 0.28rem 0.65rem; border-radius: 999px;">
+          <div class="df-cloud-sync-pill" title="Live PostgreSQL Realtime Stream Active" style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.72rem; font-weight: 700; background: rgba(16, 185, 129, 0.12); color: var(--df-emerald-ink, #10B981); border: 1px solid rgba(16, 185, 129, 0.35); padding: 0.28rem 0.65rem; border-radius: 999px;">
             <span style="display:inline-block; width:7px; height:7px; border-radius:50%; background:#10B981; box-shadow: 0 0 8px #10B981;"></span>
             <span class="df-hide-mobile">Postgres </span>Live
           </div>
           <div class="df-session-status-badge" title="Active Session: ${state.session?.user?.roleTitle || 'Staff Member'}">
             <span>${state.session?.user?.avatarEmoji || '👨‍🍳'}</span>
-            <span style="font-weight: 600; color: #fff;">${state.session?.user?.name || 'Staff User'}</span>
+            <span style="font-weight: 600; color: var(--df-ink-strong);">${state.session?.user?.name || 'Staff User'}</span>
             <span class="df-role-tag">${state.session?.role === 'SUPER_ADMIN' ? 'SUPER ADMIN' : 'STAFF'}</span>
           </div>
           <button id="btn-admin-tone-cycle" class="df-pill-btn" title="Synthesized Audio Alert Profile (Click to preview & cycle)">
@@ -4324,7 +4384,7 @@
             <div class="df-sidebar-venue-box">
               <div class="df-sidebar-venue-head">
                 <span>Switch Outlet</span>
-                <span style="font-size: 0.62rem; color: var(--brand-primary);">${Object.keys(state.tenants || {}).length || 3} Venues</span>
+                <span style="font-size: 0.62rem; color: var(--brand-ink, var(--brand-primary));">${Object.keys(state.tenants || {}).length || 3} Venues</span>
               </div>
               <div class="df-sidebar-venue-list">
                 ${Object.values(state.tenants || {}).map(t => `
@@ -4346,7 +4406,7 @@
               <span style="font-size: 0.68rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 0.35rem;">
                 <span>📊</span> Shift Operations Telemetry
               </span>
-              <button id="btn-toggle-stats-bar" type="button" style="background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-subtle); color: var(--brand-primary); font-size: 0.65rem; font-weight: 700; cursor: pointer; padding: 0.15rem 0.5rem; border-radius: 99px; display: inline-flex; align-items: center; gap: 0.25rem;" title="Collapse/Expand metrics to maximize ticket viewing area">
+              <button id="btn-toggle-stats-bar" type="button" style="background: var(--df-surface-chip); border: 1px solid var(--border-subtle); color: var(--brand-ink, var(--brand-primary)); font-size: 0.65rem; font-weight: 700; cursor: pointer; padding: 0.15rem 0.5rem; border-radius: 99px; display: inline-flex; align-items: center; gap: 0.25rem;" title="Collapse/Expand metrics to maximize ticket viewing area">
                 <span id="stats-toggle-icon">▲ Hide Metrics</span>
               </button>
             </div>
@@ -4366,7 +4426,7 @@
               <div class="df-stat-card">
                 <span class="df-stat-label">Active Tables</span>
                 <div class="df-stat-val">${activeTablesCount} / ${tenantTables.length}</div>
-                <span class="df-stat-change" style="color: var(--brand-primary);">${((activeTablesCount / (tenantTables.length || 1)) * 100).toFixed(0)}% Occupancy</span>
+                <span class="df-stat-change" style="color: var(--brand-ink, var(--brand-primary));">${((activeTablesCount / (tenantTables.length || 1)) * 100).toFixed(0)}% Occupancy</span>
               </div>
               <div class="df-stat-card">
                 <span class="df-stat-label">Pending Staff Calls</span>
@@ -4381,7 +4441,7 @@
             <!-- Operations OS Footer -->
             <footer class="df-admin-footer" style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
               <div style="font-size: 0.82rem; color: var(--text-dim);">
-                Designed &amp; Engineered by <a href="../" class="df-credit-link" style="color: var(--brand-primary); font-weight: 700;">Debashish Paul</a> • DineFlow Restaurant OS
+                Designed &amp; Engineered by <a href="../" class="df-credit-link" style="color: var(--brand-ink, var(--brand-primary)); font-weight: 700;">Debashish Paul</a> • DineFlow Restaurant OS
               </div>
               <a href="../projects" class="df-back-portfolio-btn">
                 <span>← Back to Portfolio</span>
@@ -4526,16 +4586,16 @@
             <div style="display: flex; align-items: center; gap: 0.75rem;">
               <span style="font-size: 1.4rem;">🔔</span>
               <div>
-                <div style="font-size: 0.85rem; font-weight: 800; color: #fff;">
+                <div style="font-size: 0.85rem; font-weight: 800; color: var(--df-ink-strong);">
                   Active Waiter / Table Requests (${tenantPendingCalls.length})
                 </div>
-                <div style="font-size: 0.72rem; color: #FCA5A5; font-weight: 600;">
+                <div style="font-size: 0.72rem; color: var(--df-danger-sub, #FCA5A5); font-weight: 600;">
                   ${tenantPendingCalls.map(r => `<strong>Table ${r.tableId}</strong>: ${r.label}`).join(' • ')}
                 </div>
               </div>
             </div>
             <div style="display: flex; gap: 0.35rem;">
-              <button class="df-pill-btn btn-admin-view-calls" style="font-size: 0.72rem; padding: 0.3rem 0.75rem; background: #EF4444; border-color: #EF4444; color: #fff; font-weight: 700;">
+              <button class="df-pill-btn btn-admin-view-calls" style="font-size: 0.72rem; padding: 0.3rem 0.75rem; background: #DC2626; border-color: #DC2626; color: #fff; font-weight: 700;">
                 View & Attend All →
               </button>
             </div>
@@ -4545,7 +4605,7 @@
 
       ${(() => {
         const tenantSlug = tenant.slug || tenant.id || 'the-urban-plate';
-        const unverifiedOrders = (state.orders || []).filter(o => 
+        const unverifiedOrders = (state.orders || []).filter(o =>
           (!o.tenantId || o.tenantId === tenantSlug) &&
           (o.status === 'RECEIVED' || o.status === 'CONFIRMED') &&
           o.verificationStatus !== 'VERIFIED'
@@ -4557,16 +4617,16 @@
             <div style="display: flex; align-items: center; gap: 0.75rem;">
               <span style="font-size: 1.4rem; animation: pulse 1.5s infinite;">🛡️</span>
               <div>
-                <div style="font-size: 0.85rem; font-weight: 800; color: #FBBF24;">
+                <div style="font-size: 0.85rem; font-weight: 800; color: var(--df-warn-title, #FBBF24);">
                   ${unverifiedOrders.length} QR Order${unverifiedOrders.length > 1 ? 's' : ''} Awaiting Floor Verification (Anti-Spoof Gate)
                 </div>
-                <div style="font-size: 0.72rem; color: #FDE68A; font-weight: 600;">
+                <div style="font-size: 0.72rem; color: var(--df-warn-sub, #FDE68A); font-weight: 600;">
                   Check seated guests at ${uniqueTables.map(t => `<strong>Table ${t}</strong>`).join(', ')} before firing to kitchen.
                 </div>
               </div>
             </div>
             <div style="display: flex; gap: 0.35rem;">
-              <button class="df-pill-btn btn-accept-all-unverified" style="font-size: 0.72rem; padding: 0.3rem 0.75rem; background: #10B981; border-color: #10B981; color: #fff; font-weight: 700; box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);">
+              <button class="df-pill-btn btn-accept-all-unverified" style="font-size: 0.72rem; padding: 0.3rem 0.75rem; background: #047857; border-color: #047857; color: #fff; font-weight: 700; box-shadow: 0 2px 8px rgba(4, 120, 87, 0.28);">
                 ✅ Verify All Seated
               </button>
             </div>
@@ -4598,8 +4658,8 @@
           return `
                   <div class="df-order-admin-card ${isOverdue ? 'df-card-overdue' : (isWarning ? 'df-card-warning' : '')}" draggable="true" data-order-id="${order.id}" data-current-status="${order.status}">
                     <!-- Card Top Header: Table + Order ID on left, Elapsed Timer on right -->
-                    <div class="df-order-card-header" style="display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; width: 100%;">
-                      <div style="display: flex; align-items: center; gap: 0.35rem; min-width: 0; flex-shrink: 1;">
+                    <div class="df-order-card-header" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.28rem 0.4rem; width: 100%;">
+                      <div style="display: flex; align-items: center; gap: 0.35rem; min-width: 0; flex: 1 1 auto; flex-wrap: wrap;">
                         <span class="df-drag-handle" title="Drag ticket across stages" style="flex-shrink: 0; cursor: grab; display: inline-flex; align-items: center; opacity: 0.75;">
                           <svg width="8" height="13" viewBox="0 0 8 13" fill="currentColor">
                             <circle cx="2" cy="2" r="1.3" />
@@ -4611,10 +4671,10 @@
                           </svg>
                         </span>
                         <span class="df-order-card-table" style="white-space: nowrap; font-weight: 800; font-size: 0.85rem;">Table ${order.tableId}</span>
-                        <span class="df-order-card-id" style="font-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace; font-size: 0.72rem; font-weight: 700; color: #38BDF8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.28); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.3px; white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; line-height: 1.3;" title="Order ID #${order.id}">#${order.id}</span>
+                        <span class="df-order-card-id" style="font-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace; font-size: 0.72rem; font-weight: 700; color: var(--df-sky-ink, #38BDF8); background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.28); padding: 1px 6px; border-radius: 4px; letter-spacing: 0.3px; white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; line-height: 1.3;" title="Order ID #${order.id}">#${order.id}</span>
                       </div>
                       <div style="flex-shrink: 0;">
-                        <span class="df-elapsed-badge" data-order-timestamp="${orderDate.getTime()}" style="font-size: 0.68rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; white-space: nowrap; display: inline-flex; align-items: center; gap: 2px; ${isOverdue ? 'background: rgba(239, 68, 68, 0.2); color: #EF4444; border: 1px solid rgba(239, 68, 68, 0.4);' : (isWarning ? 'background: rgba(245, 158, 11, 0.2); color: #F59E0B; border: 1px solid rgba(245, 158, 11, 0.4);' : 'background: rgba(148, 163, 184, 0.12); color: #94A3B8;')}">
+                        <span class="df-elapsed-badge" data-order-timestamp="${orderDate.getTime()}" style="font-size: 0.68rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; white-space: nowrap; display: inline-flex; align-items: center; gap: 2px; ${isOverdue ? 'background: rgba(239, 68, 68, 0.2); color: #EF4444; border: 1px solid rgba(239, 68, 68, 0.4);' : (isWarning ? 'background: rgba(245, 158, 11, 0.2); color: #B45309; border: 1px solid rgba(245, 158, 11, 0.4);' : 'background: rgba(148, 163, 184, 0.16); color: var(--text-muted);')}">
                           &#9201; ${elapsedMins}m${isOverdue ? ' LATE' : ''}
                         </span>
                       </div>
@@ -4622,7 +4682,7 @@
 
                     <!-- Customer Meta Row: Clean and uncrowded without double-pill stacking -->
                     <div class="df-order-card-customer-row" style="display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; width: 100%;">
-                      <span style="font-size: 0.82rem; font-weight: 700; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1;">
+                      <span style="font-size: 0.82rem; font-weight: 700; color: var(--df-ink-strong); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1;">
                         ${order.customerName}
                       </span>
                       ${(!isUnverified && isIncoming) ? `
@@ -4636,14 +4696,14 @@
                       <!-- Waiter Confirmation & Kitchen Fire Gate -->
                       <div class="df-verification-gate" style="${!isUnverified ? 'border-color: rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.08);' : ''}">
                         <div class="df-vg-header">
-                          <div class="df-vg-title" style="${!isUnverified ? 'color: #38BDF8;' : ''}">
+                          <div class="df-vg-title" style="${!isUnverified ? 'color: var(--df-sky-ink, #38BDF8);' : ''}">
                             <span>${isUnverified ? '⚠️ Table Check' : '📥 Incoming Order'}</span>
                           </div>
-                          <span class="df-vg-badge" style="${!isUnverified ? 'background: rgba(56, 189, 248, 0.2); color: #38BDF8; border-color: rgba(56, 189, 248, 0.4);' : ''}">
+                          <span class="df-vg-badge" style="${!isUnverified ? 'background: rgba(56, 189, 248, 0.2); color: var(--df-sky-ink, #38BDF8); border-color: rgba(56, 189, 248, 0.4);' : ''}">
                             ${isUnverified ? 'Anti-Spoof' : '✓ Seated Table'}
                           </span>
                         </div>
-                        <p class="df-vg-desc" style="${!isUnverified ? 'color: #BAE6FD;' : ''}">
+                        <p class="df-vg-desc" style="${!isUnverified ? 'color: var(--df-info-sub, #BAE6FD);' : ''}">
                           ${isUnverified ? `Check if guests are seated at <strong>Table ${order.tableId}</strong> before firing to kitchen:` : `Accept new order ticket from <strong>Table ${order.tableId}</strong>:`}
                         </p>
                         <div class="df-vg-actions">
@@ -4669,9 +4729,9 @@
                       </div>
                     ` : ''}
                     <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-subtle); padding-top: 0.45rem; margin-top: auto; flex-wrap: wrap; gap: 0.35rem;">
-                      <span style="font-size: 0.85rem; font-weight: 800; color: var(--brand-primary);">${tenant.currency}${order.total.toFixed(0)}</span>
+                      <span style="font-size: 0.85rem; font-weight: 800; color: var(--brand-ink, var(--brand-primary));">${tenant.currency}${order.total.toFixed(0)}</span>
                       <div style="display: flex; gap: 0.35rem; align-items: center; flex-wrap: wrap;">
-                        <button class="df-pill-btn btn-print-kot" data-id="${order.id}" title="Print 80mm Kitchen Order Ticket (KOT)" style="font-size: 0.68rem; padding: 0.25rem 0.5rem; background: rgba(255,255,255,0.06); border: 1px solid var(--border-subtle); color: var(--text-muted);">&#128424; KOT</button>
+                        <button class="df-pill-btn btn-print-kot" data-id="${order.id}" title="Print 80mm Kitchen Order Ticket (KOT)" style="font-size: 0.68rem; padding: 0.25rem 0.5rem; background: var(--df-surface-chip); border: 1px solid var(--border-subtle); color: var(--text-muted);">&#128424; KOT</button>
                         ${isUnverified ? '' : `
                           ${order.status === 'RECEIVED' || order.status === 'CONFIRMED' ? `
                             <button class="df-pill-btn primary btn-status-next" data-id="${order.id}" data-next="PREPARING" style="font-size: 0.68rem; padding: 0.25rem 0.65rem;">
@@ -4716,7 +4776,7 @@
       if (!order) return;
       order.verificationStatus = 'VERIFIED';
       order.status = 'PREPARING'; // Fire straight to kitchen brigade
-      
+
       const tenantSlug = tenant.slug || tenant.id || 'the-urban-plate';
       const targetTable = state.tables.find(t => t.id === order.tableId && (!t.tenantId || t.tenantId === tenantSlug));
       if (targetTable) {
@@ -5154,15 +5214,15 @@
       <div class="df-floor-metrics-bar" style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.25rem; align-items: center; background: var(--bg-card); border: 1px solid var(--border-subtle); padding: 0.75rem 1rem; border-radius: var(--radius-md);">
         <div style="display: flex; gap: 1.2rem; align-items: center; flex: 1; flex-wrap: wrap;">
           <span style="font-size: 0.82rem; color: var(--text-muted);">
-            Total: <strong style="color: #fff;">${tenantTables.length}</strong>
+            Total: <strong style="color: var(--df-ink-strong);">${tenantTables.length}</strong>
           </span>
-          <span style="font-size: 0.82rem; color: #10B981;">
-            🟢 Available: <strong style="color: #10B981;">${tenantTables.filter(t => t.status === 'available').length}</strong>
+          <span style="font-size: 0.82rem; color: var(--df-emerald-ink, #10B981);">
+            🟢 Available: <strong style="color: var(--df-emerald-ink, #10B981);">${tenantTables.filter(t => t.status === 'available').length}</strong>
           </span>
           <span style="font-size: 0.82rem; color: #EF4444;">
             🔴 Occupied: <strong style="color: #EF4444;">${tenantTables.filter(t => t.status === 'occupied').length}</strong>
           </span>
-          <span style="font-size: 0.82rem; color: var(--brand-primary);">
+          <span style="font-size: 0.82rem; color: var(--brand-ink, var(--brand-primary));">
             📊 Occupancy: <strong>${tenantTables.length ? Math.round((tenantTables.filter(t => t.status === 'occupied').length / tenantTables.length) * 100) : 0}%</strong>
           </span>
         </div>
@@ -5185,15 +5245,15 @@
       return `
             <div class="df-table-admin-card" data-table-status="${table.status}">
               <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
-                <h4 style="font-size: 1.05rem; font-weight: 800; color: #fff;">${table.name}</h4>
+                <h4 style="font-size: 1.05rem; font-weight: 800; color: var(--df-ink-strong);">${table.name}</h4>
                 <div style="display: flex; gap: 0.35rem; align-items: center; flex-wrap: wrap; justify-content: flex-end;">
                   ${hasUnverifiedOrder ? `
-                    <span class="df-micro-badge" style="background: rgba(245, 158, 11, 0.22); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.5); font-size: 0.65rem; padding: 2px 6px;" title="Incoming QR order awaiting seated verification">
+                    <span class="df-micro-badge" style="background: rgba(245, 158, 11, 0.22); color: var(--df-warn-title, #FBBF24); border: 1px solid rgba(245, 158, 11, 0.5); font-size: 0.65rem; padding: 2px 6px;" title="Incoming QR order awaiting seated verification">
                       ⚠️ Verify Order
                     </span>
                   ` : ''}
                   ${isBillPending ? `
-                    <span class="df-micro-badge" style="background: rgba(239, 68, 68, 0.18); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.4); font-size: 0.65rem; padding: 2px 6px;" title="Customer bill is pending settlement">
+                    <span class="df-micro-badge" style="background: rgba(239, 68, 68, 0.18); color: var(--df-danger-sub, #FCA5A5); border: 1px solid rgba(239, 68, 68, 0.4); font-size: 0.65rem; padding: 2px 6px;" title="Customer bill is pending settlement">
                       💳 Bill Pending
                     </span>
                   ` : ''}
@@ -5230,7 +5290,7 @@
     }).join('') : `
           <div style="grid-column: 1 / -1; text-align: center; padding: 3.5rem 1rem; color: var(--text-muted); background: var(--bg-card); border-radius: var(--radius-md); border: 1px dashed var(--border-subtle);">
             <div style="font-size: 2.5rem; margin-bottom: 0.65rem;">🪑</div>
-            <h4 style="color: #fff; font-size: 1.1rem; font-weight: 800; margin-bottom: 0.35rem;">No Tables Configured Yet</h4>
+            <h4 style="color: var(--df-ink-strong); font-size: 1.1rem; font-weight: 800; margin-bottom: 0.35rem;">No Tables Configured Yet</h4>
             <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1.25rem; max-width: 400px; margin-left: auto; margin-right: auto;">Add dining tables with custom seating capacity, dining zones, and instant high-precision vector QR codes.</p>
             <button class="df-pill-btn primary" id="btn-add-table-empty" style="padding: 0.6rem 1.25rem; font-weight: 800;">+ Add First Table</button>
           </div>
@@ -5433,14 +5493,14 @@
 
     modalContainer.innerHTML = `
       <div class="df-modal-backdrop active" id="add-table-backdrop">
-        <div class="df-bottom-sheet" style="max-width: 540px; align-self: center; border-radius: 20px; background: #0E131F; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 24px 60px rgba(0,0,0,0.85); overflow: hidden;">
+        <div class="df-bottom-sheet" style="max-width: 540px; align-self: center; border-radius: 20px; background: var(--df-sheet-bg); border: 1px solid var(--df-border-sheet); box-shadow: var(--shadow-lg); overflow: hidden;">
           <div class="df-sheet-header" style="padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
             <div style="display: flex; align-items: center; gap: 0.65rem;">
-              <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(229, 169, 60, 0.15); color: var(--brand-primary); display: flex; align-items: center; justify-content: center; font-size: 1.3rem;">
+              <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(229, 169, 60, 0.15); color: var(--brand-ink, var(--brand-primary)); display: flex; align-items: center; justify-content: center; font-size: 1.3rem;">
                 🪑
               </div>
               <div>
-                <h3 style="font-size: 1.15rem; font-weight: 800; color: #fff; margin: 0;">Add Dining Table</h3>
+                <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--df-ink-strong); margin: 0;">Add Dining Table</h3>
                 <span style="font-size: 0.72rem; color: var(--text-dim);">${tenant.name} • Capacity &amp; Floor Provisioning</span>
               </div>
             </div>
@@ -5453,14 +5513,14 @@
               <!-- 1. Table ID & Display Name -->
               <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 0.85rem;">
                 <div>
-                  <label style="font-size: 0.78rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.35rem; display: block;">
+                  <label style="font-size: 0.78rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.35rem; display: block;">
                     Table Identifier / Code *
                   </label>
                   <input type="text" id="new-table-id" value="${defaultTableId}" placeholder="e.g. T22, BV-09" style="width: 100%; text-transform: uppercase; font-weight: 800; letter-spacing: 0.5px;" required>
                   <span id="table-id-error" style="display: none; font-size: 0.7rem; color: #EF4444; margin-top: 0.25rem; font-weight: 600;">⚠️ Table ID already in use</span>
                 </div>
                 <div>
-                  <label style="font-size: 0.78rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.35rem; display: block;">
+                  <label style="font-size: 0.78rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.35rem; display: block;">
                     Display Name *
                   </label>
                   <input type="text" id="new-table-name" value="${defaultTableName}" placeholder="e.g. Table T22, Patio 04" style="width: 100%; font-weight: 700;" required>
@@ -5470,7 +5530,7 @@
               <!-- 2. Seating Capacity (Core User Request) -->
               <div>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem;">
-                  <label style="font-size: 0.78rem; font-weight: 700; color: #E2E8F0;">
+                  <label style="font-size: 0.78rem; font-weight: 700; color: var(--df-ink-soft);">
                     Seating Capacity *
                   </label>
                   <span style="font-size: 0.72rem; color: var(--text-dim);">Max covers/guests per sitting</span>
@@ -5501,19 +5561,19 @@
                 </div>
 
                 <!-- Fine-tuning Stepper -->
-                <div style="display: flex; align-items: center; gap: 0.65rem; background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 0.35rem 0.65rem;">
-                  <button type="button" id="btn-cap-minus" style="width: 34px; height: 34px; border-radius: 8px; background: rgba(255,255,255,0.08); color: #fff; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; font-weight: bold; cursor: pointer;">−</button>
+                <div style="display: flex; align-items: center; gap: 0.65rem; background: var(--df-surface-panel); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 0.35rem 0.65rem;">
+                  <button type="button" id="btn-cap-minus" style="width: 34px; height: 34px; border-radius: 8px; background: var(--df-track-bg); color: var(--df-ink-strong); font-size: 1.2rem; display: flex; align-items: center; justify-content: center; font-weight: bold; cursor: pointer;">−</button>
                   <div style="flex: 1; text-align: center; display: flex; align-items: center; justify-content: center; gap: 0.35rem;">
-                    <input type="number" id="new-table-capacity" value="4" min="1" max="60" style="width: 60px; text-align: center; font-size: 1.2rem; font-weight: 800; padding: 0.2rem; background: transparent; border: none; color: #fff;">
+                    <input type="number" id="new-table-capacity" value="4" min="1" max="60" style="width: 60px; text-align: center; font-size: 1.2rem; font-weight: 800; padding: 0.2rem; background: transparent; border: none; color: var(--df-ink-strong);">
                     <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Guests / Seats</span>
                   </div>
-                  <button type="button" id="btn-cap-plus" style="width: 34px; height: 34px; border-radius: 8px; background: rgba(255,255,255,0.08); color: #fff; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; font-weight: bold; cursor: pointer;">+</button>
+                  <button type="button" id="btn-cap-plus" style="width: 34px; height: 34px; border-radius: 8px; background: var(--df-track-bg); color: var(--df-ink-strong); font-size: 1.2rem; display: flex; align-items: center; justify-content: center; font-weight: bold; cursor: pointer;">+</button>
                 </div>
               </div>
 
               <!-- 3. Dining Section / Floor Zone -->
               <div>
-                <label style="font-size: 0.78rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.35rem; display: block;">
+                <label style="font-size: 0.78rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.35rem; display: block;">
                   Dining Section / Floor Zone *
                 </label>
                 <select id="new-table-section-select" style="width: 100%; margin-bottom: 0.4rem;">
@@ -5525,21 +5585,21 @@
 
               <!-- 4. Initial Seating Status -->
               <div>
-                <label style="font-size: 0.78rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.45rem; display: block;">
+                <label style="font-size: 0.78rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.45rem; display: block;">
                   Initial Table Status
                 </label>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
                   <label id="label-status-avail" style="display: flex; align-items: center; gap: 0.5rem; padding: 0.65rem 0.85rem; border: 1px solid #10B981; background: rgba(16, 185, 129, 0.12); border-radius: 10px; cursor: pointer; transition: all 0.2s;">
-                    <input type="radio" name="table-status-choice" value="available" checked style="accent-color: #10B981;">
+                    <input type="radio" name="table-status-choice" value="available" checked style="accent-color: var(--df-emerald-ink, #10B981);">
                     <div>
-                      <div style="font-size: 0.82rem; font-weight: 700; color: #10B981;">🟢 Available</div>
+                      <div style="font-size: 0.82rem; font-weight: 700; color: var(--df-emerald-ink, #10B981);">🟢 Available</div>
                       <div style="font-size: 0.68rem; color: var(--text-dim);">Vacant, ready for walk-ins &amp; QR orders</div>
                     </div>
                   </label>
-                  <label id="label-status-occ" style="display: flex; align-items: center; gap: 0.5rem; padding: 0.65rem 0.85rem; border: 1px solid var(--border-subtle); background: rgba(255, 255, 255, 0.03); border-radius: 10px; cursor: pointer; transition: all 0.2s;">
+                  <label id="label-status-occ" style="display: flex; align-items: center; gap: 0.5rem; padding: 0.65rem 0.85rem; border: 1px solid var(--border-subtle); background: var(--df-surface-panel); border-radius: 10px; cursor: pointer; transition: all 0.2s;">
                     <input type="radio" name="table-status-choice" value="occupied" style="accent-color: #EF4444;">
                     <div>
-                      <div style="font-size: 0.82rem; font-weight: 700; color: #CBD5E1;">🔴 Occupied</div>
+                      <div style="font-size: 0.82rem; font-weight: 700; color: var(--df-ink-sub);">🔴 Occupied</div>
                       <div style="font-size: 0.68rem; color: var(--text-dim);">Guests seated immediately</div>
                     </div>
                   </label>
@@ -5548,7 +5608,7 @@
 
               <!-- 5. Atmosphere / Features (Optional) -->
               <div>
-                <label style="font-size: 0.78rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.35rem; display: block;">
+                <label style="font-size: 0.78rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.35rem; display: block;">
                   Table Feature / Tag (Optional)
                 </label>
                 <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
@@ -5561,14 +5621,14 @@
               </div>
 
               <!-- 6. Live QR Preview Card -->
-              <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 0.85rem 1rem; display: flex; align-items: center; gap: 1rem;">
+              <div style="background: var(--df-surface-panel); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 0.85rem 1rem; display: flex; align-items: center; gap: 1rem;">
                 <div id="add-table-qr-mini" style="width: 68px; height: 68px; background: #fff; padding: 4px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;">
                   <!-- Live SVG QR -->
                 </div>
                 <div style="min-width: 0; flex: 1;">
                   <div style="display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.2rem;">
-                    <span id="preview-table-name" style="font-weight: 800; font-size: 0.95rem; color: #fff;">${defaultTableName}</span>
-                    <span id="preview-table-cap" class="df-micro-badge" style="background: rgba(229, 169, 60, 0.15); color: var(--brand-primary); font-size: 0.65rem; padding: 2px 6px;">👥 4p</span>
+                    <span id="preview-table-name" style="font-weight: 800; font-size: 0.95rem; color: var(--df-ink-strong);">${defaultTableName}</span>
+                    <span id="preview-table-cap" class="df-micro-badge" style="background: rgba(229, 169, 60, 0.15); color: var(--brand-ink, var(--brand-primary)); font-size: 0.65rem; padding: 2px 6px;">👥 4p</span>
                   </div>
                   <div id="preview-table-sec" style="font-size: 0.74rem; color: var(--text-muted); margin-bottom: 0.25rem;">${defaultSection}</div>
                   <div id="preview-table-url" style="font-size: 0.68rem; color: var(--text-dim); font-family: monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
@@ -6342,7 +6402,7 @@
       <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden;">
         <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.85rem;">
           <thead>
-            <tr style="border-bottom: 1px solid var(--border-subtle); background: rgba(255,255,255,0.02); color: var(--text-muted);">
+            <tr style="border-bottom: 1px solid var(--border-subtle); background: var(--df-surface-panel); color: var(--text-muted);">
               <th style="padding: 1rem;">Dish Name</th>
               <th style="padding: 1rem;">Category</th>
               <th style="padding: 1rem;">Price</th>
@@ -6353,18 +6413,18 @@
           </thead>
           <tbody>
             ${tenantItems.map(item => `
-              <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
                 <td style="padding: 0.85rem 1rem; display: flex; align-items: center; gap: 0.75rem;">
                   <img src="${item.image}" alt="${item.name.replace(/"/g, '&quot;')}" onerror="window.dfHandleImageError(this, '${item.categoryId}', '${item.id}')" style="width: 40px; height: 40px; border-radius: 8px; object-fit: cover;">
                   <div>
-                    <div style="font-weight: 700; color: #fff;">${item.name}</div>
+                    <div style="font-weight: 700; color: var(--df-ink-strong);">${item.name}</div>
                     <div style="font-size: 0.72rem; color: var(--text-dim);">${item.isBestseller ? '⭐ Bestseller' : ''}</div>
                   </div>
                 </td>
                 <td style="padding: 0.85rem 1rem; color: var(--text-muted);">
                   ${state.categories.find(c => c.id === item.categoryId)?.name || 'General'}
                 </td>
-                <td style="padding: 0.85rem 1rem; font-weight: 800; color: var(--brand-primary);">
+                <td style="padding: 0.85rem 1rem; font-weight: 800; color: var(--brand-ink, var(--brand-primary));">
                   ${tenant.currency}${item.price}
                 </td>
                 <td style="padding: 0.85rem 1rem;">
@@ -6442,27 +6502,27 @@
           <div class="df-sheet-body">
             <div style="display: flex; flex-direction: column; gap: 0.85rem;">
               <div>
-                <label style="font-size: 0.78rem; font-weight: 700; color: #fff; margin-bottom: 0.3rem; display: block;">Dish Title</label>
+                <label style="font-size: 0.78rem; font-weight: 700; color: var(--df-ink-strong); margin-bottom: 0.3rem; display: block;">Dish Title</label>
                 <input type="text" id="new-dish-name" placeholder="e.g. Saffron Malai Kofta" style="width: 100%;">
               </div>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
                 <div>
-                  <label style="font-size: 0.78rem; font-weight: 700; color: #fff; margin-bottom: 0.3rem; display: block;">Price (${tenant.currency})</label>
+                  <label style="font-size: 0.78rem; font-weight: 700; color: var(--df-ink-strong); margin-bottom: 0.3rem; display: block;">Price (${tenant.currency})</label>
                   <input type="number" id="new-dish-price" placeholder="349" style="width: 100%;">
                 </div>
                 <div>
-                  <label style="font-size: 0.78rem; font-weight: 700; color: #fff; margin-bottom: 0.3rem; display: block;">Category</label>
+                  <label style="font-size: 0.78rem; font-weight: 700; color: var(--df-ink-strong); margin-bottom: 0.3rem; display: block;">Category</label>
                   <select id="new-dish-cat" style="width: 100%;">
                     ${(state.categories.filter(c => c.tenantId === tenant.id)).map(c => `<option value="${c.id}">${c.name}</option>`).join('')}
                   </select>
                 </div>
               </div>
               <div>
-                <label style="font-size: 0.78rem; font-weight: 700; color: #fff; margin-bottom: 0.3rem; display: block;">Description</label>
+                <label style="font-size: 0.78rem; font-weight: 700; color: var(--df-ink-strong); margin-bottom: 0.3rem; display: block;">Description</label>
                 <textarea id="new-dish-desc" rows="2" placeholder="Appetizing ingredients and preparation notes..." style="width: 100%;"></textarea>
               </div>
               <div>
-                <label style="font-size: 0.78rem; font-weight: 700; color: #fff; margin-bottom: 0.3rem; display: block;">High-Res Image URL</label>
+                <label style="font-size: 0.78rem; font-weight: 700; color: var(--df-ink-strong); margin-bottom: 0.3rem; display: block;">High-Res Image URL</label>
                 <input type="url" id="new-dish-img" value="images/item-19.jpg" style="width: 100%;">
               </div>
               <div style="display: flex; gap: 1.5rem; align-items: center; padding: 0.5rem 0;">
@@ -6552,7 +6612,7 @@
                 ${req.type === 'WATER' ? '💧' : req.type === 'CUTLERY' ? '🍴' : req.type === 'NAPKINS' ? '🧻' : '🔔'}
               </div>
               <div>
-                <h4 style="font-size: 1rem; font-weight: 800; color: #fff;">Table ${req.tableId} - ${req.label}</h4>
+                <h4 style="font-size: 1rem; font-weight: 800; color: var(--df-ink-strong);">Table ${req.tableId} - ${req.label}</h4>
                 <span style="font-size: 0.75rem; color: var(--text-dim);">${req.time} • Alert ID: #${req.id}</span>
               </div>
             </div>
@@ -6563,14 +6623,14 @@
                   Acknowledge & Attend ✓
                 </button>
               ` : `
-                <span style="font-size: 0.8rem; color: #10B981; font-weight: 700;">Attended ✓</span>
+                <span style="font-size: 0.8rem; color: var(--df-emerald-ink, #10B981); font-weight: 700;">Attended ✓</span>
               `}
             </div>
           </div>
         `).join('') : `
           <div style="text-align: center; padding: 3rem 1rem; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); color: var(--text-dim);">
             <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔔</div>
-            <h4 style="font-size: 1rem; color: #fff; margin-bottom: 0.25rem;">No Pending Service Requests</h4>
+            <h4 style="font-size: 1rem; color: var(--df-ink-strong); margin-bottom: 0.25rem;">No Pending Service Requests</h4>
             <p style="font-size: 0.78rem;">All customer table calls for ${tenant.name} have been attended to.</p>
           </div>
         `}
@@ -6616,7 +6676,7 @@
                 <span class="df-order-card-table" style="font-size: 1.05rem;">Table ${bill.tableId}</span>
                 <span style="font-size: 0.72rem; color: var(--text-dim);">#${bill.id}</span>
               </div>
-              <div style="font-size: 1.25rem; font-weight: 800; color: #fff; margin-top: 0.2rem;">
+              <div style="font-size: 1.25rem; font-weight: 800; color: var(--df-ink-strong); margin-top: 0.2rem;">
                 ${tenant.currency}${bill.amount.toFixed(2)}
               </div>
               <span style="font-size: 0.75rem; color: var(--text-muted);">Preferred Mode: <strong>${bill.paymentMethod}</strong> • ${bill.time}</span>
@@ -6628,14 +6688,14 @@
                   Mark Paid & Clear Table
                 </button>
               ` : `
-                <span style="font-size: 0.8rem; color: #10B981; font-weight: 700;">Paid & Settled ✓</span>
+                <span style="font-size: 0.8rem; color: var(--df-emerald-ink, #10B981); font-weight: 700;">Paid & Settled ✓</span>
               `}
             </div>
           </div>
         `).join('') : `
           <div style="text-align: center; padding: 3rem 1rem; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); color: var(--text-dim);">
             <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">💳</div>
-            <h4 style="font-size: 1rem; color: #fff; margin-bottom: 0.25rem;">No Pending Bill Requests</h4>
+            <h4 style="font-size: 1rem; color: var(--df-ink-strong); margin-bottom: 0.25rem;">No Pending Bill Requests</h4>
             <p style="font-size: 0.78rem;">All active bills for ${tenant.name} are settled or in progress.</p>
           </div>
         `}
@@ -6707,16 +6767,16 @@
 
     modalContainer.innerHTML = `
       <div class="df-modal-backdrop active" id="offer-modal-backdrop">
-        <div class="df-bottom-sheet" style="max-width: 560px; align-self: center; border-radius: 20px; background: #0E131F; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 24px 60px rgba(0,0,0,0.85); overflow: hidden;">
+        <div class="df-bottom-sheet" style="max-width: 560px; align-self: center; border-radius: 20px; background: var(--df-sheet-bg); border: 1px solid var(--df-border-sheet); box-shadow: var(--shadow-lg); overflow: hidden;">
           
           <!-- Modal Header -->
           <div class="df-sheet-header" style="padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
             <div style="display: flex; align-items: center; gap: 0.65rem;">
-              <div style="width: 40px; height: 40px; border-radius: 12px; background: rgba(229, 169, 60, 0.15); color: var(--brand-primary); display: flex; align-items: center; justify-content: center; font-size: 1.35rem;">
+              <div style="width: 40px; height: 40px; border-radius: 12px; background: rgba(229, 169, 60, 0.15); color: var(--brand-ink, var(--brand-primary)); display: flex; align-items: center; justify-content: center; font-size: 1.35rem;">
                 🏷️
               </div>
               <div>
-                <h3 style="font-size: 1.15rem; font-weight: 800; color: #fff; margin: 0;">
+                <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--df-ink-strong); margin: 0;">
                   ${isEdit ? `Edit Promo Code: ${offerToEdit.code}` : 'Create New Promo Code'}
                 </h3>
                 <span style="font-size: 0.72rem; color: var(--text-dim);">
@@ -6734,7 +6794,7 @@
               <!-- 1. Promo Code & Active Status -->
               <div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 0.85rem; align-items: start;">
                 <div>
-                  <label style="font-size: 0.78rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.35rem; display: block;">
+                  <label style="font-size: 0.78rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.35rem; display: block;">
                     Promo / Coupon Code *
                   </label>
                   <div style="position: relative;">
@@ -6743,11 +6803,11 @@
                   <span id="offer-code-error" style="display: none; font-size: 0.72rem; color: #EF4444; margin-top: 0.3rem; font-weight: 600;"></span>
                 </div>
                 <div>
-                  <label style="font-size: 0.78rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.35rem; display: block;">
+                  <label style="font-size: 0.78rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.35rem; display: block;">
                     Live Status
                   </label>
                   <label id="offer-status-wrapper" style="display: flex; align-items: center; gap: 0.5rem; padding: 0.65rem 0.85rem; border: 1px solid ${(!offerToEdit || offerToEdit.isActive) ? '#10B981' : 'var(--border-subtle)'}; background: ${(!offerToEdit || offerToEdit.isActive) ? 'rgba(16, 185, 129, 0.12)' : 'rgba(255,255,255,0.03)'}; border-radius: 10px; cursor: pointer; transition: all 0.2s;">
-                    <input type="checkbox" id="offer-input-active" ${(!offerToEdit || offerToEdit.isActive) ? 'checked' : ''} style="accent-color: #10B981; width: 16px; height: 16px;">
+                    <input type="checkbox" id="offer-input-active" ${(!offerToEdit || offerToEdit.isActive) ? 'checked' : ''} style="accent-color: var(--df-emerald-ink, #10B981); width: 16px; height: 16px;">
                     <span id="offer-status-text" style="font-size: 0.82rem; font-weight: 700; color: ${(!offerToEdit || offerToEdit.isActive) ? '#10B981' : 'var(--text-muted)'};">
                       ${(!offerToEdit || offerToEdit.isActive) ? '🟢 Active' : '⏸️ Paused'}
                     </span>
@@ -6757,7 +6817,7 @@
 
               <!-- Outlet Scope / Applicability -->
               <div>
-                <label style="font-size: 0.78rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.35rem; display: block;">
+                <label style="font-size: 0.78rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.35rem; display: block;">
                   Outlet Scope / Restaurant Applicability
                 </label>
                 <select id="offer-select-tenant" style="width: 100%; font-weight: 700;">
@@ -6775,7 +6835,7 @@
 
               <!-- 2. Offer Title -->
               <div>
-                <label style="font-size: 0.78rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.35rem; display: block;">
+                <label style="font-size: 0.78rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.35rem; display: block;">
                   Headline Title *
                 </label>
                 <input type="text" id="offer-input-title" value="${offerToEdit ? offerToEdit.title : ''}" placeholder="e.g. 100% OFF Family Privilege, 20% OFF Mains" style="width: 100%; font-weight: 700;" required>
@@ -6783,7 +6843,7 @@
 
               <!-- 3. Offer Description -->
               <div>
-                <label style="font-size: 0.78rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.35rem; display: block;">
+                <label style="font-size: 0.78rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.35rem; display: block;">
                   Customer Description (Shown in Menu &amp; Cart)
                 </label>
                 <textarea id="offer-input-desc" rows="2" placeholder="e.g. VIP Family Member Pass: 100% full dining privilege for Purba & Krish." style="width: 100%; line-height: 1.4; resize: vertical;">${offerToEdit ? (offerToEdit.description || '') : ''}</textarea>
@@ -6791,7 +6851,7 @@
 
               <!-- 4. Discount Type & Value -->
               <div>
-                <label style="font-size: 0.78rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.45rem; display: block;">
+                <label style="font-size: 0.78rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.45rem; display: block;">
                   Discount Mechanism *
                 </label>
                 <div style="display: flex; gap: 0.65rem; margin-bottom: 0.75rem;">
@@ -6807,18 +6867,18 @@
                 <div id="offer-presets-container" style="display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.65rem;"></div>
 
                 <!-- Value Input Field -->
-                <div style="display: flex; align-items: center; gap: 0.65rem; background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 0.35rem 0.85rem;">
-                  <span id="offer-value-symbol" style="font-size: 1.1rem; font-weight: 800; color: var(--brand-primary);">
+                <div style="display: flex; align-items: center; gap: 0.65rem; background: var(--df-surface-panel); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 0.35rem 0.85rem;">
+                  <span id="offer-value-symbol" style="font-size: 1.1rem; font-weight: 800; color: var(--brand-ink, var(--brand-primary));">
                     ${selectedType === 'percentage' ? '%' : tenant.currency}
                   </span>
-                  <input type="number" id="offer-input-value" value="${offerToEdit ? offerToEdit.value : 20}" min="1" max="100" step="1" style="flex: 1; font-size: 1.2rem; font-weight: 800; background: transparent; border: none; color: #fff;" required>
+                  <input type="number" id="offer-input-value" value="${offerToEdit ? offerToEdit.value : 20}" min="1" max="100" step="1" style="flex: 1; font-size: 1.2rem; font-weight: 800; background: transparent; border: none; color: var(--df-ink-strong);" required>
                   <span id="offer-value-suffix" style="font-size: 0.8rem; color: var(--text-dim); font-weight: 600;">
                     ${selectedType === 'percentage' ? 'Percent off subtotal' : 'Fixed deduction'}
                   </span>
                 </div>
 
                 <!-- VIP 100% Notice Banner -->
-                <div id="offer-vip-banner" style="display: ${(offerToEdit && offerToEdit.type === 'percentage' && Number(offerToEdit.value) >= 100) ? 'flex' : 'none'}; padding: 0.65rem 0.85rem; border-radius: 10px; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); font-size: 0.78rem; color: #10B981; font-weight: 700; align-items: center; gap: 0.5rem; margin-top: 0.5rem;">
+                <div id="offer-vip-banner" style="display: ${(offerToEdit && offerToEdit.type === 'percentage' && Number(offerToEdit.value) >= 100) ? 'flex' : 'none'}; padding: 0.65rem 0.85rem; border-radius: 10px; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); font-size: 0.78rem; color: var(--df-emerald-ink, #10B981); font-weight: 700; align-items: center; gap: 0.5rem; margin-top: 0.5rem;">
                   👑 100% Full VIP Family Pass: Waives entire bill subtotal, taxes, and service fees (Zero-bill dining).
                 </div>
               </div>
@@ -6826,14 +6886,14 @@
               <!-- 5. Minimum Order & Maximum Cap -->
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;">
                 <div>
-                  <label style="font-size: 0.78rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.35rem; display: block;">
+                  <label style="font-size: 0.78rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.35rem; display: block;">
                     Minimum Order Subtotal (${tenant.currency})
                   </label>
                   <input type="number" id="offer-input-min-order" value="${offerToEdit ? (offerToEdit.minOrder || 0) : 0}" min="0" step="50" placeholder="0 = No minimum" style="width: 100%;">
                   <span style="font-size: 0.68rem; color: var(--text-dim); margin-top: 0.2rem; display: block;">0 = Applies to any order total</span>
                 </div>
                 <div id="max-discount-wrapper" style="${selectedType === 'percentage' ? '' : 'opacity: 0.45;'}">
-                  <label style="font-size: 0.78rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.35rem; display: block;">
+                  <label style="font-size: 0.78rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.35rem; display: block;">
                     Max Discount Cap (${tenant.currency})
                   </label>
                   <input type="number" id="offer-input-max-discount" value="${(offerToEdit && offerToEdit.maxDiscount) ? offerToEdit.maxDiscount : ''}" min="0" step="50" placeholder="e.g. 250 (Leave blank for no limit)" style="width: 100%;" ${selectedType === 'percentage' ? '' : 'disabled'}>
@@ -6844,7 +6904,7 @@
               <!-- 6. Category Scope & Expiry Date -->
               <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 0.85rem;">
                 <div>
-                  <label style="font-size: 0.78rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.35rem; display: block;">
+                  <label style="font-size: 0.78rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.35rem; display: block;">
                     Applicable Menu Category
                   </label>
                   <select id="offer-select-category" style="width: 100%;">
@@ -6857,7 +6917,7 @@
                   </select>
                 </div>
                 <div>
-                  <label style="font-size: 0.78rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.35rem; display: block;">
+                  <label style="font-size: 0.78rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.35rem; display: block;">
                     Expiry Date / Validity
                   </label>
                   <input type="text" id="offer-input-expiry" value="${offerToEdit ? (offerToEdit.expiry || '31 Dec 2026') : '31 Dec 2026'}" placeholder="e.g. 31 Dec 2026 or Ongoing" style="width: 100%;">
@@ -7045,7 +7105,7 @@
       }
 
       // Check uniqueness for this tenant or globally
-      const isDuplicate = (state.offers || []).some(o => 
+      const isDuplicate = (state.offers || []).some(o =>
         o.id !== (offerToEdit ? offerToEdit.id : null) &&
         (!o.tenantId || o.tenantId === 'all' || !targetTenantId || o.tenantId === targetTenantId) &&
         o.code.toUpperCase() === code
@@ -7152,18 +7212,18 @@
       <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; gap: 1rem; flex-wrap: wrap;">
         <div>
           <div style="display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.35rem;">
-            <h2 style="font-size: 1.35rem; font-weight: 800; margin: 0; color: #fff;">
+            <h2 style="font-size: 1.35rem; font-weight: 800; margin: 0; color: var(--df-ink-strong);">
               Promotional Offers &amp; Digital Coupons
             </h2>
-            <span style="font-size: 0.76rem; font-weight: 800; background: rgba(229,169,60,0.15); color: var(--brand-primary); padding: 0.15rem 0.6rem; border-radius: 999px;">
+            <span style="font-size: 0.76rem; font-weight: 800; background: rgba(229,169,60,0.15); color: var(--brand-ink, var(--brand-primary)); padding: 0.15rem 0.6rem; border-radius: 999px;">
               ${tenantOffers.length} Total
             </span>
           </div>
           <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0;">
             Configure discount rules, flat discounts, and category coupons for ${tenant.name}.
             <span style="margin-left: 0.45rem;">
-              • <strong style="color: #10B981;">${activeCount} Active</strong>
-              ${pausedCount ? ` • <strong style="color: #F59E0B;">${pausedCount} Paused</strong>` : ''}
+              • <strong style="color: var(--df-emerald-ink, #10B981);">${activeCount} Active</strong>
+              ${pausedCount ? ` • <strong style="color: var(--df-amber-ink, #F59E0B);">${pausedCount} Paused</strong>` : ''}
             </span>
           </p>
         </div>
@@ -7176,7 +7236,7 @@
       ${tenantOffers.length === 0 ? `
         <div style="text-align: center; padding: 4rem 1.5rem; background: var(--bg-card); border: 1px dashed var(--border-subtle); border-radius: var(--radius-md);">
           <div style="font-size: 3.5rem; margin-bottom: 0.85rem; opacity: 0.8;">🏷️</div>
-          <h3 style="font-size: 1.25rem; font-weight: 800; color: #fff; margin-bottom: 0.45rem;">No Promo Codes Active</h3>
+          <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--df-ink-strong); margin-bottom: 0.45rem;">No Promo Codes Active</h3>
           <p style="font-size: 0.85rem; color: var(--text-muted); max-width: 440px; margin: 0 auto 1.5rem; line-height: 1.5;">
             Create digital percentage discounts, first-order welcome treats, or happy hour coupons to accelerate table turnover and diner delight.
           </p>
@@ -7187,11 +7247,11 @@
       ` : `
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.25rem;">
           ${tenantOffers.map(off => {
-            const catObj = (state.categories || []).find(c => c.id === off.categoryScope);
-            const catLabel = off.categoryScope === 'all' || !off.categoryScope ? 'All Menu Items' : (catObj ? `${catObj.icon || '🍽️'} ${catObj.name}` : off.categoryScope);
-            const isGlobal = (!off.tenantId || off.tenantId === 'all');
-            const isVipFamily = (off.type === 'percentage' && Number(off.value) >= 100);
-            return `
+      const catObj = (state.categories || []).find(c => c.id === off.categoryScope);
+      const catLabel = off.categoryScope === 'all' || !off.categoryScope ? 'All Menu Items' : (catObj ? `${catObj.icon || '🍽️'} ${catObj.name}` : off.categoryScope);
+      const isGlobal = (!off.tenantId || off.tenantId === 'all');
+      const isVipFamily = (off.type === 'percentage' && Number(off.value) >= 100);
+      return `
               <div class="df-offer-manage-card ${off.isActive ? '' : 'paused'}" data-id="${off.id}">
                 <div>
                   <!-- Top Row: Code & Badges -->
@@ -7201,7 +7261,7 @@
                       <span class="df-offer-type-pill ${isVipFamily ? 'vip-family' : (off.type === 'percentage' ? 'percentage' : 'flat')}">
                         ${isVipFamily ? '👑 100% VIP PASS' : (off.type === 'percentage' ? `${off.value}% OFF` : `${tenant.currency}${off.value} FLAT`)}
                       </span>
-                      ${isGlobal ? `<span class="df-offer-rule-chip" style="background: rgba(16, 185, 129, 0.15); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.3); font-weight: 700;">🌐 All Outlets</span>` : ''}
+                      ${isGlobal ? `<span class="df-offer-rule-chip" style="background: rgba(16, 185, 129, 0.15); color: var(--df-emerald-ink, #10B981); border: 1px solid rgba(16, 185, 129, 0.3); font-weight: 700;">🌐 All Outlets</span>` : ''}
                     </div>
                     <span class="df-offer-status-badge ${off.isActive ? 'active' : 'paused'}">
                       <span style="width: 6px; height: 6px; border-radius: 50%; background: ${off.isActive ? '#10B981' : '#EF4444'};"></span>
@@ -7210,7 +7270,7 @@
                   </div>
 
                   <!-- Title & Description -->
-                  <h4 style="font-size: 1.05rem; font-weight: 800; color: #fff; margin: 0 0 0.35rem; line-height: 1.35;">${off.title}</h4>
+                  <h4 style="font-size: 1.05rem; font-weight: 800; color: var(--df-ink-strong); margin: 0 0 0.35rem; line-height: 1.35;">${off.title}</h4>
                   <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.45; margin-bottom: 1rem; min-height: 2.4em;">
                     ${off.description || 'Applies discount to guest order subtotal upon entering code during checkout.'}
                   </p>
@@ -7218,15 +7278,15 @@
                   <!-- Rule Chips -->
                   <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.15rem;">
                     <span class="df-offer-rule-chip" title="Minimum order subtotal">
-                      🛒 Min Order: <strong style="color: #fff;">${tenant.currency}${off.minOrder || 0}</strong>
+                      🛒 Min Order: <strong style="color: var(--df-ink-strong);">${tenant.currency}${off.minOrder || 0}</strong>
                     </span>
                     ${off.type === 'percentage' && off.maxDiscount ? `
                       <span class="df-offer-rule-chip" title="Maximum discount limit">
-                        🛑 Max Cap: <strong style="color: #fff;">${tenant.currency}${off.maxDiscount}</strong>
+                        🛑 Max Cap: <strong style="color: var(--df-ink-strong);">${tenant.currency}${off.maxDiscount}</strong>
                       </span>
                     ` : ''}
                     <span class="df-offer-rule-chip" title="Applicable category">
-                      📂 Scope: <strong style="color: #fff;">${catLabel}</strong>
+                      📂 Scope: <strong style="color: var(--df-ink-strong);">${catLabel}</strong>
                     </span>
                     <span class="df-offer-rule-chip" title="Offer validity period">
                       📅 ${off.expiry || 'Open'}
@@ -7250,7 +7310,7 @@
                 </div>
               </div>
             `;
-          }).join('')}
+    }).join('')}
         </div>
       `}
     `;
@@ -7361,7 +7421,7 @@
         if (code && navigator.clipboard) {
           navigator.clipboard.writeText(code).then(() => {
             showToast(`Copied code "${code}" to clipboard!`, '📋');
-          }).catch(() => {});
+          }).catch(() => { });
         }
       });
     });
@@ -7378,7 +7438,7 @@
       <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden;">
         <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.85rem;">
           <thead>
-            <tr style="border-bottom: 1px solid var(--border-subtle); background: rgba(255,255,255,0.02); color: var(--text-muted);">
+            <tr style="border-bottom: 1px solid var(--border-subtle); background: var(--df-surface-panel); color: var(--text-muted);">
               <th style="padding: 1rem;">Customer Name</th>
               <th style="padding: 1rem;">Phone / Email</th>
               <th style="padding: 1rem;">Visits</th>
@@ -7388,11 +7448,11 @@
           </thead>
           <tbody>
             ${state.customers.map(c => `
-              <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
-                <td style="padding: 0.85rem 1rem; font-weight: 700; color: #fff;">${c.name}</td>
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
+                <td style="padding: 0.85rem 1rem; font-weight: 700; color: var(--df-ink-strong);">${c.name}</td>
                 <td style="padding: 0.85rem 1rem; color: var(--text-muted);">${c.phone || c.email}</td>
                 <td style="padding: 0.85rem 1rem; font-weight: 800; color: var(--status-gold);">${c.ordersCount}</td>
-                <td style="padding: 0.85rem 1rem; font-weight: 800; color: var(--brand-primary);">${tenant.currency}${c.totalSpend.toLocaleString('en-IN')}</td>
+                <td style="padding: 0.85rem 1rem; font-weight: 800; color: var(--brand-ink, var(--brand-primary));">${tenant.currency}${c.totalSpend.toLocaleString('en-IN')}</td>
                 <td style="padding: 0.85rem 1rem; color: var(--text-muted);">${c.favDish}</td>
               </tr>
             `).join('')}
@@ -7412,7 +7472,7 @@
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
         <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.25rem;">
-          <h4 style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem; color: #fff;">Hourly Order Distribution</h4>
+          <h4 style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem; color: var(--df-ink-strong);">Hourly Order Distribution</h4>
           <div style="display: flex; align-items: flex-end; gap: 0.65rem; height: 160px; padding-top: 1.5rem;">
             ${[
         { hour: '12 PM', val: 65 },
@@ -7433,7 +7493,7 @@
         </div>
 
         <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.25rem;">
-          <h4 style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem; color: #fff;">Top Selling Items by Volume</h4>
+          <h4 style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem; color: var(--df-ink-strong);">Top Selling Items by Volume</h4>
           <div style="display: flex; flex-direction: column; gap: 0.65rem;">
             ${[
         { name: 'Royal Dum Handi Chicken Biryani', orders: 142, pct: 90 },
@@ -7444,10 +7504,10 @@
       ].map(item => `
               <div>
                 <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 0.25rem;">
-                  <span style="font-weight: 600; color: #fff;">${item.name}</span>
-                  <span style="color: var(--brand-primary); font-weight: 800;">${item.orders} orders</span>
+                  <span style="font-weight: 600; color: var(--df-ink-strong);">${item.name}</span>
+                  <span style="color: var(--brand-ink, var(--brand-primary)); font-weight: 800;">${item.orders} orders</span>
                 </div>
-                <div style="width: 100%; height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden;">
+                <div style="width: 100%; height: 6px; background: var(--df-track-bg); border-radius: 3px; overflow: hidden;">
                   <div style="width: ${item.pct}%; height: 100%; background: var(--brand-primary);"></div>
                 </div>
               </div>
@@ -7474,8 +7534,8 @@
           <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.25rem;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
               <div>
-                <h4 style="font-size: 0.95rem; font-weight: 800; color: #fff;">${rev.customerName}</h4>
-                <span style="font-size: 0.72rem; color: var(--brand-primary); font-weight: 700;">Table ${rev.tableId || 'Dine-In'} • ${rev.date || 'Today'}</span>
+                <h4 style="font-size: 0.95rem; font-weight: 800; color: var(--df-ink-strong);">${rev.customerName}</h4>
+                <span style="font-size: 0.72rem; color: var(--brand-ink, var(--brand-primary)); font-weight: 700;">Table ${rev.tableId || 'Dine-In'} • ${rev.date || 'Today'}</span>
               </div>
               <div style="font-size: 1.1rem; color: var(--status-gold);">
                 ${'★'.repeat(rev.ratingOverall)}${'☆'.repeat(5 - rev.ratingOverall)}
@@ -7538,11 +7598,11 @@
           <div class="df-logo-config-box">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem;">
               <div>
-                <h3 style="font-size: 1rem; font-weight: 800; color: #fff; margin-bottom: 0.2rem;">Restaurant Brand Logo</h3>
+                <h3 style="font-size: 1rem; font-weight: 800; color: var(--df-ink-strong); margin-bottom: 0.2rem;">Restaurant Brand Logo</h3>
                 <p style="font-size: 0.75rem; color: var(--text-muted);">Displays prominently in mobile headers, Staff OS topbars, and splash screens.</p>
               </div>
               <div id="cfg-logo-status-tag">
-                ${currentLogoUrl ? '<span style="color:#10B981;font-size:0.72rem;font-weight:700;background:rgba(16,185,129,0.15);padding:0.2rem 0.55rem;border-radius:99px;border:1px solid rgba(16,185,129,0.3);">● Custom Logo Active</span>' : '<span style="color:var(--brand-primary);font-size:0.72rem;font-weight:700;background:rgba(229,169,60,0.15);padding:0.2rem 0.55rem;border-radius:99px;border:1px solid rgba(229,169,60,0.3);">● Fallback Emblem Active</span>'}
+                ${currentLogoUrl ? '<span style="color: var(--df-emerald-ink, #10B981);font-size:0.72rem;font-weight:700;background:rgba(16,185,129,0.15);padding:0.2rem 0.55rem;border-radius:99px;border:1px solid rgba(16,185,129,0.3);">● Custom Logo Active</span>' : '<span style="color: var(--brand-ink, var(--brand-primary));font-size:0.72rem;font-weight:700;background:rgba(229,169,60,0.15);padding:0.2rem 0.55rem;border-radius:99px;border:1px solid rgba(229,169,60,0.3);">● Fallback Emblem Active</span>'}
               </div>
             </div>
 
@@ -7555,7 +7615,7 @@
                     ${currentLogoUrl ? `<img src="${currentLogoUrl}" alt="${tenant.name}" class="df-brand-logo-img">` : currentLogoEmoji}
                   </div>
                   <div class="df-brand-text">
-                    <h1 id="cfg-logo-preview-name" style="font-size: 0.92rem; font-weight: 800; color: #fff; margin: 0;">${tenant.name}</h1>
+                    <h1 id="cfg-logo-preview-name" style="font-size: 0.92rem; font-weight: 800; color: var(--df-ink-strong); margin: 0;">${tenant.name}</h1>
                     <span class="df-brand-tagline">${tenant.branch} • Staff OS</span>
                   </div>
                 </div>
@@ -7599,7 +7659,7 @@
               </div>
 
               <!-- Fallback Emoji / Symbol Picker -->
-              <div style="margin-top: 0.35rem; padding-top: 0.65rem; border-top: 1px solid rgba(255,255,255,0.06);">
+              <div style="margin-top: 0.35rem; padding-top: 0.65rem; border-top: 1px solid var(--border-subtle);">
                 <label style="font-size: 0.75rem; font-weight: 700; color: var(--text-dim); margin-bottom: 0.35rem; display: block;">Fallback Brand Symbol / Emoji</label>
                 <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
                   <input type="text" id="cfg-logo-emoji" value="${currentLogoEmoji}" maxlength="4" style="width: 60px; text-align: center; font-size: 1.2rem; padding: 0.35rem;">
@@ -7617,40 +7677,40 @@
 
           <!-- 2. RESTAURANT BASIC DETAILS -->
           <div>
-            <label style="font-size: 0.8rem; font-weight: 700; color: #fff; margin-bottom: 0.35rem; display: block;">Restaurant Trade Name</label>
+            <label style="font-size: 0.8rem; font-weight: 700; color: var(--df-ink-strong); margin-bottom: 0.35rem; display: block;">Restaurant Trade Name</label>
             <input type="text" id="cfg-name" value="${tenant.name}" style="width: 100%;">
           </div>
           <div>
-            <label style="font-size: 0.8rem; font-weight: 700; color: #fff; margin-bottom: 0.35rem; display: block;">Tagline / Motto</label>
+            <label style="font-size: 0.8rem; font-weight: 700; color: var(--df-ink-strong); margin-bottom: 0.35rem; display: block;">Tagline / Motto</label>
             <input type="text" id="cfg-tagline" value="${tenant.tagline}" style="width: 100%;">
           </div>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
             <div>
-              <label style="font-size: 0.8rem; font-weight: 700; color: #fff; margin-bottom: 0.35rem; display: block;">Primary Brand Color</label>
-              <input type="color" id="cfg-primary-color" value="${tenant.primaryColor}" style="width: 100%; height: 44px; padding: 2px; cursor: pointer;">
+              <label style="font-size: 0.8rem; font-weight: 700; color: var(--df-ink-strong); margin-bottom: 0.35rem; display: block;">Primary Brand Color</label>
+              <input type="color" id="cfg-primary-color" value="${resolveVisibleBrandHex(tenant.primaryColor || (tenant.theme && tenant.theme.primaryColor), tenant.slug)}" style="width: 100%; height: 44px; padding: 2px; cursor: pointer;">
             </div>
             <div>
-              <label style="font-size: 0.8rem; font-weight: 700; color: #fff; margin-bottom: 0.35rem; display: block;">Currency Symbol</label>
+              <label style="font-size: 0.8rem; font-weight: 700; color: var(--df-ink-strong); margin-bottom: 0.35rem; display: block;">Currency Symbol</label>
               <input type="text" id="cfg-currency" value="${tenant.currency}" style="width: 100%;">
             </div>
           </div>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
             <div>
-              <label style="font-size: 0.8rem; font-weight: 700; color: #fff; margin-bottom: 0.35rem; display: block;">GST / Tax Rate (%)</label>
+              <label style="font-size: 0.8rem; font-weight: 700; color: var(--df-ink-strong); margin-bottom: 0.35rem; display: block;">GST / Tax Rate (%)</label>
               <input type="number" id="cfg-tax" value="${tenant.taxRate}" style="width: 100%;">
             </div>
             <div>
-              <label style="font-size: 0.8rem; font-weight: 700; color: #fff; margin-bottom: 0.35rem; display: block;">Service Charge (%)</label>
+              <label style="font-size: 0.8rem; font-weight: 700; color: var(--df-ink-strong); margin-bottom: 0.35rem; display: block;">Service Charge (%)</label>
               <input type="number" id="cfg-service" value="${tenant.serviceChargeRate}" style="width: 100%;">
             </div>
           </div>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
             <div>
-              <label style="font-size: 0.8rem; font-weight: 700; color: #fff; margin-bottom: 0.35rem; display: block;">Guest Wi-Fi SSID</label>
+              <label style="font-size: 0.8rem; font-weight: 700; color: var(--df-ink-strong); margin-bottom: 0.35rem; display: block;">Guest Wi-Fi SSID</label>
               <input type="text" id="cfg-wifi-name" value="${tenant.wifiName}" style="width: 100%;">
             </div>
             <div>
-              <label style="font-size: 0.8rem; font-weight: 700; color: #fff; margin-bottom: 0.35rem; display: block;">Guest Wi-Fi Password</label>
+              <label style="font-size: 0.8rem; font-weight: 700; color: var(--df-ink-strong); margin-bottom: 0.35rem; display: block;">Guest Wi-Fi Password</label>
               <input type="text" id="cfg-wifi-pass" value="${tenant.wifiPass}" style="width: 100%;">
             </div>
           </div>
@@ -7664,18 +7724,18 @@
       <!-- Audio Notification Tone & Alert Profile -->
       <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.5rem; max-width: 680px; margin-top: 1.5rem;">
         <div style="margin-bottom: 1.25rem;">
-          <h3 style="font-size: 1.1rem; font-weight: 800; color: #fff; margin-bottom: 0.35rem;">Staff OS Audio Alert Tone &amp; Profile</h3>
+          <h3 style="font-size: 1.1rem; font-weight: 800; color: var(--df-ink-strong); margin-bottom: 0.35rem;">Staff OS Audio Alert Tone &amp; Profile</h3>
           <p style="font-size: 0.8rem; color: var(--text-muted);">Choose the synthesized acoustic tone played when new orders arrive, tables call, or actions complete.</p>
         </div>
         <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
-          <select id="cfg-tone-profile" style="flex: 1; min-width: 240px; padding: 0.75rem 1rem; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: #fff; font-weight: 600; font-size: 0.85rem;">
+          <select id="cfg-tone-profile" style="flex: 1; min-width: 240px; padding: 0.75rem 1rem; background: var(--df-sheet-bg); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: var(--df-ink-strong); font-weight: 600; font-size: 0.85rem;">
             <option value="executive" ${currentTone === 'executive' ? 'selected' : ''}>✨ Executive Chime (Apple Pay / Square POS)</option>
             <option value="concierge" ${currentTone === 'concierge' ? 'selected' : ''}>🛎️ 5-Star Concierge (Hospitality Brass Bell)</option>
             <option value="marimba" ${currentTone === 'marimba' ? 'selected' : ''}>🪵 Warm Marimba (Organic Acoustic Mallet)</option>
             <option value="minimal" ${currentTone === 'minimal' ? 'selected' : ''}>💎 Discrete Minimalist (Subtle Glass Haptic)</option>
             <option value="mute" ${currentTone === 'mute' ? 'selected' : ''}>🔇 Silent (Audio Muted)</option>
           </select>
-          <button type="button" id="btn-preview-tone" class="df-pill-btn" style="padding: 0.75rem 1.2rem; border-color: var(--brand-primary); color: #fff;">
+          <button type="button" id="btn-preview-tone" class="df-pill-btn" style="padding: 0.75rem 1.2rem; border-color: var(--brand-ink, var(--brand-primary)); color: var(--df-ink-strong);">
             <span>Test Tone 🔊</span>
           </button>
         </div>
@@ -7699,7 +7759,7 @@
           previewSplash.innerHTML = `<img src="${logoUrl}" alt="${tenant.name}" class="df-brand-logo-img">`;
         }
         if (previewStatus) {
-          previewStatus.innerHTML = '<span style="color:#10B981;font-size:0.72rem;font-weight:700;background:rgba(16,185,129,0.15);padding:0.2rem 0.55rem;border-radius:99px;border:1px solid rgba(16,185,129,0.3);">● Custom Logo Active</span>';
+          previewStatus.innerHTML = '<span style="color: var(--df-emerald-ink, #10B981);font-size:0.72rem;font-weight:700;background:rgba(16,185,129,0.15);padding:0.2rem 0.55rem;border-radius:99px;border:1px solid rgba(16,185,129,0.3);">● Custom Logo Active</span>';
         }
         if (clearBtn) clearBtn.style.display = 'inline-flex';
       } else {
@@ -7712,7 +7772,7 @@
           previewSplash.textContent = logoEmoji || '🍽️';
         }
         if (previewStatus) {
-          previewStatus.innerHTML = '<span style="color:var(--brand-primary);font-size:0.72rem;font-weight:700;background:rgba(229,169,60,0.15);padding:0.2rem 0.55rem;border-radius:99px;border:1px solid rgba(229,169,60,0.3);">● Fallback Emblem Active</span>';
+          previewStatus.innerHTML = '<span style="color: var(--brand-ink, var(--brand-primary));font-size:0.72rem;font-weight:700;background:rgba(229,169,60,0.15);padding:0.2rem 0.55rem;border-radius:99px;border:1px solid rgba(229,169,60,0.3);">● Fallback Emblem Active</span>';
         }
         if (clearBtn) clearBtn.style.display = 'none';
       }
@@ -7869,7 +7929,10 @@
     document.getElementById('btn-save-branding')?.addEventListener('click', () => {
       tenant.name = document.getElementById('cfg-name')?.value.trim() || tenant.name;
       tenant.tagline = document.getElementById('cfg-tagline')?.value.trim() || tenant.tagline;
-      tenant.primaryColor = document.getElementById('cfg-primary-color')?.value || tenant.primaryColor;
+      const pickedPrimary = document.getElementById('cfg-primary-color')?.value;
+      const resolvedPrimary = resolveVisibleBrandHex(pickedPrimary || tenant.primaryColor || (tenant.theme && tenant.theme.primaryColor), tenant.slug);
+      tenant.primaryColor = resolvedPrimary;
+      tenant.theme = { ...(tenant.theme || {}), primaryColor: resolvedPrimary };
       tenant.currency = document.getElementById('cfg-currency')?.value.trim() || tenant.currency;
       tenant.taxRate = parseFloat(document.getElementById('cfg-tax')?.value) || 5;
       tenant.serviceChargeRate = parseFloat(document.getElementById('cfg-service')?.value) || 5;
@@ -7923,7 +7986,7 @@
       container.innerHTML = `
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.75rem;">
           <div>
-            <h2 style="font-size: 1.25rem; font-weight: 800; color: #fff; margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+            <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--df-ink-strong); margin: 0; display: flex; align-items: center; gap: 0.5rem;">
               <span>👥</span> Staff &amp; Team Management
             </h2>
             <p style="font-size: 0.75rem; color: var(--text-muted); margin: 3px 0 0 0;">
@@ -7941,7 +8004,7 @@
                 </button>
               </div>
             ` : `
-              <div class="df-manager-venue-tag" style="background: rgba(229,169,60,0.12); color: var(--brand-primary); padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; border: 1px solid rgba(229,169,60,0.25); font-size: 0.74rem;">
+              <div class="df-manager-venue-tag" style="background: rgba(229,169,60,0.12); color: var(--brand-ink, var(--brand-primary)); padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; border: 1px solid rgba(229,169,60,0.25); font-size: 0.74rem;">
                 🏢 ${tenant.name} Floor Staff
               </div>
             `}
@@ -7953,7 +8016,7 @@
 
         <!-- Security Quick Callout with RBAC Status -->
         <div style="background: ${isSessionSuperAdmin ? 'rgba(99, 102, 241, 0.08)' : 'rgba(16, 185, 129, 0.08)'}; border: 1px solid ${isSessionSuperAdmin ? 'rgba(99, 102, 241, 0.25)' : 'rgba(16, 185, 129, 0.25)'}; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
-          <div style="display: flex; align-items: center; gap: 0.65rem; font-size: 0.76rem; color: #E2E8F0;">
+          <div style="display: flex; align-items: center; gap: 0.65rem; font-size: 0.76rem; color: var(--df-ink-soft);">
             <span style="font-size: 1.1rem;">${isSessionSuperAdmin ? '⚡' : '🛡️'}</span>
             <span>
               ${isSessionSuperAdmin
@@ -7997,18 +8060,18 @@
                 <div class="df-team-details-table">
                   <div class="df-team-detail-row">
                     <span style="color: var(--text-dim);">Assigned Outlet:</span>
-                    <strong style="color: #fff;">🏢 ${venueName}</strong>
+                    <strong style="color: var(--df-ink-strong);">🏢 ${venueName}</strong>
                   </div>
                   <div class="df-team-detail-row">
                     <span style="color: var(--text-dim);">4-Digit PIN:</span>
                     <span style="display: flex; align-items: center; gap: 0.35rem;">
-                      <code style="font-family: 'JetBrains Mono', monospace; color: var(--brand-primary); font-weight: 800; font-size: 0.85rem; background: rgba(229,169,60,0.15); padding: 0.1rem 0.4rem; border-radius: 4px; border: 1px solid rgba(229,169,60,0.3);">${m.pin}</code>
+                      <code style="font-family: 'JetBrains Mono', monospace; color: var(--brand-ink, var(--brand-primary)); font-weight: 800; font-size: 0.85rem; background: rgba(229,169,60,0.15); padding: 0.1rem 0.4rem; border-radius: 4px; border: 1px solid rgba(229,169,60,0.3);">${m.pin}</code>
                       <button class="btn-copy-pin" data-pin="${m.pin}" style="background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 0.72rem;" title="Copy PIN">📋</button>
                     </span>
                   </div>
                   <div class="df-team-detail-row">
                     <span style="color: var(--text-dim);">Login Email:</span>
-                    <span style="color: #CBD5E1; font-family: monospace; font-size: 0.72rem;">${m.email || 'None'}</span>
+                    <span style="color: var(--df-ink-sub); font-family: monospace; font-size: 0.72rem;">${m.email || 'None'}</span>
                   </div>
                   <div class="df-team-detail-row">
                     <span style="color: var(--text-dim);">Shift Status:</span>
@@ -8022,7 +8085,7 @@
                       ✏️ Edit Profile
                     </button>
                   ` : `
-                    <div style="flex: 1; text-align: center; font-size: 0.72rem; padding: 0.45rem; background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.25); color: #818CF8; border-radius: 6px; font-weight: 600;">
+                    <div style="flex: 1; text-align: center; font-size: 0.72rem; padding: 0.45rem; background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.25); color: var(--df-indigo-ink, #818CF8); border-radius: 6px; font-weight: 600;">
                       🔒 Owner Profile (Protected)
                     </div>
                   `}
@@ -8167,14 +8230,14 @@
 
     modalContainer.innerHTML = `
       <div class="df-modal-backdrop active">
-        <div class="df-bottom-sheet" style="max-width: 560px; align-self: center; border-radius: 20px; background: #0E131F; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 24px 60px rgba(0,0,0,0.85); overflow: hidden;">
+        <div class="df-bottom-sheet" style="max-width: 560px; align-self: center; border-radius: 20px; background: var(--df-sheet-bg); border: 1px solid var(--df-border-sheet); box-shadow: var(--shadow-lg); overflow: hidden;">
           <div class="df-sheet-header" style="padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
             <div style="display: flex; align-items: center; gap: 0.65rem;">
-              <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(16, 185, 129, 0.15); color: #10B981; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+              <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(16, 185, 129, 0.15); color: var(--df-emerald-ink, #10B981); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
                 👤
               </div>
               <div>
-                <h3 style="font-size: 1.15rem; font-weight: 800; color: #fff; margin: 0;">Create Staff Profile</h3>
+                <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--df-ink-strong); margin: 0;">Create Staff Profile</h3>
                 <span style="font-size: 0.72rem; color: var(--text-dim);">Role-Based Access Control • Operations Provisioning</span>
               </div>
             </div>
@@ -8185,24 +8248,24 @@
             <!-- Strict RBAC Security Callout -->
             <div style="background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.35); border-radius: 12px; padding: 0.85rem 1rem; margin-bottom: 1.25rem; display: flex; gap: 0.75rem; align-items: flex-start;">
               <span style="font-size: 1.25rem;">🔒</span>
-              <div style="font-size: 0.74rem; color: #CBD5E1; line-height: 1.45;">
-                <strong style="color: #fff; display: block; margin-bottom: 0.2rem;">Strict Restaurant Staff Role Provisioned</strong>
-                This user will be provisioned with operational permissions (<span style="color: #818CF8; font-weight: 700;">RESTAURANT_ADMIN</span>) and can <strong>only</strong> log into <strong>Restaurant Staff OS</strong> (?view=admin). Managers cannot create Owner HQ accounts.
+              <div style="font-size: 0.74rem; color: var(--df-ink-sub); line-height: 1.45;">
+                <strong style="color: var(--df-ink-strong); display: block; margin-bottom: 0.2rem;">Strict Restaurant Staff Role Provisioned</strong>
+                This user will be provisioned with operational permissions (<span style="color: var(--df-indigo-ink, #818CF8); font-weight: 700;">RESTAURANT_ADMIN</span>) and can <strong>only</strong> log into <strong>Restaurant Staff OS</strong> (?view=admin). Managers cannot create Owner HQ accounts.
               </div>
             </div>
 
             <form id="df-create-staff-form" onsubmit="return false;" style="display: flex; flex-direction: column; gap: 1rem;">
               <!-- Target Outlet -->
               <div>
-                <label style="font-size: 0.76rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.35rem; display: block;">Assigned Restaurant Outlet *</label>
+                <label style="font-size: 0.76rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.35rem; display: block;">Assigned Restaurant Outlet *</label>
                 ${!isSessionSuperAdmin ? `
-                  <input type="text" value="🏢 ${state.tenants?.[sessionTenantId]?.name || sessionTenantId} (Your Restaurant)" disabled style="width: 100%; padding: 0.7rem 0.85rem; background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle); border-radius: 8px; color: #fff; font-size: 0.85rem; font-weight: 600;">
+                  <input type="text" value="🏢 ${state.tenants?.[sessionTenantId]?.name || sessionTenantId} (Your Restaurant)" disabled style="width: 100%; padding: 0.7rem 0.85rem; background: var(--df-surface-panel); border: 1px solid var(--border-subtle); border-radius: 8px; color: var(--df-ink-strong); font-size: 0.85rem; font-weight: 600;">
                   <input type="hidden" id="staff-outlet-select" value="${sessionTenantId}">
                   <span style="font-size: 0.7rem; color: var(--text-dim); margin-top: 0.25rem; display: block;">
                     🔒 Managers can only provision staff for their own assigned restaurant.
                   </span>
                 ` : `
-                  <select id="staff-outlet-select" style="width: 100%; padding: 0.7rem 0.85rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border-subtle); border-radius: 8px; color: #fff; font-size: 0.85rem;">
+                  <select id="staff-outlet-select" style="width: 100%; padding: 0.7rem 0.85rem; background: var(--df-surface-chip); border: 1px solid var(--border-subtle); border-radius: 8px; color: var(--df-ink-strong); font-size: 0.85rem;">
                     ${tenantsList.map(t => `<option value="${t.slug}" ${t.slug === defaultTenantSlug ? 'selected' : ''}>🏢 ${t.name} (${t.branch || 'Main'})</option>`).join('')}
                   </select>
                 `}
@@ -8211,20 +8274,20 @@
               <!-- Name & Role Grid -->
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;">
                 <div>
-                  <label style="font-size: 0.76rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.35rem; display: block;">Full Name *</label>
-                  <input type="text" id="staff-full-name" placeholder="e.g. Priya Sharma" style="width: 100%; padding: 0.7rem 0.85rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border-subtle); border-radius: 8px; color: #fff; font-size: 0.85rem;" required>
+                  <label style="font-size: 0.76rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.35rem; display: block;">Full Name *</label>
+                  <input type="text" id="staff-full-name" placeholder="e.g. Priya Sharma" style="width: 100%; padding: 0.7rem 0.85rem; background: var(--df-surface-chip); border: 1px solid var(--border-subtle); border-radius: 8px; color: var(--df-ink-strong); font-size: 0.85rem;" required>
                 </div>
                 <div>
-                  <label style="font-size: 0.76rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.35rem; display: block;">Role Title *</label>
-                  <input type="text" id="staff-role-title" placeholder="e.g. Floor Supervisor" value="Floor Supervisor" style="width: 100%; padding: 0.7rem 0.85rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border-subtle); border-radius: 8px; color: #fff; font-size: 0.85rem;" required>
+                  <label style="font-size: 0.76rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.35rem; display: block;">Role Title *</label>
+                  <input type="text" id="staff-role-title" placeholder="e.g. Floor Supervisor" value="Floor Supervisor" style="width: 100%; padding: 0.7rem 0.85rem; background: var(--df-surface-chip); border: 1px solid var(--border-subtle); border-radius: 8px; color: var(--df-ink-strong); font-size: 0.85rem;" required>
                 </div>
               </div>
 
               <!-- Department & Avatar Emoji Grid -->
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;">
                 <div>
-                  <label style="font-size: 0.76rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.35rem; display: block;">Department</label>
-                  <select id="staff-dept-select" style="width: 100%; padding: 0.7rem 0.85rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border-subtle); border-radius: 8px; color: #fff; font-size: 0.85rem;">
+                  <label style="font-size: 0.76rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.35rem; display: block;">Department</label>
+                  <select id="staff-dept-select" style="width: 100%; padding: 0.7rem 0.85rem; background: var(--df-surface-chip); border: 1px solid var(--border-subtle); border-radius: 8px; color: var(--df-ink-strong); font-size: 0.85rem;">
                     <option value="Floor &amp; Guest Dining">Floor &amp; Guest Dining</option>
                     <option value="Kitchen &amp; KDS Kanban">Kitchen &amp; KDS Kanban</option>
                     <option value="Cash &amp; POS Billing">Cash &amp; POS Billing</option>
@@ -8233,8 +8296,8 @@
                   </select>
                 </div>
                 <div>
-                  <label style="font-size: 0.76rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.35rem; display: block;">Avatar Emoji</label>
-                  <select id="staff-emoji-select" style="width: 100%; padding: 0.7rem 0.85rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border-subtle); border-radius: 8px; color: #fff; font-size: 0.85rem;">
+                  <label style="font-size: 0.76rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.35rem; display: block;">Avatar Emoji</label>
+                  <select id="staff-emoji-select" style="width: 100%; padding: 0.7rem 0.85rem; background: var(--df-surface-chip); border: 1px solid var(--border-subtle); border-radius: 8px; color: var(--df-ink-strong); font-size: 0.85rem;">
                     <option value="👨‍🍳">👨‍🍳 Head Chef</option>
                     <option value="👩‍🍳">👩‍🍳 Sous Chef</option>
                     <option value="🤵">🤵 Floor Lead / Host</option>
@@ -8250,13 +8313,13 @@
               <!-- Fast 4-Digit PIN with Auto-Generate -->
               <div>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
-                  <label style="font-size: 0.76rem; font-weight: 700; color: #E2E8F0;">4-Digit Fast Access PIN *</label>
-                  <button type="button" id="btn-generate-pin" style="background: none; border: none; color: var(--brand-primary); font-size: 0.72rem; cursor: pointer; text-decoration: underline;">
+                  <label style="font-size: 0.76rem; font-weight: 700; color: var(--df-ink-soft);">4-Digit Fast Access PIN *</label>
+                  <button type="button" id="btn-generate-pin" style="background: none; border: none; color: var(--brand-ink, var(--brand-primary)); font-size: 0.72rem; cursor: pointer; text-decoration: underline;">
                     🎲 Generate New PIN
                   </button>
                 </div>
                 <div style="position: relative;">
-                  <input type="text" id="staff-pin-input" maxlength="4" placeholder="4 Digits (e.g. 2468)" value="${defaultPin}" style="width: 100%; padding: 0.7rem 0.85rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border-subtle); border-radius: 8px; color: #fff; font-size: 1rem; font-family: 'JetBrains Mono', monospace; letter-spacing: 2px;" required>
+                  <input type="text" id="staff-pin-input" maxlength="4" placeholder="4 Digits (e.g. 2468)" value="${defaultPin}" style="width: 100%; padding: 0.7rem 0.85rem; background: var(--df-surface-chip); border: 1px solid var(--border-subtle); border-radius: 8px; color: var(--df-ink-strong); font-size: 1rem; font-family: 'JetBrains Mono', monospace; letter-spacing: 2px;" required>
                 </div>
                 <span style="font-size: 0.7rem; color: var(--text-dim); margin-top: 0.25rem; display: block;">
                   Staff can authenticate on the keypad in 1 second using this PIN.
@@ -8266,12 +8329,12 @@
               <!-- Email & Password Credentials -->
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;">
                 <div>
-                  <label style="font-size: 0.76rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.35rem; display: block;">Staff Email *</label>
-                  <input type="email" id="staff-email-input" placeholder="e.g. priya@theurbanplate.in" style="width: 100%; padding: 0.7rem 0.85rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border-subtle); border-radius: 8px; color: #fff; font-size: 0.85rem;" required>
+                  <label style="font-size: 0.76rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.35rem; display: block;">Staff Email *</label>
+                  <input type="email" id="staff-email-input" placeholder="e.g. priya@theurbanplate.in" style="width: 100%; padding: 0.7rem 0.85rem; background: var(--df-surface-chip); border: 1px solid var(--border-subtle); border-radius: 8px; color: var(--df-ink-strong); font-size: 0.85rem;" required>
                 </div>
                 <div>
-                  <label style="font-size: 0.76rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.35rem; display: block;">Default Password *</label>
-                  <input type="text" id="staff-pass-input" value="staff123" style="width: 100%; padding: 0.7rem 0.85rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border-subtle); border-radius: 8px; color: #fff; font-size: 0.85rem;" required>
+                  <label style="font-size: 0.76rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.35rem; display: block;">Default Password *</label>
+                  <input type="text" id="staff-pass-input" value="staff123" style="width: 100%; padding: 0.7rem 0.85rem; background: var(--df-surface-chip); border: 1px solid var(--border-subtle); border-radius: 8px; color: var(--df-ink-strong); font-size: 0.85rem;" required>
                 </div>
               </div>
 
@@ -8472,14 +8535,14 @@
 
     modalContainer.innerHTML = `
       <div class="df-modal-backdrop active">
-        <div class="df-bottom-sheet" style="max-width: 580px; align-self: center; border-radius: 20px; background: #0E131F; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 24px 60px rgba(0,0,0,0.85); overflow: hidden;">
+        <div class="df-bottom-sheet" style="max-width: 580px; align-self: center; border-radius: 20px; background: var(--df-sheet-bg); border: 1px solid var(--df-border-sheet); box-shadow: var(--shadow-lg); overflow: hidden;">
           <div class="df-sheet-header" style="padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
             <div style="display: flex; align-items: center; gap: 0.65rem;">
-              <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(56, 189, 248, 0.15); color: #38BDF8; display: flex; align-items: center; justify-content: center; font-size: 1.3rem;">
+              <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(56, 189, 248, 0.15); color: var(--df-sky-ink, #38BDF8); display: flex; align-items: center; justify-content: center; font-size: 1.3rem;">
                 ${staff.avatarEmoji || '✏️'}
               </div>
               <div>
-                <h3 style="font-size: 1.15rem; font-weight: 800; color: #fff; margin: 0;">Edit Staff Profile</h3>
+                <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--df-ink-strong); margin: 0;">Edit Staff Profile</h3>
                 <span style="font-size: 0.72rem; color: var(--text-dim);">Modify operational credentials &amp; permissions for ${staff.name}</span>
               </div>
             </div>
@@ -8490,8 +8553,8 @@
             <!-- Callout -->
             <div style="background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 12px; padding: 0.85rem 1rem; margin-bottom: 1.25rem; display: flex; gap: 0.75rem; align-items: flex-start;">
               <span style="font-size: 1.25rem;">⚡</span>
-              <div style="font-size: 0.74rem; color: #CBD5E1; line-height: 1.45;">
-                <strong style="color: #fff; display: block; margin-bottom: 0.2rem;">Live Staff Directory Synchronization</strong>
+              <div style="font-size: 0.74rem; color: var(--df-ink-sub); line-height: 1.45;">
+                <strong style="color: var(--df-ink-strong); display: block; margin-bottom: 0.2rem;">Live Staff Directory Synchronization</strong>
                 Modifying this profile updates terminal keypad PIN authentication, active kitchen shift metrics, and outlet access privileges immediately.
               </div>
             </div>
@@ -8499,18 +8562,18 @@
             <form id="df-edit-staff-form" onsubmit="return false;" style="display: flex; flex-direction: column; gap: 1rem;">
               <!-- Target Outlet -->
               <div>
-                <label style="font-size: 0.76rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.35rem; display: block;">Assigned Restaurant Outlet *</label>
+                <label style="font-size: 0.76rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.35rem; display: block;">Assigned Restaurant Outlet *</label>
                 ${isTargetSuper ? `
-                  <input type="text" value="🏢 Platform HQ (All Outlets &amp; Super Admin)" disabled style="width: 100%; padding: 0.7rem 0.85rem; background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle); border-radius: 8px; color: #818CF8; font-size: 0.85rem; font-weight: 600;">
+                  <input type="text" value="🏢 Platform HQ (All Outlets &amp; Super Admin)" disabled style="width: 100%; padding: 0.7rem 0.85rem; background: var(--df-surface-panel); border: 1px solid var(--border-subtle); border-radius: 8px; color: var(--df-indigo-ink, #818CF8); font-size: 0.85rem; font-weight: 600;">
                   <input type="hidden" id="edit-staff-outlet" value="">
                 ` : (!isSessionSuperAdmin ? `
-                  <input type="text" value="🏢 ${state.tenants?.[staff.tenantId]?.name || staff.tenantId} (Assigned Restaurant)" disabled style="width: 100%; padding: 0.7rem 0.85rem; background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle); border-radius: 8px; color: #fff; font-size: 0.85rem; font-weight: 600;">
+                  <input type="text" value="🏢 ${state.tenants?.[staff.tenantId]?.name || staff.tenantId} (Assigned Restaurant)" disabled style="width: 100%; padding: 0.7rem 0.85rem; background: var(--df-surface-panel); border: 1px solid var(--border-subtle); border-radius: 8px; color: var(--df-ink-strong); font-size: 0.85rem; font-weight: 600;">
                   <input type="hidden" id="edit-staff-outlet" value="${staff.tenantId}">
                   <span style="font-size: 0.7rem; color: var(--text-dim); margin-top: 0.25rem; display: block;">
                     🔒 Managers can only manage staff for their assigned outlet. Reassignment across restaurants requires Owner authorization.
                   </span>
                 ` : `
-                  <select id="edit-staff-outlet" style="width: 100%; padding: 0.7rem 0.85rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border-subtle); border-radius: 8px; color: #fff; font-size: 0.85rem;">
+                  <select id="edit-staff-outlet" style="width: 100%; padding: 0.7rem 0.85rem; background: var(--df-surface-chip); border: 1px solid var(--border-subtle); border-radius: 8px; color: var(--df-ink-strong); font-size: 0.85rem;">
                     ${tenantsList.map(t => `<option value="${t.slug}" ${t.slug === staff.tenantId ? 'selected' : ''}>🏢 ${t.name} (${t.branch || 'Main'})</option>`).join('')}
                   </select>
                 `)}
@@ -8519,20 +8582,20 @@
               <!-- Name & Role Grid -->
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;">
                 <div>
-                  <label style="font-size: 0.76rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.35rem; display: block;">Full Name *</label>
-                  <input type="text" id="edit-staff-name" value="${staff.name || ''}" placeholder="e.g. Chef Vikram Rao" style="width: 100%; padding: 0.7rem 0.85rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border-subtle); border-radius: 8px; color: #fff; font-size: 0.85rem;" required>
+                  <label style="font-size: 0.76rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.35rem; display: block;">Full Name *</label>
+                  <input type="text" id="edit-staff-name" value="${staff.name || ''}" placeholder="e.g. Chef Vikram Rao" style="width: 100%; padding: 0.7rem 0.85rem; background: var(--df-surface-chip); border: 1px solid var(--border-subtle); border-radius: 8px; color: var(--df-ink-strong); font-size: 0.85rem;" required>
                 </div>
                 <div>
-                  <label style="font-size: 0.76rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.35rem; display: block;">Role Title *</label>
-                  <input type="text" id="edit-staff-role-title" value="${staff.roleTitle || 'Floor Supervisor'}" placeholder="e.g. Floor Supervisor" style="width: 100%; padding: 0.7rem 0.85rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border-subtle); border-radius: 8px; color: #fff; font-size: 0.85rem;" required>
+                  <label style="font-size: 0.76rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.35rem; display: block;">Role Title *</label>
+                  <input type="text" id="edit-staff-role-title" value="${staff.roleTitle || 'Floor Supervisor'}" placeholder="e.g. Floor Supervisor" style="width: 100%; padding: 0.7rem 0.85rem; background: var(--df-surface-chip); border: 1px solid var(--border-subtle); border-radius: 8px; color: var(--df-ink-strong); font-size: 0.85rem;" required>
                 </div>
               </div>
 
               <!-- Department & Avatar Emoji Grid -->
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;">
                 <div>
-                  <label style="font-size: 0.76rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.35rem; display: block;">Department</label>
-                  <select id="edit-staff-dept" style="width: 100%; padding: 0.7rem 0.85rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border-subtle); border-radius: 8px; color: #fff; font-size: 0.85rem;">
+                  <label style="font-size: 0.76rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.35rem; display: block;">Department</label>
+                  <select id="edit-staff-dept" style="width: 100%; padding: 0.7rem 0.85rem; background: var(--df-surface-chip); border: 1px solid var(--border-subtle); border-radius: 8px; color: var(--df-ink-strong); font-size: 0.85rem;">
                     <option value="Floor &amp; Guest Dining" ${staff.department === 'Floor & Guest Dining' ? 'selected' : ''}>Floor &amp; Guest Dining</option>
                     <option value="Kitchen &amp; KDS Kanban" ${staff.department === 'Kitchen & KDS Kanban' ? 'selected' : ''}>Kitchen &amp; KDS Kanban</option>
                     <option value="Cash &amp; POS Billing" ${staff.department === 'Cash & POS Billing' ? 'selected' : ''}>Cash &amp; POS Billing</option>
@@ -8544,8 +8607,8 @@
                   </select>
                 </div>
                 <div>
-                  <label style="font-size: 0.76rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.35rem; display: block;">Avatar Emoji</label>
-                  <select id="edit-staff-emoji" style="width: 100%; padding: 0.7rem 0.85rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border-subtle); border-radius: 8px; color: #fff; font-size: 0.85rem;">
+                  <label style="font-size: 0.76rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.35rem; display: block;">Avatar Emoji</label>
+                  <select id="edit-staff-emoji" style="width: 100%; padding: 0.7rem 0.85rem; background: var(--df-surface-chip); border: 1px solid var(--border-subtle); border-radius: 8px; color: var(--df-ink-strong); font-size: 0.85rem;">
                     <option value="👨‍🍳" ${staff.avatarEmoji === '👨‍🍳' ? 'selected' : ''}>👨‍🍳 Head Chef</option>
                     <option value="👩‍🍳" ${staff.avatarEmoji === '👩‍🍳' ? 'selected' : ''}>👩‍🍳 Sous Chef</option>
                     <option value="🤵" ${staff.avatarEmoji === '🤵' ? 'selected' : ''}>🤵 Floor Lead / Host</option>
@@ -8565,13 +8628,13 @@
               <!-- Fast 4-Digit PIN with Auto-Generate -->
               <div>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
-                  <label style="font-size: 0.76rem; font-weight: 700; color: #E2E8F0;">4-Digit Fast Access PIN *</label>
-                  <button type="button" id="btn-edit-generate-pin" style="background: none; border: none; color: var(--brand-primary); font-size: 0.72rem; cursor: pointer; text-decoration: underline;">
+                  <label style="font-size: 0.76rem; font-weight: 700; color: var(--df-ink-soft);">4-Digit Fast Access PIN *</label>
+                  <button type="button" id="btn-edit-generate-pin" style="background: none; border: none; color: var(--brand-ink, var(--brand-primary)); font-size: 0.72rem; cursor: pointer; text-decoration: underline;">
                     🎲 Generate New PIN
                   </button>
                 </div>
                 <div style="position: relative;">
-                  <input type="text" id="edit-staff-pin" maxlength="4" value="${staff.pin || ''}" placeholder="4 Digits (e.g. 2468)" style="width: 100%; padding: 0.7rem 0.85rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border-subtle); border-radius: 8px; color: #fff; font-size: 1rem; font-family: 'JetBrains Mono', monospace; letter-spacing: 2px;" required>
+                  <input type="text" id="edit-staff-pin" maxlength="4" value="${staff.pin || ''}" placeholder="4 Digits (e.g. 2468)" style="width: 100%; padding: 0.7rem 0.85rem; background: var(--df-surface-chip); border: 1px solid var(--border-subtle); border-radius: 8px; color: var(--df-ink-strong); font-size: 1rem; font-family: 'JetBrains Mono', monospace; letter-spacing: 2px;" required>
                 </div>
                 <span style="font-size: 0.7rem; color: var(--text-dim); margin-top: 0.25rem; display: block;">
                   PIN is used for instant 1-tap keypad login on tablet or mobile.
@@ -8581,19 +8644,19 @@
               <!-- Email & Password Credentials -->
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;">
                 <div>
-                  <label style="font-size: 0.76rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.35rem; display: block;">Staff Email *</label>
-                  <input type="email" id="edit-staff-email" value="${staff.email || ''}" placeholder="staff@restaurant.in" style="width: 100%; padding: 0.7rem 0.85rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border-subtle); border-radius: 8px; color: #fff; font-size: 0.85rem;" required>
+                  <label style="font-size: 0.76rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.35rem; display: block;">Staff Email *</label>
+                  <input type="email" id="edit-staff-email" value="${staff.email || ''}" placeholder="staff@restaurant.in" style="width: 100%; padding: 0.7rem 0.85rem; background: var(--df-surface-chip); border: 1px solid var(--border-subtle); border-radius: 8px; color: var(--df-ink-strong); font-size: 0.85rem;" required>
                 </div>
                 <div>
-                  <label style="font-size: 0.76rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.35rem; display: block;">Password *</label>
-                  <input type="text" id="edit-staff-pass" value="${staff.password || 'admin'}" style="width: 100%; padding: 0.7rem 0.85rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border-subtle); border-radius: 8px; color: #fff; font-size: 0.85rem;" required>
+                  <label style="font-size: 0.76rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.35rem; display: block;">Password *</label>
+                  <input type="text" id="edit-staff-pass" value="${staff.password || 'admin'}" style="width: 100%; padding: 0.7rem 0.85rem; background: var(--df-surface-chip); border: 1px solid var(--border-subtle); border-radius: 8px; color: var(--df-ink-strong); font-size: 0.85rem;" required>
                 </div>
               </div>
 
               <!-- Operational Status -->
               <div>
-                <label style="font-size: 0.76rem; font-weight: 700; color: #E2E8F0; margin-bottom: 0.35rem; display: block;">Operational Shift Status</label>
-                <select id="edit-staff-status" style="width: 100%; padding: 0.7rem 0.85rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border-subtle); border-radius: 8px; color: #fff; font-size: 0.85rem;">
+                <label style="font-size: 0.76rem; font-weight: 700; color: var(--df-ink-soft); margin-bottom: 0.35rem; display: block;">Operational Shift Status</label>
+                <select id="edit-staff-status" style="width: 100%; padding: 0.7rem 0.85rem; background: var(--df-surface-chip); border: 1px solid var(--border-subtle); border-radius: 8px; color: var(--df-ink-strong); font-size: 0.85rem;">
                   <option value="active" ${staff.status !== 'break' && staff.status !== 'leave' ? 'selected' : ''}>● Active (On Duty &amp; Available on Floor)</option>
                   <option value="break" ${staff.status === 'break' ? 'selected' : ''}>☕ On Break / Standby</option>
                   <option value="leave" ${staff.status === 'leave' ? 'selected' : ''}>🌴 On Scheduled Leave / Off Duty</option>
@@ -8604,7 +8667,7 @@
                 <button type="button" id="btn-cancel-edit-staff" class="df-pill-btn" style="padding: 0.65rem 1.15rem;">
                   Cancel
                 </button>
-                <button type="submit" id="btn-submit-edit-staff" class="df-pill-btn primary" style="padding: 0.65rem 1.4rem; font-weight: 700; background: linear-gradient(135deg, #38BDF8, #2563EB); border: none; color: #fff;">
+                <button type="submit" id="btn-submit-edit-staff" class="df-pill-btn primary" style="padding: 0.65rem 1.4rem; font-weight: 700; background: linear-gradient(135deg, #0284C7, #2563EB); border: none; color: #fff;">
                   Save Changes ✓
                 </button>
               </div>
@@ -8828,10 +8891,10 @@
           <div class="df-top-actions">
             <div class="df-session-status-badge" style="border-color: rgba(99, 102, 241, 0.35); background: rgba(99, 102, 241, 0.08);">
               <span>⚡</span>
-              <span style="font-weight: 600; color: #fff;">${state.session?.user?.name || 'Super Admin'}</span>
-              <span class="df-role-tag" style="background: rgba(99, 102, 241, 0.2); color: #818CF8;">OWNER HQ</span>
+              <span style="font-weight: 600; color: var(--df-ink-strong);">${state.session?.user?.name || 'Super Admin'}</span>
+              <span class="df-role-tag" style="background: rgba(99, 102, 241, 0.2); color: var(--df-indigo-ink, #818CF8);">OWNER HQ</span>
             </div>
-            <button id="btn-open-create-user-modal" class="df-pill-btn" style="background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); color: #10B981; font-weight: 700;" title="Create new restaurant staff profile">
+            <button id="btn-open-create-user-modal" class="df-pill-btn" style="background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); color: var(--df-emerald-ink, #10B981); font-weight: 700;" title="Create new restaurant staff profile">
               <span>+ Create Staff Profile</span>
             </button>
             <a href="https://calendly.com/pauldebashish522/30min" target="_blank" rel="noopener noreferrer" onclick="return window.openCalendlyPopup ? window.openCalendlyPopup(event) : true;" class="df-pill-btn btn-live-demo-glow" title="Schedule a 1-on-1 Live Demo with Debashish Paul">
@@ -8898,7 +8961,7 @@
               </div>
 
               <div style="display: flex; gap: 0.75rem; align-items: center;">
-                <span class="df-micro-badge" style="background: rgba(255,255,255,0.06); color: var(--text-muted); padding: 0.45rem 0.75rem;">
+                <span class="df-micro-badge" style="background: var(--df-surface-chip); color: var(--text-muted); padding: 0.45rem 0.75rem;">
                   📅 Today - ${new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                 </span>
                 <button id="btn-export-audit-csv" class="df-pill-btn primary" style="font-size: 0.78rem; padding: 0.45rem 0.95rem;" title="Export filtered records to spreadsheet">
@@ -8912,21 +8975,21 @@
               <div class="df-audit-kpi-card">
                 <div class="df-audit-kpi-header">
                   <span class="df-audit-kpi-title">Total Orders</span>
-                  <div class="df-audit-kpi-icon" style="background: rgba(99, 102, 241, 0.15); color: #818CF8;">🛒</div>
+                  <div class="df-audit-kpi-icon" style="background: rgba(99, 102, 241, 0.15); color: var(--df-indigo-ink, #818CF8);">🛒</div>
                 </div>
                 <div class="df-audit-kpi-value">${ordersCount} orders</div>
                 <div class="df-audit-kpi-sub">
                   <span>Gross GMV: ₹${totalAmount.toLocaleString('en-IN')}</span>
-                  <span style="color: #10B981; font-weight: 700;">↑ Live Active</span>
+                  <span style="color: var(--df-emerald-ink, #10B981); font-weight: 700;">↑ Live Active</span>
                 </div>
               </div>
 
               <div class="df-audit-kpi-card">
                 <div class="df-audit-kpi-header">
                   <span class="df-audit-kpi-title">UPI Payments</span>
-                  <div class="df-audit-kpi-icon" style="background: rgba(16, 185, 129, 0.15); color: #10B981;">📱</div>
+                  <div class="df-audit-kpi-icon" style="background: rgba(16, 185, 129, 0.15); color: var(--df-emerald-ink, #10B981);">📱</div>
                 </div>
-                <div class="df-audit-kpi-value" style="color: #10B981;">${upiPct}%</div>
+                <div class="df-audit-kpi-value" style="color: var(--df-emerald-ink, #10B981);">${upiPct}%</div>
                 <div class="df-audit-kpi-sub">
                   <span>₹${upiAmount.toLocaleString('en-IN')} Settled</span>
                   <span style="color: var(--text-dim);">Direct QR</span>
@@ -8936,9 +8999,9 @@
               <div class="df-audit-kpi-card">
                 <div class="df-audit-kpi-header">
                   <span class="df-audit-kpi-title">Card / POS</span>
-                  <div class="df-audit-kpi-icon" style="background: rgba(129, 140, 248, 0.15); color: #818CF8;">💳</div>
+                  <div class="df-audit-kpi-icon" style="background: rgba(129, 140, 248, 0.15); color: var(--df-indigo-ink, #818CF8);">💳</div>
                 </div>
-                <div class="df-audit-kpi-value" style="color: #818CF8;">${cardPct}%</div>
+                <div class="df-audit-kpi-value" style="color: var(--df-indigo-ink, #818CF8);">${cardPct}%</div>
                 <div class="df-audit-kpi-sub">
                   <span>₹${cardAmount.toLocaleString('en-IN')} Settled</span>
                   <span style="color: var(--text-dim);">EDC Terminal</span>
@@ -8953,7 +9016,7 @@
                 <div class="df-audit-kpi-value" style="color: #E5A93C;">${cashPct}%</div>
                 <div class="df-audit-kpi-sub">
                   <span>₹${cashAmount.toLocaleString('en-IN')} In Drawer</span>
-                  <span style="color: #10B981; font-weight: 700;">✓ 0 Discrepancy</span>
+                  <span style="color: var(--df-emerald-ink, #10B981); font-weight: 700;">✓ 0 Discrepancy</span>
                 </div>
               </div>
             </div>
@@ -9019,8 +9082,8 @@
                       </div>
 
                       <div class="df-manager-stats-row">
-                        <span>Orders Processed: <strong style="color: #fff;">${mOrdersCount}</strong></span>
-                        <span>Shift Status: <strong style="color: #10B981;">On Floor</strong></span>
+                        <span>Orders Processed: <strong style="color: var(--df-ink-strong);">${mOrdersCount}</strong></span>
+                        <span>Shift Status: <strong style="color: var(--df-emerald-ink, #10B981);">On Floor</strong></span>
                       </div>
 
                       <!-- Payment Method Breakdown Progress Bar -->
@@ -9031,8 +9094,8 @@
                       </div>
 
                       <div class="df-split-legend">
-                        <span style="color: #10B981;">● UPI: ${mUpi}%</span>
-                        <span style="color: #818CF8;">● Card: ${mCard}%</span>
+                        <span style="color: var(--df-emerald-ink, #10B981);">● UPI: ${mUpi}%</span>
+                        <span style="color: var(--df-indigo-ink, #818CF8);">● Card: ${mCard}%</span>
                         <span style="color: #E5A93C;">● Cash: ${mCash}%</span>
                       </div>
                     </div>
@@ -9047,7 +9110,7 @@
                     <h3 class="df-ledger-title">Live Audit &amp; Activity Log</h3>
                     <span style="font-size: 0.72rem; color: var(--text-dim);">Immutable operations stream with security flags</span>
                   </div>
-                  <span class="df-micro-badge" style="background: rgba(99, 102, 241, 0.15); color: #818CF8; border: 1px solid rgba(99, 102, 241, 0.35);">
+                  <span class="df-micro-badge" style="background: rgba(99, 102, 241, 0.15); color: var(--df-indigo-ink, #818CF8); border: 1px solid rgba(99, 102, 241, 0.35);">
                     ${logs.length} RECORDS
                   </span>
                 </div>
@@ -9088,7 +9151,7 @@
                               ${l.timestamp}
                             </td>
                             <td>
-                              <div style="font-weight: 700; color: #fff; font-size: 0.8rem;">${l.managerName}</div>
+                              <div style="font-weight: 700; color: var(--df-ink-strong); font-size: 0.8rem;">${l.managerName}</div>
                               <div style="font-size: 0.7rem; color: var(--text-dim);">${l.tenantName || 'Outlet'}</div>
                             </td>
                             <td>
@@ -9102,7 +9165,7 @@
                             <td style="white-space: nowrap; font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);">
                               ${l.orderId || '-'}
                             </td>
-                            <td style="white-space: nowrap; font-weight: 700; font-size: 0.82rem; color: ${l.amount ? '#fff' : 'var(--text-dim)'};">
+                            <td style="white-space: nowrap; font-weight: 700; font-size: 0.82rem; color: ${l.amount ? 'var(--df-ink-strong)' : 'var(--text-dim)'};">
                               ${l.amount ? '₹' + l.amount.toLocaleString('en-IN') : '-'}
                             </td>
                             <td style="white-space: nowrap;">
@@ -9127,7 +9190,7 @@
             <!-- Outlets Management View -->
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
               <div>
-                <h2 style="font-size: 1.35rem; font-weight: 800; color: #fff;">Managed Restaurant Partners</h2>
+                <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--df-ink-strong);">Managed Restaurant Partners</h2>
                 <span style="font-size: 0.78rem; color: var(--text-dim);">Multi-tenant workspace operations and governance</span>
               </div>
               <a href="?view=onboarding" class="df-pill-btn primary">+ Launch 10-Step Onboarding</a>
@@ -9140,7 +9203,7 @@
                     <div style="display: flex; align-items: center; gap: 0.65rem;">
                       ${t.logoUrl ? `<img src="${t.logoUrl}" alt="${t.name}" style="width: 36px; height: 36px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border-subtle);">` : `<span style="font-size: 1.75rem;">${t.logoEmoji || '🍽️'}</span>`}
                       <div>
-                        <h3 style="font-size: 1.15rem; font-weight: 800; color: #fff;">${t.name}</h3>
+                        <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--df-ink-strong);">${t.name}</h3>
                         <span style="font-size: 0.75rem; color: var(--text-dim);">${t.branch}</span>
                       </div>
                     </div>
@@ -9152,10 +9215,10 @@
                   </p>
 
                   <!-- Assigned Staff Mini Roster -->
-                  <div style="margin-bottom: 1rem; padding: 0.65rem 0.85rem; background: rgba(0,0,0,0.3); border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);">
+                  <div style="margin-bottom: 1rem; padding: 0.65rem 0.85rem; background: var(--df-surface-panel); border-radius: 8px; border: 1px solid var(--border-subtle);">
                     <div style="font-size: 0.72rem; color: var(--text-dim); margin-bottom: 0.4rem; display: flex; justify-content: space-between; align-items: center;">
                       <span>👥 Assigned Staff (${allManagers.filter(m => m.tenantId === t.slug).length})</span>
-                      <span style="font-size: 0.68rem; color: #38BDF8;">Click to edit</span>
+                      <span style="font-size: 0.68rem; color: var(--df-sky-ink, #38BDF8);">Click to edit</span>
                     </div>
                     <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
                       ${allManagers.filter(m => m.tenantId === t.slug).length === 0 ? '<span style="font-size: 0.72rem; color: #64748B;">No staff assigned yet</span>' : allManagers.filter(m => m.tenantId === t.slug).map(s => `
@@ -9170,7 +9233,7 @@
                     <button class="df-pill-btn primary btn-switch-tenant" data-slug="${t.slug}" style="flex: 1; justify-content: center; font-size: 0.78rem;">
                       Switch & Manage
                     </button>
-                    <button class="df-pill-btn btn-add-outlet-staff" data-slug="${t.slug}" style="font-size: 0.78rem; background: rgba(16, 185, 129, 0.15); color: #10B981; border-color: rgba(16, 185, 129, 0.35);" title="Add staff member to this outlet">
+                    <button class="df-pill-btn btn-add-outlet-staff" data-slug="${t.slug}" style="font-size: 0.78rem; background: rgba(16, 185, 129, 0.15); color: var(--df-emerald-ink, #10B981); border-color: rgba(16, 185, 129, 0.35);" title="Add staff member to this outlet">
                       + Staff
                     </button>
                     <a href="?r=${t.slug}&t=T12" target="_blank" class="df-pill-btn" style="font-size: 0.78rem;">
@@ -9186,8 +9249,8 @@
               <div>
                 <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.35rem;">
                   <span style="font-size: 1.4rem;">🛡️</span>
-                  <h2 style="font-size: 1.35rem; font-weight: 800; color: #fff; margin: 0;">Creator HQ Anti-Piracy &amp; Device Fleet Command</h2>
-                  <span class="df-micro-badge" style="background: rgba(16, 185, 129, 0.15); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.35);">
+                  <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--df-ink-strong); margin: 0;">Creator HQ Anti-Piracy &amp; Device Fleet Command</h2>
+                  <span class="df-micro-badge" style="background: rgba(16, 185, 129, 0.15); color: var(--df-emerald-ink, #10B981); border: 1px solid rgba(16, 185, 129, 0.35);">
                     🟢 Realtime Cloud Protected
                   </span>
                 </div>
@@ -9196,7 +9259,7 @@
                 </p>
               </div>
               <div class="df-fleet-header-actions">
-                <span class="df-micro-badge" style="background: rgba(99,102,241,0.15); color: #818CF8; border: 1px solid rgba(99,102,241,0.35); padding: 0.45rem 0.75rem;">
+                <span class="df-micro-badge" style="background: rgba(99,102,241,0.15); color: var(--df-indigo-ink, #818CF8); border: 1px solid rgba(99,102,241,0.35); padding: 0.45rem 0.75rem;">
                   Master Admin: Debashish Paul ⚡
                 </span>
                 <a href="https://calendly.com/pauldebashish522/30min" target="_blank" rel="noopener noreferrer" onclick="return window.openCalendlyPopup ? window.openCalendlyPopup(event) : true;" class="df-pill-btn btn-live-demo-glow" style="font-size: 0.78rem; padding: 0.42rem 0.9rem;" title="Schedule Enterprise Consultation with Debashish Paul">
@@ -9210,36 +9273,36 @@
               <div class="df-audit-kpi-card">
                 <div class="df-audit-kpi-header">
                   <span class="df-audit-kpi-title">Registered Restaurant Owners</span>
-                  <div class="df-audit-kpi-icon" style="background: rgba(99, 102, 241, 0.15); color: #818CF8;">🏢</div>
+                  <div class="df-audit-kpi-icon" style="background: rgba(99, 102, 241, 0.15); color: var(--df-indigo-ink, #818CF8);">🏢</div>
                 </div>
                 <div class="df-audit-kpi-value">${tenantsList.length} Outlets</div>
                 <div class="df-audit-kpi-sub">
                   <span>Licensed multi-tenant partners</span>
-                  <span style="color: #10B981; font-weight: 700;">✓ Active</span>
+                  <span style="color: var(--df-emerald-ink, #10B981); font-weight: 700;">✓ Active</span>
                 </div>
               </div>
 
               <div class="df-audit-kpi-card">
                 <div class="df-audit-kpi-header">
                   <span class="df-audit-kpi-title">Total Licensed Terminal Slots</span>
-                  <div class="df-audit-kpi-icon" style="background: rgba(245, 158, 11, 0.15); color: #F59E0B;">💻</div>
+                  <div class="df-audit-kpi-icon" style="background: rgba(245, 158, 11, 0.15); color: var(--df-amber-ink, #F59E0B);">💻</div>
                 </div>
                 <div class="df-audit-kpi-value">${totalAllowedSlots} Slots</div>
                 <div class="df-audit-kpi-sub">
                   <span>Quota pool across all branches</span>
-                  <span style="color: #F59E0B; font-weight: 700;">${activeDevices.length}/${totalAllowedSlots} Occupied</span>
+                  <span style="color: var(--df-amber-ink, #F59E0B); font-weight: 700;">${activeDevices.length}/${totalAllowedSlots} Occupied</span>
                 </div>
               </div>
 
               <div class="df-audit-kpi-card">
                 <div class="df-audit-kpi-header">
                   <span class="df-audit-kpi-title">Active Live Connected Terminals</span>
-                  <div class="df-audit-kpi-icon" style="background: rgba(16, 185, 129, 0.15); color: #10B981;">🟢</div>
+                  <div class="df-audit-kpi-icon" style="background: rgba(16, 185, 129, 0.15); color: var(--df-emerald-ink, #10B981);">🟢</div>
                 </div>
                 <div class="df-audit-kpi-value">${activeDevices.length} Online</div>
                 <div class="df-audit-kpi-sub">
                   <span>Heartbeat &lt; 5m • Realtime PubSub</span>
-                  <span style="color: #10B981; font-weight: 700;">Sub-50ms sync</span>
+                  <span style="color: var(--df-emerald-ink, #10B981); font-weight: 700;">Sub-50ms sync</span>
                 </div>
               </div>
 
@@ -9262,7 +9325,7 @@
             <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 2rem;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.75rem;">
                 <div>
-                  <h3 style="font-size: 1.15rem; font-weight: 800; color: #fff; margin-bottom: 0.25rem;">Restaurant Owners &amp; Device Entitlement Quotas</h3>
+                  <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--df-ink-strong); margin-bottom: 0.25rem;">Restaurant Owners &amp; Device Entitlement Quotas</h3>
                   <span style="font-size: 0.75rem; color: var(--text-dim);">
                     Each restaurant outlet is granted authorized concurrent terminal slots (POS + Kitchen KDS + Waiters). Adding restaurants expands device quota.
                   </span>
@@ -9288,19 +9351,19 @@
                   </thead>
                   <tbody>
                     ${tenantsList.map(t => {
-                      const tenantDevices = allDevices.filter(d => d.tenantId === t.slug && !d.isBlocked);
-                      const quota = t.allowedDevices || 3;
-                      const usagePct = Math.min(100, Math.round((tenantDevices.length / quota) * 100));
-                      return `
+        const tenantDevices = allDevices.filter(d => d.tenantId === t.slug && !d.isBlocked);
+        const quota = t.allowedDevices || 3;
+        const usagePct = Math.min(100, Math.round((tenantDevices.length / quota) * 100));
+        return `
                         <tr>
                           <td>
-                            <div style="font-weight: 700; color: #fff; font-size: 0.85rem; display: flex; align-items: center; gap: 0.4rem;">
+                            <div style="font-weight: 700; color: var(--df-ink-strong); font-size: 0.85rem; display: flex; align-items: center; gap: 0.4rem;">
                               <span>${t.logoEmoji || '🍽️'}</span>
                               <span>${t.name}</span>
                             </div>
                             <div style="font-size: 0.7rem; color: var(--text-dim); font-family: monospace;">${t.slug} • ${t.branch || 'Main'}</div>
                           </td>
-                          <td style="white-space: nowrap; font-size: 0.82rem; color: #CBD5E1;">
+                          <td style="white-space: nowrap; font-size: 0.82rem; color: var(--df-ink-sub);">
                             ${t.ownerName || 'Restaurant Owner'}
                           </td>
                           <td style="white-space: nowrap;">
@@ -9308,14 +9371,14 @@
                           </td>
                           <td style="min-width: 170px;">
                             <div style="display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 0.35rem;">
-                              <span style="color: #fff; font-weight: 700;">${tenantDevices.length} / ${quota} Devices</span>
+                              <span style="color: var(--df-ink-strong); font-weight: 700;">${tenantDevices.length} / ${quota} Devices</span>
                               <span style="color: ${usagePct >= 100 ? '#EF4444' : '#10B981'}; font-weight: 700;">${usagePct}%</span>
                             </div>
-                            <div style="width: 100%; height: 6px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden;">
+                            <div style="width: 100%; height: 6px; background: var(--df-track-bg); border-radius: 999px; overflow: hidden;">
                               <div style="width: ${usagePct}%; height: 100%; background: ${usagePct >= 100 ? '#EF4444' : '#10B981'}; border-radius: 999px;"></div>
                             </div>
                           </td>
-                          <td style="white-space: nowrap; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: #818CF8;">
+                          <td style="white-space: nowrap; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--df-indigo-ink, #818CF8);">
                             ${t.licenseKey || 'DF-PRO-2026-LIVE'}
                           </td>
                           <td style="white-space: nowrap; font-size: 0.75rem; color: var(--text-muted);">
@@ -9325,13 +9388,13 @@
                             <span class="df-sec-flag verified" style="font-size: 0.7rem;">✓ Active</span>
                           </td>
                           <td style="white-space: nowrap;">
-                            <button class="df-pill-btn btn-increase-quota" data-slug="${t.slug}" style="font-size: 0.72rem; padding: 0.25rem 0.6rem; border-color: rgba(99,102,241,0.4); color: #818CF8;" title="Add 1 additional hardware device slot">
+                            <button class="df-pill-btn btn-increase-quota" data-slug="${t.slug}" style="font-size: 0.72rem; padding: 0.25rem 0.6rem; border-color: rgba(99,102,241,0.4); color: var(--df-indigo-ink, #818CF8);" title="Add 1 additional hardware device slot">
                               +1 Slot
                             </button>
                           </td>
                         </tr>
                       `;
-                    }).join('')}
+      }).join('')}
                   </tbody>
                 </table>
               </div>
@@ -9341,12 +9404,12 @@
             <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.5rem;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.75rem;">
                 <div>
-                  <h3 style="font-size: 1.15rem; font-weight: 800; color: #fff; margin-bottom: 0.25rem;">Live Hardware Fleet &amp; Anti-Piracy Telemetry</h3>
+                  <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--df-ink-strong); margin-bottom: 0.25rem;">Live Hardware Fleet &amp; Anti-Piracy Telemetry</h3>
                   <span style="font-size: 0.75rem; color: var(--text-dim);">
                     Persistent device fingerprinting (OS, browser, screen, GPU, UUID). 1-click remote killswitch invalidates unauthorized copies instantly via Supabase Realtime broadcast.
                   </span>
                 </div>
-                <span class="df-micro-badge" style="background: rgba(99, 102, 241, 0.15); color: #818CF8; border: 1px solid rgba(99, 102, 241, 0.35);">
+                <span class="df-micro-badge" style="background: rgba(99, 102, 241, 0.15); color: var(--df-indigo-ink, #818CF8); border: 1px solid rgba(99, 102, 241, 0.35);">
                   ${allDevices.length} TRACKED HARDWARE SLOTS
                 </span>
               </div>
@@ -9366,44 +9429,44 @@
                   </thead>
                   <tbody>
                     ${allDevices.length ? allDevices.map(d => {
-                      const tObj = state.tenants ? state.tenants[d.tenantId] : null;
-                      const venueName = tObj ? tObj.name : (d.tenantId || 'Unassigned');
-                      const isCurrentDev = (typeof DineFlowStore.getDeviceId === 'function') && d.id === DineFlowStore.getDeviceId();
-                      return `
+        const tObj = state.tenants ? state.tenants[d.tenantId] : null;
+        const venueName = tObj ? tObj.name : (d.tenantId || 'Unassigned');
+        const isCurrentDev = (typeof DineFlowStore.getDeviceId === 'function') && d.id === DineFlowStore.getDeviceId();
+        return `
                         <tr style="${d.isBlocked ? 'opacity: 0.6; background: rgba(239, 68, 68, 0.05);' : ''}">
                           <td style="white-space: nowrap;">
-                            <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; color: #F59E0B;">
+                            <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; color: var(--df-amber-ink, #F59E0B);">
                               ${d.id} ${isCurrentDev ? '<span class="df-micro-badge chef" style="font-size: 0.6rem; padding: 0.1rem 0.3rem;">THIS PC</span>' : ''}
                             </div>
                             <div style="font-size: 0.68rem; color: var(--text-dim);">${d.ipAddress || '127.0.0.1 (Verified)'}</div>
                           </td>
                           <td style="white-space: nowrap;">
-                            <div style="font-weight: 700; font-size: 0.8rem; color: #fff;">🏢 ${venueName}</div>
+                            <div style="font-weight: 700; font-size: 0.8rem; color: var(--df-ink-strong);">🏢 ${venueName}</div>
                             <div style="font-size: 0.68rem; color: var(--text-dim);">${d.tenantId}</div>
                           </td>
                           <td>
-                            <div style="font-size: 0.82rem; font-weight: 700; color: #CBD5E1;">${d.deviceName}</div>
+                            <div style="font-size: 0.82rem; font-weight: 700; color: var(--df-ink-sub);">${d.deviceName}</div>
                             <div style="font-size: 0.68rem; color: var(--text-muted);">${d.screenRes || '1920x1080'} &bull; Role: ${d.role || 'STAFF'}</div>
                           </td>
                           <td style="white-space: nowrap; font-size: 0.78rem; color: var(--text-muted);">
                             <div>${d.os || 'Windows 11'}</div>
                             <div style="font-size: 0.68rem; color: var(--text-dim);">${d.browser || 'Chrome 122'}</div>
                           </td>
-                          <td style="white-space: nowrap; font-size: 0.8rem; color: #fff;">
+                          <td style="white-space: nowrap; font-size: 0.8rem; color: var(--df-ink-strong);">
                             ${d.staffName ? `👨‍🍳 ${d.staffName}` : '<span style="color: var(--text-dim);">Floor Operator</span>'}
                           </td>
                           <td style="white-space: nowrap;">
                             ${d.isBlocked ? `
                               <span class="df-sec-flag alert" style="font-size: 0.7rem;">🚨 Revoked / Kill</span>
                             ` : `
-                              <span class="df-sec-flag verified" style="font-size: 0.7rem; color: #10B981; border-color: rgba(16,185,129,0.4); background: rgba(16,185,129,0.1);">
+                              <span class="df-sec-flag verified" style="font-size: 0.7rem; color: var(--df-emerald-ink, #10B981); border-color: rgba(16,185,129,0.4); background: rgba(16,185,129,0.1);">
                                 🟢 Active (Live)
                               </span>
                             `}
                           </td>
                           <td style="white-space: nowrap;">
                             ${d.isBlocked ? `
-                              <button class="df-pill-btn btn-unblock-device" data-id="${d.id}" data-name="${d.deviceName}" style="font-size: 0.72rem; padding: 0.3rem 0.65rem; background: rgba(16,185,129,0.15); color: #10B981; border: 1px solid rgba(16,185,129,0.35);" title="Re-authorize this terminal">
+                              <button class="df-pill-btn btn-unblock-device" data-id="${d.id}" data-name="${d.deviceName}" style="font-size: 0.72rem; padding: 0.3rem 0.65rem; background: rgba(16,185,129,0.15); color: var(--df-emerald-ink, #10B981); border: 1px solid rgba(16,185,129,0.35);" title="Re-authorize this terminal">
                                 ✓ Re-authorize
                               </button>
                             ` : `
@@ -9414,7 +9477,7 @@
                           </td>
                         </tr>
                       `;
-                    }).join('') : `
+      }).join('') : `
                       <tr>
                         <td colspan="7" style="text-align: center; padding: 2.5rem; color: var(--text-muted);">
                           No active device sessions registered yet.
@@ -9430,7 +9493,7 @@
           <!-- Super Admin Footer -->
           <footer class="df-superadmin-footer" style="margin-top: 3.5rem; padding-top: 1.75rem; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
             <div style="font-size: 0.85rem; color: var(--text-muted);">
-              Designed &amp; Engineered by <a href="../" class="df-credit-link" style="color: var(--brand-primary); font-weight: 700;">Debashish Paul</a> • DineFlow SaaS Platform
+              Designed &amp; Engineered by <a href="../" class="df-credit-link" style="color: var(--brand-ink, var(--brand-primary)); font-weight: 700;">Debashish Paul</a> • DineFlow SaaS Platform
             </div>
             <a href="../projects" class="df-back-portfolio-btn">
               <span>← Back to Portfolio</span>
@@ -9497,7 +9560,7 @@
                     ${l.timestamp}
                   </td>
                   <td>
-                    <div style="font-weight: 700; color: #fff; font-size: 0.8rem;">${l.managerName}</div>
+                    <div style="font-weight: 700; color: var(--df-ink-strong); font-size: 0.8rem;">${l.managerName}</div>
                     <div style="font-size: 0.7rem; color: var(--text-dim);">${l.tenantName || 'Outlet'}</div>
                   </td>
                   <td>
@@ -9511,7 +9574,7 @@
                   <td style="white-space: nowrap; font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);">
                     ${l.orderId || '-'}
                   </td>
-                  <td style="white-space: nowrap; font-weight: 700; font-size: 0.82rem; color: ${l.amount ? '#fff' : 'var(--text-dim)'};">
+                  <td style="white-space: nowrap; font-weight: 700; font-size: 0.82rem; color: ${l.amount ? 'var(--df-ink-strong)' : 'var(--text-dim)'};">
                     ${l.amount ? '₹' + l.amount.toLocaleString('en-IN') : '-'}
                   </td>
                   <td style="white-space: nowrap;">
@@ -9748,15 +9811,15 @@
 
         <main class="df-onboarding-layout" style="padding-top: 96px; padding-bottom: 4rem; padding-left: 1.25rem; padding-right: 1.25rem; max-width: 640px; margin: 0 auto; width: 100%; min-height: 100vh; box-sizing: border-box;">
           <!-- Progress Bar -->
-          <div style="width: 100%; height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; margin-bottom: 2rem; overflow: hidden;">
+          <div style="width: 100%; height: 6px; background: var(--df-track-bg); border-radius: 3px; margin-bottom: 2rem; overflow: hidden;">
             <div style="width: ${(currentStep / totalSteps) * 100}%; height: 100%; background: linear-gradient(90deg, #E5A93C, #10B981); transition: width 0.3s ease;"></div>
           </div>
 
           <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 2rem; box-shadow: var(--shadow-lg);">
-            <div style="font-size: 0.8rem; font-weight: 700; color: var(--brand-primary); text-transform: uppercase; margin-bottom: 0.35rem;">
+            <div style="font-size: 0.8rem; font-weight: 700; color: var(--brand-ink, var(--brand-primary)); text-transform: uppercase; margin-bottom: 0.35rem;">
               Step ${currentStep} of ${totalSteps}
             </div>
-            <h2 style="font-size: 1.45rem; font-weight: 800; color: #fff; margin-bottom: 1.25rem;">
+            <h2 style="font-size: 1.45rem; font-weight: 800; color: var(--df-ink-strong); margin-bottom: 1.25rem;">
               ${stepTitles[currentStep - 1]}
             </h2>
 
@@ -9920,7 +9983,7 @@
   window.onDineFlowRemoteSync = function (event) {
     const metaCheck = (event && event.meta) || {};
     if (metaCheck.action) {
-      const eventSignature = `${metaCheck.action}_${metaCheck.orderId || metaCheck.tableId || ''}_${metaCheck.newStatus || metaCheck.status || ''}`;
+      const eventSignature = `${ metaCheck.action }_${ metaCheck.orderId || metaCheck.tableId || '' }_${ metaCheck.newStatus || metaCheck.status || '' } `;
       const nowTs = Date.now();
       const lastTs = __recentSyncEventKeys.get(eventSignature) || 0;
       if (nowTs - lastTs < 1200) {
@@ -9969,13 +10032,13 @@
       // Audio notification & toasts for incoming customer actions only
       if (meta.action === 'NEW_ORDER') {
         SoundFX.chime('order');
-        showToast(`New Order #${meta.orderId || ''} received from Table ${meta.tableId || ''}! 🛎️`, '📥');
+        showToast(`New Order #${ meta.orderId || '' } received from Table ${ meta.tableId || '' } ! 🛎️`, '📥');
       } else if (meta.action === 'STAFF_CALL') {
         SoundFX.chime('notice');
-        showToast(`Table ${meta.tableId || ''} requests ${meta.requestLabel || 'Staff Assistance'}!`, '⚠️');
+        showToast(`Table ${ meta.tableId || '' } requests ${ meta.requestLabel || 'Staff Assistance' } !`, '⚠️');
       } else if (meta.action === 'BILL_REQUEST') {
         SoundFX.chime('notice');
-        showToast(`Table ${meta.tableId || ''} requested their bill!`, '💳');
+        showToast(`Table ${ meta.tableId || '' } requested their bill!`, '💳');
       }
     } else if (route.view === 'customer') {
       // Filter out notifications meant for other dining tables
@@ -9990,13 +10053,13 @@
       }
 
       const tenant = getCurrentTenant(route.tenantSlug || meta.tenantSlug);
-      const table = state.tables.find(t => t.id === route.tableId) || { id: route.tableId, name: `Table ${route.tableId}`, section: 'Indoor' };
+      const table = state.tables.find(t => t.id === route.tableId) || { id: route.tableId, name: `Table ${ route.tableId } `, section: 'Indoor' };
 
       // Chime & toast for customer only on their order status transition or bill settlement
       if (meta.action === 'ORDER_STATUS_CHANGED') {
         if (meta.newStatus === 'CANCELLED') {
           SoundFX.chime('alert');
-          showToast(`Order #${meta.orderId || ''} was not confirmed by floor staff 🚫`, '⚠️');
+          showToast(`Order #${ meta.orderId || '' } was not confirmed by floor staff 🚫`, '⚠️');
         } else {
           SoundFX.chime('success');
           const statusMap = {
@@ -10007,7 +10070,7 @@
             SERVED: 'Delivered to your Table! Enjoy! 🍽️',
             COMPLETED: 'Order Completed. Thank you! ⭐'
           };
-          showToast(statusMap[meta.newStatus] || `Order #${meta.orderId}: ${meta.newStatus}`, '👨‍🍳');
+          showToast(statusMap[meta.newStatus] || `Order #${ meta.orderId }: ${ meta.newStatus } `, '👨‍🍳');
         }
       } else if (meta.action === 'BILL_SETTLED') {
         SoundFX.chime('success');

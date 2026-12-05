@@ -240,6 +240,12 @@
     },
 
     tenantFromDb(db) {
+      const slug = db.slug || db.id;
+      const defaultPrimary = slug === 'bella-vista' ? '#10B981' : (slug === 'sakura-asian' ? '#E11D48' : '#E5A93C');
+      const safePrimary = (db.primary_color && /^#[0-9a-f]{6}$/i.test(db.primary_color) && db.primary_color.toLowerCase() !== '#000000')
+        ? db.primary_color
+        : defaultPrimary;
+      const safeSecondary = db.secondary_color || '#0F172A';
       return {
         id: db.id,
         name: db.name,
@@ -252,9 +258,11 @@
         currency: db.currency || '₹',
         taxRate: Number(db.tax_rate) || 5,
         serviceChargeRate: Number(db.service_charge_rate) || 5,
+        primaryColor: safePrimary,
+        secondaryColor: safeSecondary,
         theme: {
-          primaryColor: db.primary_color || '#E5A93C',
-          secondaryColor: db.secondary_color || '#0F172A',
+          primaryColor: safePrimary,
+          secondaryColor: safeSecondary,
           radius: '12px'
         },
         coverImage: db.cover_image || `images/cover-${db.slug}.jpg`,

@@ -275,7 +275,7 @@ select:focus {
 
 .df-pill-btn.primary {
   background: var(--brand-primary);
-  color: #0b0f17;
+  color: var(--brand-on-primary, #0b0f17);
   border-color: var(--brand-primary);
   font-weight: 700;
 }
@@ -2252,7 +2252,8 @@ body.splash-active {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.4rem;
+  flex-wrap: wrap;
+  gap: 0.28rem 0.4rem;
   width: 100%;
 }
 
@@ -2264,7 +2265,7 @@ body.splash-active {
 
 .df-order-card-table {
   font-weight: 800;
-  color: var(--brand-primary);
+  color: var(--brand-ink-light, var(--brand-primary));
   font-size: 0.88rem;
 }
 
@@ -3304,13 +3305,15 @@ body.splash-active {
   padding: 0.32rem 0.75rem;
   border-radius: 999px;
   font-size: 0.78rem;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .df-session-status-badge .df-role-tag {
   font-size: 0.68rem;
   font-weight: 700;
   background: rgba(229, 169, 60, 0.15);
-  color: var(--brand-primary);
+  color: var(--brand-ink-light, var(--brand-primary));
   padding: 0.12rem 0.45rem;
   border-radius: 4px;
 }
@@ -6835,20 +6838,24 @@ body.df-theme-os textarea {
     gap: 0.45rem;
     overflow: hidden;
   }
+
   body.df-theme-os .df-venue-switcher-container {
     flex: 0 1 auto;
     min-width: 0;
     max-width: 48%;
   }
+
   body.df-theme-os .df-venue-pill-trigger {
     max-width: 100%;
     padding: 0.25rem 0.45rem;
   }
+
   body.df-theme-os .df-brand-badge {
     flex: 0 1 auto;
     min-width: 0;
     max-width: 48%;
   }
+
   body.df-theme-os .df-top-actions {
     flex: 1 1 0 !important;
     min-width: 0 !important;
@@ -6859,12 +6866,15 @@ body.df-theme-os textarea {
     scrollbar-width: none;
     padding: 2px 0;
   }
+
   body.df-theme-os .df-top-actions::-webkit-scrollbar {
     display: none;
   }
-  body.df-theme-os .df-top-actions > * {
+
+  body.df-theme-os .df-top-actions>* {
     flex-shrink: 0;
   }
+
   body.df-theme-os .df-admin-sidebar {
     background: rgba(18, 27, 47, 0.95);
     align-items: center;
@@ -6874,42 +6884,50 @@ body.df-theme-os textarea {
   body.df-theme-os .df-admin-sidebar .df-sidebar-venue-box {
     display: none;
   }
+
   body.df-theme-os .df-admin-main {
     padding: 1rem 0.85rem 84px;
     max-width: 100%;
     min-width: 0;
   }
-  body.df-theme-os #admin-tab-body > div:has(> table),
-  body.df-theme-os .df-admin-main > div:has(> table),
+
+  body.df-theme-os #admin-tab-body>div:has(> table),
+  body.df-theme-os .df-admin-main>div:has(> table),
   body.df-theme-os .df-audit-table-wrap {
     overflow-x: auto !important;
     -webkit-overflow-scrolling: touch;
     max-width: 100%;
   }
-  body.df-theme-os #admin-tab-body > div:has(> table) > table,
-  body.df-theme-os .df-admin-main > div:has(> table) > table {
+
+  body.df-theme-os #admin-tab-body>div:has(> table)>table,
+  body.df-theme-os .df-admin-main>div:has(> table)>table {
     min-width: 620px;
   }
-  body.df-theme-os #admin-tab-body > div:has(> table) th,
-  body.df-theme-os #admin-tab-body > div:has(> table) td {
+
+  body.df-theme-os #admin-tab-body>div:has(> table) th,
+  body.df-theme-os #admin-tab-body>div:has(> table) td {
     white-space: nowrap;
   }
+
   body.df-theme-os .df-superadmin-layout,
   body.df-theme-os .df-login-container,
   body.df-theme-os .df-onboarding-layout {
     padding-bottom: 84px;
   }
+
   body.df-theme-os .df-floating-demo-bar {
     bottom: 10px;
     width: calc(100% - 20px);
     max-width: 480px;
     padding: 5px 8px;
   }
+
   body.df-theme-os .df-floating-demo-bar.is-collapsed {
     width: auto;
     right: 12px;
     bottom: 12px;
   }
+
   body.df-theme-os .df-floating-demo-bar .df-demo-bar-links {
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -6918,9 +6936,11 @@ body.df-theme-os textarea {
     gap: 0.3rem;
     justify-content: flex-start;
   }
+
   body.df-theme-os .df-floating-demo-bar .df-demo-bar-links::-webkit-scrollbar {
     display: none;
   }
+
   body.df-theme-os .df-floating-demo-bar .df-demo-link {
     flex: 0 0 auto;
     white-space: nowrap;
@@ -6930,65 +6950,79 @@ body.df-theme-os textarea {
 }
 
 @media (max-width: 640px) {
+
   body.df-theme-os .df-topbar .df-brand-text h1,
   body.df-theme-os .df-topbar .df-brand-text .df-brand-name {
     font-size: 0.82rem;
   }
+
   body.df-theme-os .df-topbar .df-brand-tagline {
     font-size: 0.6rem;
   }
-  body.df-theme-os #admin-tab-body > div:first-child,
-  body.df-theme-os .df-admin-main > div:first-child,
-  body.df-theme-os .df-logo-config-box > div:first-child {
+
+  body.df-theme-os #admin-tab-body>div:first-child,
+  body.df-theme-os .df-admin-main>div:first-child,
+  body.df-theme-os .df-logo-config-box>div:first-child {
     flex-wrap: wrap;
     gap: 0.6rem;
   }
+
   body.df-theme-os .df-logo-preview-unit {
     min-width: 0 !important;
     flex: 1 1 100%;
   }
+
   body.df-theme-os .df-tables-grid {
     grid-template-columns: 1fr;
   }
+
   body.df-theme-os .df-audit-filter-bar {
     flex-direction: column;
     align-items: stretch;
     padding: 0.85rem;
     gap: 0.75rem;
   }
+
   body.df-theme-os .df-audit-filters-group {
     width: 100%;
     flex-direction: column;
     align-items: stretch;
     gap: 0.5rem;
   }
+
   body.df-theme-os .df-audit-select {
     width: 100%;
     max-width: 100%;
     min-width: 0;
     box-sizing: border-box;
   }
+
   body.df-theme-os .df-login-card {
     padding: 1.25rem 0.95rem;
   }
+
   body.df-theme-os .df-demo-box {
     padding: 0.8rem 0.75rem;
   }
+
   body.df-theme-os .df-demo-box-label {
     flex-wrap: wrap;
     white-space: normal;
     gap: 0.25rem;
   }
+
   body.df-theme-os .df-demo-btn {
     padding: 0.6rem 0.7rem;
     gap: 0.5rem;
     flex-wrap: wrap;
   }
+
   body.df-theme-os .df-demo-btn-title {
     flex-wrap: wrap;
     white-space: normal;
     gap: 0.25rem;
   }
+
   body.df-theme-os .df-demo-btn-title span:first-child {
     white-space: normal;
     overflow: visible;

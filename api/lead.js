@@ -22,7 +22,10 @@ const BLOCKED_EMAIL_DOMAINS = new Set([
 
 function isAllowedOrigin(req) {
   const raw = String(req.headers.origin || req.headers.referer || '').trim();
-  if (!raw) return false;
+  if (!raw) {
+    // Allow same-origin mobile WebView / privacy-hardened browser requests when Origin/Referer are stripped
+    return String(req.headers['sec-fetch-site'] || '').toLowerCase() === 'same-origin';
+  }
   try {
     const parsed = new URL(raw);
     const host = parsed.hostname.toLowerCase();
@@ -108,6 +111,10 @@ async function postToWebhook(webhookUrl, payload) {
         error: (parsed && parsed.error) ? parsed.error : `Upstream status ${upstreamRes.status}`,
         userError: (parsed && parsed.error) ? parsed.error : 'Unable to record your inquiry right now. Please message directly on WhatsApp.'
       };
+    }
+
+    if (parsed && parsed.email_sent === false) {
+      console.error('[api/lead] Sheet recorded lead, but Apps Script email failed:', parsed.email_error || 'Unknown error');
     }
 
     return { ok: true };

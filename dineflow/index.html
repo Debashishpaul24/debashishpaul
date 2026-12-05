@@ -342,7 +342,7 @@
   <link rel="alternate" type="text/plain" title="LLM Context Summary" href="/llms.txt">
 
   <!-- Design Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=3.4.10">
+  <link rel="stylesheet" href="style.css?v=3.4.11">
   <link rel="stylesheet" href="/subpage-chrome.css?v=3">
   <noscript><style>#df-boot-loader { display: none !important; }</style></noscript>
 
@@ -1267,13 +1267,13 @@
   <!-- Client-Side Modules (Zero external network dependencies for QR, PubSub & Storage) -->
   <script src="qr-engine.js?v=2.5.0"></script>
   <script src="mqttws31.min.js?v=2.3.1"></script>
-  <script src="data.js?v=3.4.0"></script>
+  <script src="data.js?v=3.4.1"></script>
   <!-- Real-Time Cloud Database Engine (Supabase PostgreSQL + Realtime CDC + Fast Edge Broadcast) -->
   <script src="supabase.min.js?v=2.5.0"></script>
-  <script src="dineflow-db.js?v=3.4.0"></script>
+  <script src="dineflow-db.js?v=3.4.1"></script>
   <!-- High-Precision Thermal Receipt & KOT Engine (80mm ESC/POS + Dynamic UPI) -->
   <script src="thermal-printer.js?v=2.5.1"></script>
-  <script src="app.js?v=3.4.4"></script>
+  <script src="app.js?v=3.4.5"></script>
   <script src="/subpage-chrome.js?v=3" defer></script>
 
   <!-- Commercial Growth Engine: Live ROI Simulator & Lead Hooks -->
@@ -1408,7 +1408,8 @@
             headers: {
               'Content-Type': 'application/json'
             },
-            body: JSON.stringify(payload)
+            body: JSON.stringify(payload),
+            keepalive: true
           }).catch(() => {});
         } catch (fetchErr) {}
 
