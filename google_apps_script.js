@@ -153,36 +153,46 @@ function doPost(e) {
     var budget = (data.budget || '').trim();
     var message = (data.message || '').trim();
 
-    // 1. Process File Attachment -> Save into Google Drive
-    var attachmentUrl = '';
-    var attachmentName = data.attachment_name || '';
+    // 1. Process Single or Multiple File Attachments -> Save into Google Drive
+    var incomingFiles = [];
+    if (Array.isArray(data.attachments) && data.attachments.length > 0) {
+      incomingFiles = data.attachments.slice(0, 5);
+    } else if (data.attachment_data && data.attachment_name) {
+      incomingFiles = [{ name: data.attachment_name, data: data.attachment_data }];
+    }
 
-    if (data.attachment_data && attachmentName) {
-      try {
-        var folderName = "Portfolio Inquiry Attachments";
-        var folders = DriveApp.getFoldersByName(folderName);
-        var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(folderName);
+    var savedFiles = [];
+    if (incomingFiles.length > 0) {
+      var folderName = "Portfolio Inquiry Attachments";
+      var folders = DriveApp.getFoldersByName(folderName);
+      var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(folderName);
 
-        var base64Data = data.attachment_data;
-        var contentType = "application/octet-stream";
-
-        if (base64Data.indexOf("data:") !== -1 && base64Data.indexOf(";base64,") !== -1) {
-          var parts = base64Data.split(";base64,");
-          contentType = parts[0].replace("data:", "");
-          base64Data = parts[1];
+      for (var fi = 0; fi < incomingFiles.length; fi++) {
+        var fItem = incomingFiles[fi];
+        var fName = (fItem && fItem.name) ? String(fItem.name).trim() : '';
+        var fData = (fItem && fItem.data) ? String(fItem.data) : '';
+        if (!fName || !fData) continue;
+        try {
+          var contentType = "application/octet-stream";
+          if (fData.indexOf("data:") !== -1 && fData.indexOf(";base64,") !== -1) {
+            var parts = fData.split(";base64,");
+            contentType = parts[0].replace("data:", "");
+            fData = parts[1];
+          }
+          var decodedBytes = Utilities.base64Decode(fData);
+          var blob = Utilities.newBlob(decodedBytes, contentType, fName);
+          var driveFile = folder.createFile(blob);
+          driveFile.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+          savedFiles.push({ name: fName, url: driveFile.getUrl() });
+        } catch (fileErr) {
+          savedFiles.push({ name: fName, url: '', error: fileErr.toString() });
         }
-
-        var decodedBytes = Utilities.base64Decode(base64Data);
-        var blob = Utilities.newBlob(decodedBytes, contentType, attachmentName);
-        var driveFile = folder.createFile(blob);
-        
-        // Allow owner & anyone with link to view
-        driveFile.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
-        attachmentUrl = driveFile.getUrl();
-      } catch (fileErr) {
-        attachmentUrl = "Error saving file: " + fileErr.toString();
       }
     }
+
+    var sheetAttachmentsText = savedFiles.length > 0
+      ? savedFiles.map(function(sf) { return sf.url ? (sf.name + ': ' + sf.url) : (sf.name + ' (Error: ' + sf.error + ')'); }).join("\n")
+      : 'No file attached';
 
     // 2. Append lead row to Google Sheets
     // Columns 1..10 preserved + Columns 11..15: [Location, IP Address, Timezone / Currency, Source Page, Referrer]
@@ -196,7 +206,7 @@ function doPost(e) {
       requirementTier || 'Not specified',
       budget,
       message,
-      attachmentUrl ? attachmentUrl : 'No file attached',
+      sheetAttachmentsText,
       meta.location,
       meta.ip,
       meta.timezone + (submittedCurrency ? ' (' + submittedCurrency + ')' : ''),
@@ -205,7 +215,8 @@ function doPost(e) {
     ]);
 
     // 3. Send instant Email Notification to your Gmail with Location, IP & Attribution
-    var emailStatus = sendEmailNotification(name, business, email, rawPhone, service, requirementTier, budget, message, attachmentUrl, attachmentName, meta);
+    var firstSaved = savedFiles[0] || {};
+    var emailStatus = sendEmailNotification(name, business, email, rawPhone, service, requirementTier, budget, message, firstSaved.url || '', firstSaved.name || '', meta, savedFiles);
 
     return ContentService
       .createTextOutput(JSON.stringify({
@@ -234,7 +245,7 @@ function doGet(e) {
 /**
  * Sends a rich, formatted email alert to your Gmail account with 1-click Reply & Visitor Location
  */
-function sendEmailNotification(name, business, email, phone, service, requirementTier, budget, message, attachmentUrl, attachmentName, meta) {
+function sendEmailNotification(name, business, email, phone, service, requirementTier, budget, message, attachmentUrl, attachmentName, meta, savedFiles) {
   try {
     var recipient = CUSTOM_RECIPIENT_EMAIL.trim() || Session.getActiveUser().getEmail() || Session.getEffectiveUser().getEmail();
     if (!recipient) return;
@@ -243,18 +254,31 @@ function sendEmailNotification(name, business, email, phone, service, requiremen
     var locTag = (meta.location && meta.location !== 'Unknown') ? ' [' + meta.location + ']' : '';
     var subject = "🚀 New Portfolio Consultation: " + name + (business ? " (" + business + ")" : "") + " - " + service + locTag;
 
+    var filesList = Array.isArray(savedFiles) && savedFiles.length > 0
+      ? savedFiles.filter(function(sf) { return sf && sf.url; })
+      : (attachmentUrl ? [{ name: attachmentName || 'Attached File', url: attachmentUrl }] : []);
+
     var attachmentSection = '';
-    if (attachmentUrl) {
-      attachmentSection = 
+    if (filesList.length > 0) {
+      var btnsHtml = filesList.map(function(sf) {
+        return '<a href="' + escapeHtml(sf.url) + '" target="_blank" style="color: #ffffff; background: #ff6b35; padding: 7px 14px; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 600; display: inline-block; margin: 4px 6px 4px 0;">View ' + escapeHtml(sf.name) + ' ↗</a>';
+      }).join('');
+      attachmentSection =
         '<div style="background: rgba(255,107,53,0.1); border: 1px solid rgba(255,107,53,0.3); padding: 14px; border-radius: 10px; margin-bottom: 22px;">' +
-          '<strong style="color: #ff6b35; font-size: 14px; display: block; margin-bottom: 6px;">📎 Attached File / Wireframe:</strong>' +
-          '<a href="' + escapeHtml(attachmentUrl) + '" target="_blank" style="color: #ffffff; background: #ff6b35; padding: 7px 16px; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 600; display: inline-block;">View in Google Drive (' + escapeHtml(attachmentName) + ') ↗</a>' +
+          '<strong style="color: #ff6b35; font-size: 14px; display: block; margin-bottom: 6px;">📎 Attached Files / Wireframes (' + filesList.length + '):</strong>' +
+          btnsHtml +
         '</div>';
     }
 
     var safeName = escapeHtml(name);
     var safeEmail = escapeHtml(email);
     var safeService = escapeHtml(service);
+    var attachedLinksInline = filesList.length > 0
+      ? filesList.map(function(sf) { return '<a href="' + escapeHtml(sf.url) + '" target="_blank" style="color: #ff6b35; text-decoration: underline; font-weight: 600;">' + escapeHtml(sf.name) + ' ↗</a>'; }).join('<br>')
+      : '<span style="color: #71717a;">None</span>';
+    var attachedPlain = filesList.length > 0
+      ? filesList.map(function(sf) { return sf.name + ": " + sf.url; }).join("\n  ")
+      : "None";
 
     var htmlBody = 
       '<div style="font-family: -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; background-color: #0b0c10; color: #ffffff; padding: 28px; border-radius: 14px; max-width: 600px; margin: 0 auto; border: 1px solid rgba(255,255,255,0.12);">' +
@@ -271,7 +295,7 @@ function sendEmailNotification(name, business, email, phone, service, requiremen
           '<tr><td style="padding: 8px 0; color: #a1a1aa; font-size: 14px;"><strong>Service Required:</strong></td><td style="padding: 8px 0; color: #ff6b35; font-size: 15px; font-weight: 700;">' + safeService + '</td></tr>' +
           '<tr><td style="padding: 8px 0; color: #a1a1aa; font-size: 14px;"><strong>Requirement Tier:</strong></td><td style="padding: 8px 0; color: #cbd5e1; font-size: 14px;">' + escapeHtml(requirementTier || 'Not specified') + '</td></tr>' +
           '<tr><td style="padding: 8px 0; color: #a1a1aa; font-size: 14px;"><strong>Estimated Budget:</strong></td><td style="padding: 8px 0; color: #10b981; font-size: 15px; font-weight: 700;">' + escapeHtml(budget) + '</td></tr>' +
-          '<tr><td style="padding: 8px 0; color: #a1a1aa; font-size: 14px;"><strong>Attached File:</strong></td><td style="padding: 8px 0; font-size: 14px;">' + (attachmentUrl ? '<a href="' + escapeHtml(attachmentUrl) + '" target="_blank" style="color: #ff6b35; text-decoration: underline; font-weight: 600;">' + escapeHtml(attachmentName) + ' ↗</a>' : '<span style="color: #71717a;">None</span>') + '</td></tr>' +
+          '<tr><td style="padding: 8px 0; color: #a1a1aa; font-size: 14px; vertical-align: top;"><strong>Attached Files:</strong></td><td style="padding: 8px 0; font-size: 14px;">' + attachedLinksInline + '</td></tr>' +
         '</table>' +
 
         '<div style="background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.25); padding: 14px 16px; border-radius: 10px; margin-bottom: 20px;">' +
@@ -306,7 +330,7 @@ function sendEmailNotification(name, business, email, phone, service, requiremen
       "Service Required: " + service + "\n" +
       "Requirement Tier: " + (requirementTier || "Not specified") + "\n" +
       "Estimated Budget: " + budget + "\n" +
-      "Attached File: " + (attachmentUrl ? attachmentUrl + " (" + attachmentName + ")" : "None") + "\n\n" +
+      "Attached Files:\n  " + attachedPlain + "\n\n" +
       "--- Visitor Location & Attribution ---\n" +
       "Location: " + meta.location + "\n" +
       "IP Address: " + meta.ip + "\n" +

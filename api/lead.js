@@ -179,6 +179,17 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ result: 'success', filtered: true });
   }
 
+  // Normalize single or multi-file attachments (up to 5 files, <= 3MB total raw / 4.4MB encoded)
+  const rawAttachments = Array.isArray(body.attachments)
+    ? body.attachments.slice(0, 5)
+    : (body.attachment_data && body.attachment_name ? [{ name: body.attachment_name, data: body.attachment_data }] : []);
+  const normalizedAttachments = rawAttachments
+    .filter((item) => item && typeof item.name === 'string' && typeof item.data === 'string' && item.data.length > 0)
+    .map((item) => ({
+      name: item.name.trim().slice(0, 200),
+      data: item.data
+    }));
+
   // Validate inquiry fields when not a Calendly booking webhook
   if (!isCalendlyEvent) {
     const name = String(body.name || '').trim();
@@ -203,8 +214,9 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ result: 'error', error: 'Please enter a valid Phone / WhatsApp number with country code, or leave it blank.' });
     }
 
-    if (body.attachment_data && String(body.attachment_data).length > 4400000) {
-      return res.status(413).json({ result: 'error', error: 'Attachment exceeds 3MB limit. Please upload a smaller file or paste a Drive link.' });
+    const totalEncodedSize = normalizedAttachments.reduce((sum, item) => sum + item.data.length, 0);
+    if (totalEncodedSize > 4400000) {
+      return res.status(413).json({ result: 'error', error: 'Total attachments exceed 3MB limit. Please upload smaller files or paste a Drive link.' });
     }
   }
 
@@ -216,6 +228,7 @@ module.exports = async function handler(req, res) {
   const visitorIp = forwarded || String(req.headers['x-real-ip'] || '').trim();
   const visitorLocation = [city, region, country].filter(Boolean).join(', ') || 'Unknown';
 
+  const firstAttachment = normalizedAttachments[0] || { name: '', data: '' };
   const enrichedPayload = {
     type: isCalendlyEvent ? 'calendly_booking' : 'consultation_lead',
     eventUri: String(body.eventUri || '').slice(0, 300),
@@ -228,8 +241,9 @@ module.exports = async function handler(req, res) {
     requirement_tier: String(body.requirement_tier || '').trim().slice(0, 180),
     budget: String(body.budget || '').trim().slice(0, 140),
     message: String(body.message || '').trim().slice(0, 5000),
-    attachment_name: String(body.attachment_name || '').trim().slice(0, 200),
-    attachment_data: String(body.attachment_data || ''),
+    attachments: normalizedAttachments,
+    attachment_name: firstAttachment.name,
+    attachment_data: firstAttachment.data,
     visitor_city: city,
     visitor_region: region,
     visitor_country: country,

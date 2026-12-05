@@ -2433,9 +2433,13 @@ body.mobile-drawer-open #back-to-top {
 
 .contact-grid {
   display: grid;
-  grid-template-columns: 1fr 1.15fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   gap: 4rem;
   align-items: start;
+}
+
+.contact-grid > * {
+  min-width: 0;
 }
 
 .contact-info-col {
@@ -2831,12 +2835,16 @@ body.mobile-drawer-open #back-to-top {
   border: 1px solid var(--border-subtle);
   border-radius: 28px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
 }
 
 .contact-form {
   display: flex;
   flex-direction: column;
   gap: 1.35rem;
+  min-width: 0;
 }
 
 .form-row {
@@ -3131,7 +3139,25 @@ body.mobile-drawer-open #back-to-top {
   z-index: 2;
 }
 
-/* Compact File Preview Chip */
+/* Compact Multi-File Preview Chip Stack */
+.file-preview-list {
+  display: none;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+.file-preview-list.visible {
+  display: flex;
+}
+
+.file-preview-list .file-preview-compact {
+  margin-top: 0;
+}
+
 .file-preview-compact {
   display: none;
   align-items: center;
@@ -3142,6 +3168,10 @@ body.mobile-drawer-open #back-to-top {
   border: 1px solid rgba(255, 107, 53, 0.3);
   border-radius: 12px;
   margin-top: 0.5rem;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .file-preview-compact.visible {
@@ -3154,6 +3184,8 @@ body.mobile-drawer-open #back-to-top {
   align-items: center;
   gap: 0.6rem;
   overflow: hidden;
+  min-width: 0;
+  flex: 1;
 }
 
 .file-preview-icon {
@@ -3171,6 +3203,8 @@ body.mobile-drawer-open #back-to-top {
 .file-preview-info {
   overflow: hidden;
   text-align: left;
+  min-width: 0;
+  flex: 1;
 }
 
 .file-preview-name {
@@ -3180,7 +3214,7 @@ body.mobile-drawer-open #back-to-top {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 260px;
+  max-width: 100%;
 }
 
 .file-preview-meta {
@@ -3727,7 +3761,7 @@ body.mobile-drawer-open #back-to-top {
   }
 
   .contact-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.75rem;
   }
 
@@ -5659,4 +5693,12 @@ body.mobile-drawer-open #back-to-top {
     width: 100%;
     justify-content: center;
   }
+}
+
+.tiers-footnote {
+  text-align: center;
+  font-size: 0.81rem;
+  color: #94a3b8;
+  line-height: 1.5;
+  margin: -0.25rem 0 1.25rem;
 }

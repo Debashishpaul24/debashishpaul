@@ -1183,6 +1183,8 @@
       removeFloatingRoleSwitcher();
       if (!document.getElementById('demo-sandbox')) {
         renderShowcaseHubView(appEl);
+      } else {
+        initHubPricingCurrency();
       }
       handleHubQueryNavigation(route.section);
     } else if (route.view === 'customer') {
@@ -1568,20 +1570,24 @@
             </div>
             <h2 class="df-pricing-title">Transparent Pricing Built for High-Margin Dining</h2>
             <p class="df-pricing-subtitle">
-              Keep 100% of every table bill with direct UPI settlements - zero per-order fees, zero proprietary hardware lock-in, and fast browser onboarding.
+              Keep 100% of every table bill with direct bank &amp; UPI settlements - zero per-order fees, zero proprietary hardware lock-in, and fast browser onboarding.
             </p>
+            <div class="df-pricing-curr-wrap" role="group" aria-label="DineFlow Hub Currency Switcher">
+              <button type="button" class="df-pricing-curr-btn active" id="df-hub-curr-inr" data-curr="INR">&#8377; INR India</button>
+              <button type="button" class="df-pricing-curr-btn" id="df-hub-curr-usd" data-curr="USD">$ USD Global</button>
+            </div>
           </div>
 
           <div class="df-pricing-grid">
             <div class="df-plan-card">
               <div class="df-plan-tier">Risk-Free Trial</div>
               <h3 class="df-plan-name">14-Day Free Pilot</h3>
-              <div class="df-plan-price">₹0 <span class="df-plan-term">/ 14 Days</span></div>
-              <p class="df-plan-summary">Launch DineFlow in one dining room with free acrylic QR table stands and full KDS setup.</p>
+              <div class="df-plan-price"><span id="df-hub-price-pilot">₹0</span> <span class="df-plan-term">/ 14 Days</span></div>
+              <p class="df-plan-summary" id="df-hub-sum-pilot">Launch DineFlow in one dining room with free acrylic QR table stands and full KDS setup.</p>
               <ul class="df-plan-features">
                 <li><span class="df-check">✓</span> 1 Restaurant Location</li>
                 <li><span class="df-check">✓</span> Up to 10 Dining Tables</li>
-                <li><span class="df-check">✓</span> 10 Free Acrylic QR Stands</li>
+                <li><span class="df-check">✓</span> <span id="df-hub-stands">10 Free Acrylic QR Stands</span></li>
                 <li><span class="df-check">✓</span> Live Kitchen KDS + Menu Setup</li>
                 <li><span class="df-check">✓</span> Zero Commitment / Cancel Anytime</li>
               </ul>
@@ -1594,16 +1600,16 @@
               <span class="df-plan-badge">Most Popular</span>
               <div class="df-plan-tier">Single Venue Standard</div>
               <h3 class="df-plan-name">Growth Outlet</h3>
-              <div class="df-plan-price">₹2,499 <span class="df-plan-term">/ month</span></div>
-              <p class="df-plan-summary">Complete QR ordering, real-time kitchen routing, thermal KOT printing, and direct UPI billing.</p>
+              <div class="df-plan-price"><span id="df-hub-price-growth">₹2,499</span> <span class="df-plan-term">/ month</span></div>
+              <p class="df-plan-summary" id="df-hub-sum-growth">Complete QR ordering, real-time kitchen routing, thermal KOT printing, and direct UPI billing.</p>
               <ul class="df-plan-features">
                 <li><span class="df-check">✓</span> Single Venue (Unlimited Tables)</li>
                 <li><span class="df-check">✓</span> Unlimited QR Scans &amp; Orders</li>
                 <li><span class="df-check">✓</span> 2 Live Kitchen KDS Terminals</li>
                 <li><span class="df-check">✓</span> 80mm ESC/POS Thermal Printing</li>
-                <li><span class="df-check">✓</span> Direct UPI QR + Waiter Floor OS</li>
+                <li><span class="df-check">✓</span> <span id="df-hub-feat-pay">Direct UPI QR + Waiter Floor OS</span></li>
               </ul>
-              <button type="button" class="df-plan-cta-btn featured js-open-pilot-modal" data-plan="Growth Outlet (₹2,499/mo)">
+              <button type="button" id="df-hub-cta-growth" class="df-plan-cta-btn featured js-open-pilot-modal" data-plan="Growth Outlet (₹2,499/mo)">
                 <span>Book Growth Onboarding →</span>
               </button>
             </div>
@@ -1611,7 +1617,7 @@
             <div class="df-plan-card">
               <div class="df-plan-tier">Multi-Outlet Chain</div>
               <h3 class="df-plan-name">Enterprise Fleet</h3>
-              <div class="df-plan-price">₹4,999 <span class="df-plan-term">/ month</span></div>
+              <div class="df-plan-price"><span id="df-hub-price-ent">₹4,999</span> <span class="df-plan-term">/ month</span></div>
               <p class="df-plan-summary">Centralized multi-branch governance, custom domains, white-label branding, and hardware locks.</p>
               <ul class="df-plan-features">
                 <li><span class="df-check">✓</span> Multi-Branch (Up to 3 Outlets)</li>
@@ -1627,8 +1633,11 @@
           </div>
 
           <div class="df-pricing-footer-note">
-            <span>📄 Need to share commercial pricing with your partners or restaurant management team?</span>
+            <span>📄 Need full hardware &amp; feature comparison or a shareable pricing deck?</span>
             <div class="df-pricing-footer-actions">
+              <a href="pricing.html" id="df-hub-matrix-link" class="df-pill-btn primary">
+                <span>💳 Full Plan Matrix &amp; ROI &rarr;</span>
+              </a>
               <a href="pitch-deck.html" target="_blank" class="df-pill-btn" style="background: rgba(229,169,60,0.12); border-color: rgba(229,169,60,0.35); color: #FBBF24;">
                 <span>📄 Download 1-Pager Pitch Deck (PDF)</span>
               </a>
@@ -1830,6 +1839,82 @@
     if (typeof window.mountSubpageChrome === 'function') {
       window.mountSubpageChrome();
     }
+    initHubPricingCurrency();
+  }
+
+  function initHubPricingCurrency() {
+    var btnInr = document.getElementById('df-hub-curr-inr');
+    var btnUsd = document.getElementById('df-hub-curr-usd');
+    if (!btnInr || !btnUsd) return;
+
+    var cfgMap = {
+      INR: {
+        pilot: '₹0',
+        growth: '₹2,499',
+        ent: '₹4,999',
+        sumPilot: 'Launch DineFlow in one dining room with free acrylic QR table stands and full KDS setup.',
+        stands: '10 Free Acrylic QR Stands',
+        sumGrowth: 'Complete QR ordering, real-time kitchen routing, thermal KOT printing, and direct UPI billing.',
+        featPay: 'Direct UPI QR + Waiter Floor OS',
+        ctaPlan: 'Growth Outlet (₹2,499/mo)',
+        matrixHref: 'pricing.html'
+      },
+      USD: {
+        pilot: '$0',
+        growth: '$39',
+        ent: '$79',
+        sumPilot: 'Launch DineFlow in one dining room with print-ready tabletop QR stand templates and full KDS setup.',
+        stands: '10 Custom Print-Ready QR Stands',
+        sumGrowth: 'Complete QR ordering, real-time kitchen routing, thermal KOT printing, and direct bank checkout.',
+        featPay: 'Stripe / Apple Pay / Direct Checkout + Floor OS',
+        ctaPlan: 'Growth Outlet ($39/mo)',
+        matrixHref: 'pricing.html?curr=USD'
+      }
+    };
+
+    function applyHubCurrency(nextCurr) {
+      var curr = nextCurr === 'USD' ? 'USD' : 'INR';
+      window._dfHubCurrency = curr;
+      var curInr = document.getElementById('df-hub-curr-inr');
+      var curUsd = document.getElementById('df-hub-curr-usd');
+      var c = cfgMap[curr];
+      var setTxt = function (id, val) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      setTxt('df-hub-price-pilot', c.pilot);
+      setTxt('df-hub-price-growth', c.growth);
+      setTxt('df-hub-price-ent', c.ent);
+      setTxt('df-hub-sum-pilot', c.sumPilot);
+      setTxt('df-hub-stands', c.stands);
+      setTxt('df-hub-sum-growth', c.sumGrowth);
+      setTxt('df-hub-feat-pay', c.featPay);
+      var cta = document.getElementById('df-hub-cta-growth');
+      if (cta) cta.setAttribute('data-plan', c.ctaPlan);
+      var matrixLink = document.getElementById('df-hub-matrix-link');
+      if (matrixLink) matrixLink.setAttribute('href', c.matrixHref);
+      if (curInr) curInr.classList.toggle('active', curr === 'INR');
+      if (curUsd) curUsd.classList.toggle('active', curr === 'USD');
+    }
+
+    if (!window._dfHubCurrDocBound) {
+      window._dfHubCurrDocBound = true;
+      document.addEventListener('click', function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest('#df-hub-curr-inr, #df-hub-curr-usd') : null;
+        if (!btn) return;
+        applyHubCurrency(btn.getAttribute('data-curr') || 'INR');
+      });
+    }
+
+    var params = new URLSearchParams(window.location.search);
+    var qCurr = (params.get('curr') || '').toUpperCase();
+    var tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    var defaultCurr = window._dfHubCurrency
+      || ((qCurr === 'INR' || qCurr === 'USD')
+        ? qCurr
+        : ((tz.indexOf('Kolkata') !== -1 || tz.indexOf('Calcutta') !== -1 || new Date().getTimezoneOffset() === -330) ? 'INR' : 'USD'));
+    applyHubCurrency(defaultCurr);
   }
 
   // ------------------------------------------------------------------------------
@@ -10201,6 +10286,9 @@
   async function initApp() {
     try {
       const route = parseRoute();
+      if (route.view === 'hub') {
+        initHubPricingCurrency();
+      }
       const currentSession = DineFlowStore.getSession();
       const activeTenantSlug = route.tenantSlug || (currentSession && currentSession.tenantId) || 'the-urban-plate';
 

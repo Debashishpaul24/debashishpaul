@@ -118,20 +118,28 @@ body:not([data-sp-mode="footer-only"])::after {
     radial-gradient(circle at 55% 32%, rgba(7, 8, 12, 0.14) 0%, rgba(7, 8, 12, 0.42) 68%, rgba(7, 8, 12, 0.72) 100%);
 }
 
-/* DineFlow Showcase Hub Backdrop (active only on Hub, excluded from POS/Menu views) */
+/* DineFlow Showcase Hub & Pricing Backdrop (active on Hub & Pricing, excluded from POS/Menu views) */
 body.df-hub-active,
-body[data-sp-mode="footer-only"]:has(.df-hub-layout) {
+body.df-pricing-page,
+body[data-sp-mode="footer-only"]:has(.df-hub-layout),
+body[data-sp-mode="footer-only"]:has(.df-pricing-shell) {
   background-color: #131b2e;
 }
 
 body.df-hub-active #app,
-body[data-sp-mode="footer-only"]:has(.df-hub-layout) #app {
+body.df-pricing-page .df-pricing-shell,
+body.df-pricing-page #df-hub-footer-slot,
+body[data-sp-mode="footer-only"]:has(.df-hub-layout) #app,
+body[data-sp-mode="footer-only"]:has(.df-pricing-shell) .df-pricing-shell,
+body[data-sp-mode="footer-only"]:has(.df-pricing-shell) #df-hub-footer-slot {
   position: relative;
   z-index: 1;
 }
 
 body.df-hub-active::before,
-body[data-sp-mode="footer-only"]:has(.df-hub-layout)::before {
+body.df-pricing-page::before,
+body[data-sp-mode="footer-only"]:has(.df-hub-layout)::before,
+body[data-sp-mode="footer-only"]:has(.df-pricing-shell)::before {
   content: '';
   position: fixed;
   top: -18px;
@@ -151,7 +159,9 @@ body[data-sp-mode="footer-only"]:has(.df-hub-layout)::before {
 }
 
 body.df-hub-active::after,
-body[data-sp-mode="footer-only"]:has(.df-hub-layout)::after {
+body.df-pricing-page::after,
+body[data-sp-mode="footer-only"]:has(.df-hub-layout)::after,
+body[data-sp-mode="footer-only"]:has(.df-pricing-shell)::after {
   content: '';
   position: fixed;
   inset: 0;
@@ -1005,6 +1015,21 @@ body:not([data-sp-mode="footer-only"]) .nav-pill:not(.active) {
   color: var(--sp-muted);
   font-size: 14px;
   line-height: 1.65;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+
+.sp-modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sp-modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sp-modal-body::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.32);
+  border-radius: 999px;
 }
 
 .sp-modal-body h4 {

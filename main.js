@@ -405,8 +405,8 @@
     document.querySelectorAll('.btn-service-inquire').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
-        const serviceVal = btn.getAttribute('data-service');
         const activeTierCurr = document.getElementById('tiers-btn-inr')?.classList.contains('active') ? 'INR' : 'USD';
+        const serviceVal = btn.getAttribute(activeTierCurr === 'INR' ? 'data-inr-service' : 'data-usd-service') || btn.getAttribute('data-service');
         const budgetVal = btn.getAttribute(activeTierCurr === 'INR' ? 'data-inr-budget' : 'data-usd-budget') || btn.getAttribute('data-budget');
         trackEvent('select_pricing_tier', {
           event_category: 'engagement',
@@ -476,114 +476,22 @@
       });
     }
 
-    // File Upload & Drag-and-Drop Controller (Initialized on page load)
-    const uploadZone = document.getElementById('upload-zone');
-    const fileInput = document.getElementById('file-input');
-    const filePreview = document.getElementById('file-preview');
-    const previewName = document.getElementById('preview-file-name');
-    const previewMeta = document.getElementById('preview-file-meta');
-    const removeBtn = document.getElementById('file-remove-btn');
-
-    let attachedFile = null;
-
-    function handleFile(file) {
-      if (!file) return;
-
-      if (file.size > 3 * 1024 * 1024) {
-        showFeedback('Selected file exceeds 3MB limit. Please choose a smaller file or share a Drive link in your brief.', 'error');
-        return;
-      }
-
-      const sizeFormatted = (file.size / (1024 * 1024)).toFixed(1) + ' MB';
-      attachedFile = {
-        name: file.name,
-        size: sizeFormatted,
-        type: file.type || 'application/octet-stream'
-      };
-
-      if (previewName) previewName.textContent = file.name;
-      if (previewMeta) previewMeta.textContent = `${sizeFormatted} · Ready to submit`;
-      if (filePreview) filePreview.classList.add('visible');
-
-      // Read file to Base64 in background for form submission
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        let hiddenData = form.querySelector('input[name="attachment_data"]');
-        if (!hiddenData) {
-          hiddenData = document.createElement('input');
-          hiddenData.type = 'hidden';
-          hiddenData.name = 'attachment_data';
-          form.appendChild(hiddenData);
-        }
-        hiddenData.value = e.target.result;
-
-        let hiddenName = form.querySelector('input[name="attachment_name"]');
-        if (!hiddenName) {
-          hiddenName = document.createElement('input');
-          hiddenName.type = 'hidden';
-          hiddenName.name = 'attachment_name';
-          form.appendChild(hiddenName);
-        }
-        hiddenName.value = file.name;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    if (fileInput) {
-      fileInput.addEventListener('change', (e) => {
-        if (e.target.files && e.target.files[0]) {
-          handleFile(e.target.files[0]);
-        }
-      });
-    }
-
-    if (uploadZone) {
-      uploadZone.addEventListener('click', (e) => {
-        if (e.target !== fileInput && fileInput) {
-          fileInput.click();
-        }
-      });
-
-      ['dragenter', 'dragover'].forEach(evt => {
-        uploadZone.addEventListener(evt, (e) => {
-          e.preventDefault();
-          uploadZone.classList.add('dragover');
-        });
-      });
-
-      ['dragleave', 'drop'].forEach(evt => {
-        uploadZone.addEventListener(evt, (e) => {
-          e.preventDefault();
-          uploadZone.classList.remove('dragover');
-        });
-      });
-
-      uploadZone.addEventListener('drop', (e) => {
-        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
-          handleFile(e.dataTransfer.files[0]);
-        }
-      });
-    }
-
-    function clearAttachment() {
-      attachedFile = null;
-      if (fileInput) fileInput.value = '';
-      if (filePreview) filePreview.classList.remove('visible');
-      form.querySelector('input[name="attachment_data"]')?.remove();
-      form.querySelector('input[name="attachment_name"]')?.remove();
-    }
-
-    if (removeBtn) {
-      removeBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        clearAttachment();
-      });
-    }
+    // Multi-File Upload & Drag-and-Drop Controller
+    const uploader = typeof window.initMultiAttachmentUploader === 'function'
+      ? window.initMultiAttachmentUploader({
+          uploadZone: document.getElementById('upload-zone'),
+          fileInput: document.getElementById('file-input'),
+          previewContainer: document.getElementById('file-preview-list'),
+          maxFiles: 5,
+          maxTotalBytes: 3 * 1024 * 1024,
+          onError: (msg) => showFeedback(msg, 'error')
+        })
+      : null;
 
     function resetFormVisualState() {
       form.email?.classList.remove('is-invalid');
       form.phone?.classList.remove('is-invalid');
-      clearAttachment();
+      uploader?.reset();
       if (typeof window.__setPhoneCountry === 'function') {
         const isCurrInr = document.getElementById('curr-btn-inr')?.classList.contains('active');
         window.__setPhoneCountry(!!isCurrInr);
@@ -649,8 +557,7 @@
       const submittedBudget = document.getElementById('lead-budget')?.value || 'Custom';
       const submittedCurr = document.getElementById('curr-btn-inr')?.classList.contains('active') ? 'INR' : 'USD';
       const hpInput = form.querySelector('input[name="hp_website"]');
-      const attachDataInput = form.querySelector('input[name="attachment_data"]');
-      const attachNameInput = form.querySelector('input[name="attachment_name"]');
+      const attachments = uploader ? await uploader.getAttachments() : [];
       let visitorTz = '';
       try { visitorTz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (err) {}
 
@@ -662,8 +569,7 @@
         service: submittedService,
         budget: submittedBudget,
         message,
-        attachment_name: attachNameInput ? attachNameInput.value : '',
-        attachment_data: attachDataInput ? attachDataInput.value : '',
+        attachments,
         hp_website: hpInput ? hpInput.value : '',
         form_loaded_at: formLoadedAt,
         visitor_timezone: visitorTz,
@@ -1223,17 +1129,23 @@
       const tiersInrBtn = document.getElementById('tiers-btn-inr');
       const cards = document.querySelectorAll('#services-pricing .tier-card');
       cards.forEach((card) => {
+        const badgeEl = card.querySelector('.tier-badge');
         const titleEl = card.querySelector('.tier-name');
         const priceEl = card.querySelector('.tier-price');
         const timeEl = card.querySelector('.tier-timeline');
         const listEl = card.querySelector('.tier-list');
+        const ctaEl = card.querySelector('.tier-cta-btn');
+        const badgeVal = card.getAttribute(curr === 'INR' ? 'data-inr-badge' : 'data-usd-badge');
         const titleVal = card.getAttribute(curr === 'INR' ? 'data-inr-title' : 'data-usd-title');
         const priceVal = card.getAttribute(curr === 'INR' ? 'data-inr-price' : 'data-usd-price');
         const timeVal = card.getAttribute(curr === 'INR' ? 'data-inr-time' : 'data-usd-time');
         const listVal = card.getAttribute(curr === 'INR' ? 'data-inr-list' : 'data-usd-list');
+        const ctaVal = ctaEl ? ctaEl.getAttribute(curr === 'INR' ? 'data-inr-cta' : 'data-usd-cta') : null;
+        if (badgeEl && badgeVal) badgeEl.textContent = badgeVal;
         if (titleEl && titleVal) titleEl.textContent = titleVal;
         if (priceEl && priceVal) priceEl.textContent = priceVal;
         if (timeEl && timeVal) timeEl.textContent = timeVal;
+        if (ctaEl && ctaVal) ctaEl.textContent = ctaVal;
         if (listEl && listVal) {
           listEl.innerHTML = '';
           listVal.split('|').forEach((item) => {
@@ -1247,6 +1159,11 @@
           });
         }
       });
+      const inrFootnote = document.getElementById('tiers-footnote');
+      if (inrFootnote) {
+        const noteVal = inrFootnote.getAttribute(curr === 'INR' ? 'data-inr-note' : 'data-usd-note');
+        if (noteVal) inrFootnote.textContent = noteVal;
+      }
       if (tiersUsdBtn && tiersInrBtn) {
         tiersUsdBtn.classList.toggle('active', curr === 'USD');
         tiersInrBtn.classList.toggle('active', curr === 'INR');

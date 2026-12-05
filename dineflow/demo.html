@@ -3,20 +3,22 @@
 
 <head>
   <script>
-    (function() {
+    (function () {
       try {
         var params = new URLSearchParams(window.location.search);
         if (params.get('r') && params.get('t')) {
           window.location.replace('./?r=' + encodeURIComponent(params.get('r')) + '&t=' + encodeURIComponent(params.get('t')));
         }
-      } catch(e) {}
+      } catch (e) { }
     })();
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>DineFlow Operations Sandbox | Real-Time QR Ordering &amp; Kitchen KDS Demo</title>
-  <meta name="description" content="Test DineFlow's live operations sandbox. Experience real-time order sync (&lt;50ms) between mobile guest QR ordering, Kitchen KDS Kanban, and dynamic UPI billing.">
-  <meta name="keywords" content="live restaurant POS demo, interactive kitchen display system simulator, QR restaurant ordering demo, dual device POS simulation, web KDS sandbox, zero commission restaurant software, Debashish Paul">
+  <meta name="description"
+    content="Test DineFlow's live operations sandbox. Experience real-time order sync (&lt;50ms) between mobile guest QR ordering, Kitchen KDS Kanban, and dynamic UPI billing.">
+  <meta name="keywords"
+    content="live restaurant POS demo, interactive kitchen display system simulator, QR restaurant ordering demo, dual device POS simulation, web KDS sandbox, zero commission restaurant software, Debashish Paul">
   <meta name="author" content="Debashish Paul">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://www.debashishpaul.in/dineflow/demo.html">
@@ -31,7 +33,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DineFlow Operations Sandbox">
   <meta property="og:title" content="DineFlow Operations Sandbox | Real-Time QR Ordering &amp; Kitchen KDS Demo">
-  <meta property="og:description" content="Test DineFlow's live operations sandbox. Experience real-time order sync (&lt;50ms) between mobile guest QR ordering, Kitchen KDS Kanban, and dynamic UPI billing.">
+  <meta property="og:description"
+    content="Test DineFlow's live operations sandbox. Experience real-time order sync (&lt;50ms) between mobile guest QR ordering, Kitchen KDS Kanban, and dynamic UPI billing.">
   <meta property="og:url" content="https://www.debashishpaul.in/dineflow/demo.html">
   <meta property="og:image" content="https://www.debashishpaul.in/assets/dineflow-showcase.jpg">
   <meta property="og:image:alt" content="DineFlow Dual-Device Interactive Restaurant Simulation">
@@ -41,7 +44,8 @@
   <meta name="twitter:site" content="@debashishpaul24">
   <meta name="twitter:creator" content="@debashishpaul24">
   <meta name="twitter:title" content="DineFlow Operations Sandbox | Real-Time QR Ordering &amp; Kitchen KDS Demo">
-  <meta name="twitter:description" content="Simulate real-time restaurant orders (&lt;50ms) across mobile guest QR ordering, desktop Kitchen KDS, and dynamic UPI billing.">
+  <meta name="twitter:description"
+    content="Simulate real-time restaurant orders (&lt;50ms) across mobile guest QR ordering, desktop Kitchen KDS, and dynamic UPI billing.">
   <meta name="twitter:image" content="https://www.debashishpaul.in/assets/dineflow-showcase.jpg">
 
   <!-- JSON-LD Structured Data: WebApplication -->
@@ -64,7 +68,9 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap"
+    rel="stylesheet">
 
   <style>
     :root {
@@ -354,8 +360,17 @@
     }
 
     @keyframes pulseGlow {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.4;
+        transform: scale(0.85);
+      }
     }
 
     .btn-action {
@@ -429,7 +444,7 @@
       position: absolute;
       top: calc(100% + 7px);
       right: 0;
-      min-width: 248px;
+      min-width: 215px;
       max-width: calc(100vw - 1.5rem);
       background: rgba(16, 23, 42, 0.98);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -452,7 +467,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.65rem;
+      gap: 0.55rem;
       width: 100%;
       padding: 0.5rem 0.68rem;
       border-radius: 7px;
@@ -464,7 +479,6 @@
       font-weight: 600;
       text-decoration: none;
       text-align: left;
-      white-space: nowrap;
       cursor: pointer;
       transition: background 0.15s ease, color 0.15s ease;
     }
@@ -544,7 +558,7 @@
     .sandbox-stage {
       flex: 1;
       display: grid;
-      grid-template-columns: 285px minmax(0, 1fr);
+      grid-template-columns: 285px 1fr;
       gap: 1.25rem;
       padding: 0.85rem 1.25rem 3.5rem;
       max-width: 1560px;
@@ -773,7 +787,7 @@
       justify-content: space-between;
       padding: 1.85rem 0.75rem 1.65rem;
       box-sizing: border-box;
-      background: 
+      background:
         radial-gradient(circle at 50% 20%, rgba(229, 169, 60, 0.18) 0%, transparent 60%),
         radial-gradient(circle at 50% 90%, rgba(15, 23, 42, 0.95) 0%, transparent 80%),
         linear-gradient(180deg, #101524 0%, #07090e 100%);
@@ -798,7 +812,7 @@
       border-radius: 12px;
       padding: 0.55rem 0.65rem 0.45rem;
       width: 175px;
-      box-shadow: 
+      box-shadow:
         0 15px 35px rgba(0, 0, 0, 0.7),
         0 0 25px rgba(229, 169, 60, 0.2);
       display: flex;
@@ -878,8 +892,15 @@
     }
 
     @keyframes scanSweep {
-      0% { top: 3px; opacity: 0.9; }
-      100% { top: 84px; opacity: 0.9; }
+      0% {
+        top: 3px;
+        opacity: 0.9;
+      }
+
+      100% {
+        top: 84px;
+        opacity: 0.9;
+      }
     }
 
     .tent-instruction {
@@ -922,10 +943,33 @@
       box-shadow: 0 0 15px rgba(16, 185, 129, 0.6);
     }
 
-    .camera-reticle .corner.tl { top: 0; left: 0; border-right: none; border-bottom: none; }
-    .camera-reticle .corner.tr { top: 0; right: 0; border-left: none; border-bottom: none; }
-    .camera-reticle .corner.bl { bottom: 0; left: 0; border-right: none; border-top: none; }
-    .camera-reticle .corner.br { bottom: 0; right: 0; border-left: none; border-top: none; }
+    .camera-reticle .corner.tl {
+      top: 0;
+      left: 0;
+      border-right: none;
+      border-bottom: none;
+    }
+
+    .camera-reticle .corner.tr {
+      top: 0;
+      right: 0;
+      border-left: none;
+      border-bottom: none;
+    }
+
+    .camera-reticle .corner.bl {
+      bottom: 0;
+      left: 0;
+      border-right: none;
+      border-top: none;
+    }
+
+    .camera-reticle .corner.br {
+      bottom: 0;
+      right: 0;
+      border-left: none;
+      border-top: none;
+    }
 
     /* Scanner CTA Bar */
     .scanner-action-bar {
@@ -1049,7 +1093,6 @@
       flex-direction: column;
       gap: 0.65rem;
       width: 100%;
-      min-width: 0;
       height: 100%;
     }
 
@@ -1083,7 +1126,6 @@
       gap: 0.65rem;
       flex-wrap: nowrap;
       min-height: 44px;
-      overflow: hidden;
     }
 
     .window-controls {
@@ -1099,9 +1141,17 @@
       border-radius: 50%;
     }
 
-    .dot-close { background: #FF5F56; }
-    .dot-min { background: #FFBD2E; }
-    .dot-max { background: #27C93F; }
+    .dot-close {
+      background: #FF5F56;
+    }
+
+    .dot-min {
+      background: #FFBD2E;
+    }
+
+    .dot-max {
+      background: #27C93F;
+    }
 
     /* Interactive Desktop Tabs */
     .window-tabs {
@@ -1111,8 +1161,7 @@
       overflow-x: auto;
       scrollbar-width: none;
       -ms-overflow-style: none;
-      flex: 1 1 auto;
-      min-width: 0;
+      flex-shrink: 0;
     }
 
     .window-tabs::-webkit-scrollbar {
@@ -1336,8 +1385,15 @@
     }
 
     @keyframes fadeInItem {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* Architecture Explainer Modal */
@@ -1438,6 +1494,7 @@
       .landscape-gate {
         display: flex;
       }
+
       .sandbox-stage,
       .sandbox-header,
       .drawer-controls-wrapper,
@@ -1462,8 +1519,15 @@
     }
 
     @keyframes gateModalIn {
-      from { opacity: 0; transform: scale(0.92) translateY(20px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
+      from {
+        opacity: 0;
+        transform: scale(0.92) translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
     }
 
     .landscape-gate-icon-box {
@@ -1486,9 +1550,21 @@
     }
 
     @keyframes gateTiltAnimation {
-      0%, 20% { transform: rotate(0deg); }
-      50%, 75% { transform: rotate(90deg); }
-      95%, 100% { transform: rotate(0deg); }
+
+      0%,
+      20% {
+        transform: rotate(0deg);
+      }
+
+      50%,
+      75% {
+        transform: rotate(90deg);
+      }
+
+      95%,
+      100% {
+        transform: rotate(0deg);
+      }
     }
 
     .landscape-gate-badge {
@@ -1561,18 +1637,22 @@
       .device-switcher-bar {
         display: none !important;
       }
+
       .device-column-mobile,
       .device-column-desktop {
         display: flex !important;
       }
+
       .sandbox-stage {
-        grid-template-columns: 260px minmax(0, 1fr) !important;
+        grid-template-columns: 260px 1fr !important;
         gap: 0.85rem;
         padding: 0.5rem 0.85rem 3rem;
       }
+
       .desktop-window {
         height: 520px;
       }
+
       .iphone-frame {
         width: 255px;
         height: 490px;
@@ -1584,31 +1664,38 @@
       .sandbox-header {
         padding: 0.3rem 0.65rem;
       }
+
       .btn-hero-sim {
         padding: 0.28rem 0.65rem;
         font-size: 0.74rem;
       }
+
       .sandbox-stage {
-        grid-template-columns: 240px minmax(0, 1fr) !important;
+        grid-template-columns: 240px 1fr !important;
         gap: 0.65rem;
         padding: 0.35rem 0.65rem 2.25rem;
       }
+
       .iphone-frame {
         width: 240px;
         height: 380px;
         border-radius: 24px;
         padding: 8px;
       }
+
       .desktop-window {
         height: 380px;
       }
+
       .device-title-badge {
         padding: 0.25rem 0.5rem;
         margin-bottom: 0.35rem;
       }
+
       .device-title-badge strong {
         font-size: 0.72rem;
       }
+
       .device-title-badge .role-caption {
         display: none;
       }
@@ -1621,11 +1708,13 @@
         padding: 0.45rem 0.9rem;
         gap: 0.45rem 0.65rem;
       }
+
       .header-center {
         order: 3;
         flex: 0 0 100%;
         justify-content: center;
       }
+
       .sandbox-sim-capsule {
         max-width: 100%;
       }
@@ -1636,34 +1725,43 @@
       .sandbox-header {
         padding: 0.45rem 0.75rem;
       }
+
       .sandbox-sim-capsule {
         width: 100%;
         justify-content: flex-start;
       }
+
       .btn-hero-sim {
         font-size: 0.76rem;
         padding: 0.34rem 0.75rem;
       }
+
       .mission-buttons {
         overflow-x: auto;
         flex: 1 1 auto;
       }
+
       .mission-btn span:last-child {
         display: none;
       }
+
       .mission-btn {
         padding: 0.2rem 0.42rem;
       }
+
       .btn-action span {
         font-size: 0.72rem;
       }
+
       .desktop-window {
         height: 560px;
       }
+
       .iphone-frame {
         width: 275px;
         height: 520px;
       }
+
       .drawer-controls-grid {
         flex-direction: column;
         align-items: flex-start;
@@ -1676,50 +1774,62 @@
         padding: 0.4rem 0.65rem;
         gap: 0.4rem 0.45rem;
       }
+
       .header-left {
         gap: 0.35rem;
       }
+
       .btn-back-hub {
         padding: 0.28rem 0.48rem;
         font-size: 0.7rem;
       }
+
       .brand-info h1 {
         font-size: 0.85rem;
       }
+
       .brand-info h1 span.tag {
         display: none;
       }
+
       .brand-icon {
         width: 28px;
         height: 28px;
         font-size: 0.92rem;
       }
+
       .header-right {
         gap: 0.25rem;
       }
+
       .btn-action {
         height: 28px;
         padding: 0.24rem 0.48rem;
         font-size: 0.7rem;
       }
+
       .btn-icon-action {
         width: 28px;
         height: 28px;
         font-size: 0.78rem;
       }
+
       .desktop-window {
         height: 500px;
       }
+
       .iphone-frame {
         height: 560px;
         max-width: 100%;
         border-radius: 28px;
         padding: 10px;
       }
+
       .arch-modal {
         padding: 1.25rem 1rem;
         border-radius: 14px;
       }
+
       .landscape-prompt-desc {
         white-space: normal;
         display: -webkit-box;
@@ -1785,14 +1895,18 @@
 
     <!-- Right: Compact Utilities, Overflow Menu & Free Pilot CTA -->
     <div class="header-right">
-      <button id="btn-reset-demo" class="btn-action btn-icon-action" aria-label="Reset sandbox demo" title="Reset all orders and restore pristine table scan state">
+      <button id="btn-reset-demo" class="btn-action btn-icon-action" aria-label="Reset sandbox demo"
+        title="Reset all orders and restore pristine table scan state">
         🔄
       </button>
-      <button id="btn-toggle-sound" class="btn-action btn-icon-action" aria-label="Toggle sound effects" aria-pressed="true" title="Sound: ON (Click to mute)">
+      <button id="btn-toggle-sound" class="btn-action btn-icon-action" aria-label="Toggle sound effects"
+        aria-pressed="true" title="Sound: ON (Click to mute)">
         <span id="sound-icon">🔊</span>
       </button>
       <div class="header-more-wrap" id="header-more-wrap">
-        <button id="btn-header-menu" class="btn-action header-more-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="header-more-menu" title="Architecture, Partner Outlets &amp; Portfolio Links">
+        <button id="btn-header-menu" class="btn-action header-more-btn" type="button" aria-haspopup="menu"
+          aria-expanded="false" aria-controls="header-more-menu"
+          title="Architecture, Partner Outlets &amp; Portfolio Links">
           <span>More</span>
           <span class="caret" aria-hidden="true">▾</span>
         </button>
@@ -1806,6 +1920,10 @@
             <span class="item-label">🏢 3 Partner Outlets</span>
             <span class="item-badge">Live</span>
           </a>
+          <a href="pricing.html" class="header-dropdown-item" role="menuitem">
+            <span class="item-label">💳 Plans &amp; Hardware</span>
+            <span class="item-badge">₹0+</span>
+          </a>
           <a href="../services" class="header-dropdown-item" role="menuitem">
             <span class="item-label">💼 Custom SaaS Services</span>
             <span>↗</span>
@@ -1815,7 +1933,8 @@
           </a>
         </div>
       </div>
-      <a href="./?section=roi-calculator" class="btn-action primary" title="Simulate revenue gains and claim 14-day free pilot">
+      <a href="./?section=roi-calculator" class="btn-action primary"
+        title="Simulate revenue gains and claim 14-day free pilot">
         <span>Free Pilot &rarr;</span>
       </a>
     </div>
@@ -1887,57 +2006,58 @@
               <div class="table-tent-stand">
                 <div class="tent-brand-title">THE URBAN PLATE</div>
                 <div class="tent-table-badge">TABLE T12</div>
-                
+
                 <div class="tent-qr-box">
                   <div class="tent-qr-frame">
                     <!-- Crisp Vector QR Code -->
                     <svg class="tent-qr-svg" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <rect width="140" height="140" fill="white"/>
+                      <rect width="140" height="140" fill="white" />
                       <!-- Corner Square Top-Left -->
-                      <rect x="10" y="10" width="36" height="36" rx="4" fill="#07090E"/>
-                      <rect x="16" y="16" width="24" height="24" rx="2" fill="white"/>
-                      <rect x="22" y="22" width="12" height="12" rx="2" fill="#E5A93C"/>
+                      <rect x="10" y="10" width="36" height="36" rx="4" fill="#07090E" />
+                      <rect x="16" y="16" width="24" height="24" rx="2" fill="white" />
+                      <rect x="22" y="22" width="12" height="12" rx="2" fill="#E5A93C" />
                       <!-- Corner Square Top-Right -->
-                      <rect x="94" y="10" width="36" height="36" rx="4" fill="#07090E"/>
-                      <rect x="100" y="16" width="24" height="24" rx="2" fill="white"/>
-                      <rect x="106" y="22" width="12" height="12" rx="2" fill="#E5A93C"/>
+                      <rect x="94" y="10" width="36" height="36" rx="4" fill="#07090E" />
+                      <rect x="100" y="16" width="24" height="24" rx="2" fill="white" />
+                      <rect x="106" y="22" width="12" height="12" rx="2" fill="#E5A93C" />
                       <!-- Corner Square Bottom-Left -->
-                      <rect x="10" y="94" width="36" height="36" rx="4" fill="#07090E"/>
-                      <rect x="16" y="100" width="24" height="24" rx="2" fill="white"/>
-                      <rect x="22" y="106" width="12" height="12" rx="2" fill="#E5A93C"/>
+                      <rect x="10" y="94" width="36" height="36" rx="4" fill="#07090E" />
+                      <rect x="16" y="100" width="24" height="24" rx="2" fill="white" />
+                      <rect x="22" y="106" width="12" height="12" rx="2" fill="#E5A93C" />
                       <!-- Data Matrix Pixels -->
-                      <rect x="52" y="12" width="8" height="8" fill="#07090E"/>
-                      <rect x="68" y="12" width="8" height="8" fill="#07090E"/>
-                      <rect x="80" y="12" width="8" height="8" fill="#07090E"/>
-                      <rect x="52" y="28" width="8" height="8" fill="#07090E"/>
-                      <rect x="64" y="28" width="12" height="8" fill="#07090E"/>
-                      <rect x="80" y="28" width="8" height="8" fill="#07090E"/>
-                      <rect x="52" y="44" width="8" height="8" fill="#07090E"/>
-                      <rect x="76" y="44" width="8" height="8" fill="#07090E"/>
+                      <rect x="52" y="12" width="8" height="8" fill="#07090E" />
+                      <rect x="68" y="12" width="8" height="8" fill="#07090E" />
+                      <rect x="80" y="12" width="8" height="8" fill="#07090E" />
+                      <rect x="52" y="28" width="8" height="8" fill="#07090E" />
+                      <rect x="64" y="28" width="12" height="8" fill="#07090E" />
+                      <rect x="80" y="28" width="8" height="8" fill="#07090E" />
+                      <rect x="52" y="44" width="8" height="8" fill="#07090E" />
+                      <rect x="76" y="44" width="8" height="8" fill="#07090E" />
                       <!-- Horizontal Alignment -->
-                      <rect x="12" y="52" width="8" height="8" fill="#07090E"/>
-                      <rect x="28" y="52" width="8" height="8" fill="#07090E"/>
-                      <rect x="100" y="52" width="8" height="8" fill="#07090E"/>
-                      <rect x="116" y="52" width="8" height="8" fill="#07090E"/>
+                      <rect x="12" y="52" width="8" height="8" fill="#07090E" />
+                      <rect x="28" y="52" width="8" height="8" fill="#07090E" />
+                      <rect x="100" y="52" width="8" height="8" fill="#07090E" />
+                      <rect x="116" y="52" width="8" height="8" fill="#07090E" />
                       <!-- Center Brand Fork & Knife Icon -->
-                      <circle cx="70" cy="70" r="16" fill="#07090E"/>
-                      <circle cx="70" cy="70" r="13" fill="#E5A93C"/>
-                      <text x="70" y="75" font-size="12" text-anchor="middle" fill="#07090E" font-weight="900">🍽️</text>
+                      <circle cx="70" cy="70" r="16" fill="#07090E" />
+                      <circle cx="70" cy="70" r="13" fill="#E5A93C" />
+                      <text x="70" y="75" font-size="12" text-anchor="middle" fill="#07090E"
+                        font-weight="900">🍽️</text>
                       <!-- Lower Half Data Matrix Pixels -->
-                      <rect x="52" y="88" width="8" height="8" fill="#07090E"/>
-                      <rect x="68" y="88" width="8" height="8" fill="#07090E"/>
-                      <rect x="80" y="88" width="8" height="8" fill="#07090E"/>
-                      <rect x="52" y="104" width="8" height="8" fill="#07090E"/>
-                      <rect x="64" y="104" width="12" height="8" fill="#07090E"/>
-                      <rect x="80" y="104" width="8" height="8" fill="#07090E"/>
-                      <rect x="96" y="96" width="8" height="8" fill="#07090E"/>
-                      <rect x="112" y="96" width="8" height="8" fill="#07090E"/>
-                      <rect x="96" y="112" width="8" height="8" fill="#07090E"/>
-                      <rect x="112" y="112" width="16" height="8" fill="#07090E"/>
-                      <rect x="96" y="124" width="24" height="8" fill="#07090E"/>
-                      <rect x="52" y="120" width="8" height="8" fill="#07090E"/>
-                      <rect x="68" y="120" width="8" height="8" fill="#07090E"/>
-                      <rect x="80" y="120" width="8" height="8" fill="#07090E"/>
+                      <rect x="52" y="88" width="8" height="8" fill="#07090E" />
+                      <rect x="68" y="88" width="8" height="8" fill="#07090E" />
+                      <rect x="80" y="88" width="8" height="8" fill="#07090E" />
+                      <rect x="52" y="104" width="8" height="8" fill="#07090E" />
+                      <rect x="64" y="104" width="12" height="8" fill="#07090E" />
+                      <rect x="80" y="104" width="8" height="8" fill="#07090E" />
+                      <rect x="96" y="96" width="8" height="8" fill="#07090E" />
+                      <rect x="112" y="96" width="8" height="8" fill="#07090E" />
+                      <rect x="96" y="112" width="8" height="8" fill="#07090E" />
+                      <rect x="112" y="112" width="16" height="8" fill="#07090E" />
+                      <rect x="96" y="124" width="24" height="8" fill="#07090E" />
+                      <rect x="52" y="120" width="8" height="8" fill="#07090E" />
+                      <rect x="68" y="120" width="8" height="8" fill="#07090E" />
+                      <rect x="80" y="120" width="8" height="8" fill="#07090E" />
                     </svg>
 
                     <!-- Animated Laser Scan Line -->
@@ -1970,7 +2090,8 @@
             </div>
           </div>
 
-          <iframe id="mobile-iframe" class="screen-iframe" src="./?r=the-urban-plate&t=T12&v=3.1.3" title="DineFlow Guest Mobile Ordering"></iframe>
+          <iframe id="mobile-iframe" class="screen-iframe" src="./?r=the-urban-plate&t=T12&v=3.1.3"
+            title="DineFlow Guest Mobile Ordering"></iframe>
         </div>
 
         <!-- iOS Home Indicator -->
@@ -1978,7 +2099,7 @@
       </div>
 
     </section>
- 
+
     <!-- Right: Desktop Back-of-House / SaaS Admin Window -->
     <section id="column-desktop" class="device-column-desktop">
       <div class="device-title-badge">
@@ -2025,7 +2146,8 @@
         </div>
 
         <!-- Desktop Screen Iframe -->
-        <iframe id="desktop-iframe" class="desktop-iframe" src="./?view=admin&v=3.1.3" title="DineFlow Operations & Governance Console"></iframe>
+        <iframe id="desktop-iframe" class="desktop-iframe" src="./?view=admin&v=3.1.3"
+          title="DineFlow Operations & Governance Console"></iframe>
       </div>
     </section>
 
@@ -2088,7 +2210,8 @@
       <div class="drawer-telemetry">
         <span class="telemetry-label">📡 LIVE BUS:</span>
         <div id="telemetry-feed" class="telemetry-feed">
-          <span class="telemetry-item">⚡ <strong>Sandbox Initialized</strong> &bull; Ready for dual-device real-time event simulation</span>
+          <span class="telemetry-item">⚡ <strong>Sandbox Initialized</strong> &bull; Ready for dual-device real-time
+            event simulation</span>
         </div>
       </div>
     </div>
@@ -2107,28 +2230,37 @@
 
       <div style="font-size: 0.88rem; line-height: 1.6; color: var(--text-muted);">
         <p style="margin-bottom: 1rem;">
-          DineFlow is engineered entirely with <strong style="color: #fff;">Vanilla JavaScript</strong>, the native <strong style="color: var(--brand-primary);">BroadcastChannel API</strong>, and zero external runtime dependencies. Here is how dual-screen synchronization operates:
+          DineFlow is engineered entirely with <strong style="color: #fff;">Vanilla JavaScript</strong>, the native
+          <strong style="color: var(--brand-primary);">BroadcastChannel API</strong>, and zero external runtime
+          dependencies. Here is how dual-screen synchronization operates:
         </p>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
-          <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 1rem;">
+          <div
+            style="background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 1rem;">
             <div style="font-weight: 700; color: #fff; margin-bottom: 0.35rem;">📱 Front-of-House (Guest)</div>
             <p style="font-size: 0.78rem; color: var(--text-dim);">
-              Customer scans table QR code. In-memory cart dispatches orders via localStorage &amp; BroadcastChannel with 5-stage live status tracking.
+              Customer scans table QR code. In-memory cart dispatches orders via localStorage &amp; BroadcastChannel
+              with 5-stage live status tracking.
             </p>
           </div>
-          <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 1rem;">
+          <div
+            style="background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 1rem;">
             <div style="font-weight: 700; color: #fff; margin-bottom: 0.35rem;">👨‍🍳 Back-of-House (KDS)</div>
             <p style="font-size: 0.78rem; color: var(--text-dim);">
-              Kitchen Kanban receives instant broadcast tickets, synthesizes Web Audio concierge chimes, and updates floor matrix without page refreshes.
+              Kitchen Kanban receives instant broadcast tickets, synthesizes Web Audio concierge chimes, and updates
+              floor matrix without page refreshes.
             </p>
           </div>
         </div>
 
-        <div style="background: rgba(229, 169, 60, 0.1); border: 1px solid var(--border-glow); border-radius: 10px; padding: 1rem; margin-bottom: 1.25rem;">
-          <div style="font-weight: 700; color: var(--brand-primary); margin-bottom: 0.35rem;">⚡ Zero Cloud Latency Inter-Frame Bus</div>
+        <div
+          style="background: rgba(229, 169, 60, 0.1); border: 1px solid var(--border-glow); border-radius: 10px; padding: 1rem; margin-bottom: 1.25rem;">
+          <div style="font-weight: 700; color: var(--brand-primary); margin-bottom: 0.35rem;">⚡ Zero Cloud Latency
+            Inter-Frame Bus</div>
           <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;">
-            Because both devices communicate over the browser's hardware-accelerated IPC bus (BroadcastChannel), state transitions occur at sub-millisecond speeds even with no internet connection.
+            Because both devices communicate over the browser's hardware-accelerated IPC bus (BroadcastChannel), state
+            transitions occur at sub-millisecond speeds even with no internet connection.
           </p>
         </div>
 
@@ -2357,7 +2489,7 @@
           const pin = (currentActiveRole === 'SUPER_ADMIN') ? '9999' : '1234';
           const btn = doc.querySelector(`.btn-quick-login[data-pin="${pin}"]`);
           if (btn) btn.click();
-        } catch (e) {}
+        } catch (e) { }
       }
 
       function suppressIframeScrollbars(iframe) {
@@ -2382,7 +2514,7 @@
               background: transparent !important;
             }
           `;
-        } catch (e) {}
+        } catch (e) { }
       }
 
       desktopIframe.addEventListener('load', () => {
@@ -2498,7 +2630,7 @@
                 const enterBtn = doc.getElementById('btn-enter-menu') || doc.querySelector('.df-splash-btn');
                 if (enterBtn) enterBtn.click();
               }
-            } catch (e) {}
+            } catch (e) { }
             if (callback) callback();
           }, 400);
         }, 700);
@@ -2585,7 +2717,7 @@
             // 1. Advance to PREPARING
             const cookBtn = doc.querySelector('.btn-status-next[data-next="PREPARING"]') || doc.querySelector('.btn-status-next');
             if (cookBtn) cookBtn.click();
-          } catch (e) {}
+          } catch (e) { }
 
           playChime('advance');
           showSpotlight('<strong>Cooking in progress!</strong> Notice Table T12 phone tracker lights up Stage 2/3 live!', '🍳');
@@ -2597,7 +2729,7 @@
               const doc = desktopIframe.contentDocument || desktopIframe.contentWindow.document;
               const readyBtn = doc.querySelector('.btn-status-next[data-next="READY"]') || doc.querySelector('.btn-status-next');
               if (readyBtn) readyBtn.click();
-            } catch (e) {}
+            } catch (e) { }
 
             playChime('advance');
             showSpotlight('<strong>[Stage 3/6 - Part 2] Plated & Ready!</strong> Customer phone tracker updates to Stage 4.', '🔔');
@@ -2609,7 +2741,7 @@
                 const doc = desktopIframe.contentDocument || desktopIframe.contentWindow.document;
                 const serveBtn = doc.querySelector('.btn-status-next[data-next="SERVED"]') || doc.querySelector('.btn-status-next');
                 if (serveBtn) serveBtn.click();
-              } catch (e) {}
+              } catch (e) { }
 
               playChime('advance');
               showSpotlight('<strong>[Stage 3/6 - Part 3] Delivered to Table T12!</strong> Customer phone marks meal Served!', '🍽️');
@@ -2648,7 +2780,7 @@
                   const doc2 = desktopIframe.contentDocument || desktopIframe.contentWindow.document;
                   const serviceTab = doc2.querySelector('.df-admin-nav-item[data-tab="staff-calls"]');
                   if (serviceTab) serviceTab.click();
-                } catch (e) {}
+                } catch (e) { }
 
                 showSpotlight('<strong>Service Bell Rung!</strong> Watch Staff OS on the right flash Table T12 assistance alert!', '🛎️');
                 logTelemetry('Table T12 summoned waiter for Chilled Water. Alert ringing on Staff OS console.', '🛎️');
@@ -2659,7 +2791,7 @@
                     const doc2 = desktopIframe.contentDocument || desktopIframe.contentWindow.document;
                     const resolveBtn = doc2.querySelector('.btn-resolve-call, .btn-ack-staff');
                     if (resolveBtn) resolveBtn.click();
-                  } catch (e) {}
+                  } catch (e) { }
 
                   playChime('advance');
                   showSpotlight('<strong>Staff Attended Table T12!</strong> Service request resolved on both screens.', '✅');
@@ -2671,7 +2803,7 @@
                       const doc2 = desktopIframe.contentDocument || desktopIframe.contentWindow.document;
                       const liveTab = doc2.querySelector('.df-admin-nav-item[data-tab="orders"]');
                       if (liveTab) liveTab.click();
-                    } catch (e) {}
+                    } catch (e) { }
                   }, 1200);
 
                   if (callback) callback();
@@ -2706,7 +2838,7 @@
                   const doc2 = desktopIframe.contentDocument || desktopIframe.contentWindow.document;
                   const billTab = doc2.querySelector('.df-admin-nav-item[data-tab="bills"]');
                   if (billTab) billTab.click();
-                } catch (e) {}
+                } catch (e) { }
 
                 // Settle from Customer UPI modal
                 setTimeout(() => {
@@ -2721,7 +2853,7 @@
                       const settleBtn = doc2.querySelector('.btn-settle-bill, [data-action="settle"]');
                       if (settleBtn) settleBtn.click();
                     }
-                  } catch (e) {}
+                  } catch (e) { }
 
                   playChime('advance');
                   showSpotlight('<strong>Table T12 Bill Settled!</strong> Zero-balance receipt generated live on phone.', '💳');
@@ -2733,7 +2865,7 @@
                       const doc2 = desktopIframe.contentDocument || desktopIframe.contentWindow.document;
                       const liveTab = doc2.querySelector('.df-admin-nav-item[data-tab="orders"]');
                       if (liveTab) liveTab.click();
-                    } catch (e) {}
+                    } catch (e) { }
                   }, 1400);
 
                   if (callback) callback();
@@ -2775,7 +2907,7 @@
                     const doc2 = desktopIframe.contentDocument || desktopIframe.contentWindow.document;
                     const reviewTab = doc2.querySelector('.df-admin-nav-item[data-tab="reviews"]');
                     if (reviewTab) reviewTab.click();
-                  } catch (e) {}
+                  } catch (e) { }
                 }, 600);
 
                 playChime('success');
@@ -2877,10 +3009,10 @@
           logTelemetry('Demo restored to initial at-table state with QR stand', '🔄');
 
           mobileIframe.src = './?r=the-urban-plate&t=T12&v=3.0.0';
-  
+
           tabStaff.click();
           updateSandboxUrlQuery({ step: null, sim: null, role: 'staff' });
-        } catch (e) {}
+        } catch (e) { }
       });
 
       function syncSoundButtonUI() {
@@ -2955,7 +3087,7 @@
             playChime('advance');
             showSpotlight('<strong>Dish Added to Cart!</strong>', '🛒');
           }
-        } catch (e) {}
+        } catch (e) { }
       });
 
       document.getElementById('btn-trigger-cart')?.addEventListener('click', () => {
@@ -2963,7 +3095,7 @@
           const doc = mobileIframe.contentDocument || mobileIframe.contentWindow.document;
           const cartBtn = doc.getElementById('nav-tab-cart') || doc.querySelector('.df-nav-tab:nth-child(2)');
           if (cartBtn) cartBtn.click();
-        } catch (e) {}
+        } catch (e) { }
       });
 
       document.getElementById('btn-trigger-order')?.addEventListener('click', () => {
@@ -2992,7 +3124,7 @@
             playChime('advance');
             showSpotlight('<strong>Staff Attended Table T12!</strong>', '✅');
           }
-        } catch (e) {}
+        } catch (e) { }
       });
 
       document.getElementById('btn-kitchen-settle')?.addEventListener('click', () => {
@@ -3012,7 +3144,7 @@
               showSpotlight('<strong>Switched to Tables Matrix!</strong> View serial order and live QR stands.', '🪑');
               logTelemetry('Staff navigated to Real-Time Tables & QR Codes Matrix', '🪑');
             }
-          } catch (e) {}
+          } catch (e) { }
         }, 350);
       });
 
@@ -3028,7 +3160,7 @@
               showSpotlight('<strong>Switched to Kitchen KDS!</strong> Live multi-stage cooking tickets.', '🍳');
               logTelemetry('Staff navigated to Kitchen Orders KDS', '🍳');
             }
-          } catch (e) {}
+          } catch (e) { }
         }, 350);
       });
 

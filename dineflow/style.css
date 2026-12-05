@@ -6536,6 +6536,37 @@ body.splash-active {
   font-size: 0.9rem;
   color: var(--text-muted);
   line-height: 1.55;
+  margin-bottom: 1rem;
+}
+
+.df-pricing-curr-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.df-pricing-curr-btn {
+  border: 0;
+  background: transparent;
+  color: #94A3B8;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.df-pricing-curr-btn.active {
+  background: var(--brand-primary);
+  color: #07090E;
+  font-weight: 800;
 }
 
 .df-pricing-grid {

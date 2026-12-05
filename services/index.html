@@ -606,6 +606,172 @@
       color: #a7f3d0;
     }
 
+    /* Interactive Scope Estimator & Deliverable Matrix */
+    .svc-estimator-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 1.65rem;
+      margin: 1.35rem 0;
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .svc-est-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+    .svc-est-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 0.85rem;
+    }
+    .svc-scope-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+    }
+    .svc-scope-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.75rem 0.85rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: border-color 0.18s;
+    }
+    .svc-scope-item:hover {
+      border-color: rgba(229, 169, 60, 0.4);
+    }
+    .svc-scope-item.wide {
+      grid-column: 1 / -1;
+    }
+    .svc-scope-item input {
+      margin-top: 0.2rem;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+    .svc-scope-item strong {
+      color: #fff;
+      display: block;
+      margin-bottom: 0.12rem;
+    }
+    .svc-est-summary {
+      background: rgba(3, 7, 18, 0.6);
+      border: 1px solid rgba(229, 169, 60, 0.35);
+      border-radius: 14px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .svc-est-summary-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+    .svc-est-tier-name {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #fff;
+      margin-top: 0.15rem;
+    }
+    .svc-est-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .svc-est-price {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #34d399;
+      margin-top: 0.15rem;
+    }
+    .svc-est-time {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-top: 0.15rem;
+    }
+    .svc-matrix-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 1.5rem 0 0.75rem;
+    }
+    .svc-matrix-head h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .svc-matrix-head span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .svc-matrix-wrap {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 1.35rem;
+    }
+    .svc-matrix-table {
+      width: 100%;
+      min-width: 620px;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      text-align: left;
+    }
+    .svc-matrix-table thead tr {
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .svc-matrix-table th,
+    .svc-matrix-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+    }
+    .svc-matrix-table th {
+      color: #fff;
+      font-weight: 800;
+    }
+    .svc-matrix-table th:not(:first-child),
+    .svc-matrix-table td:not(:first-child) {
+      text-align: center;
+    }
+    .svc-matrix-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    .svc-matrix-table th.featured-col {
+      color: var(--accent);
+    }
+    .svc-ok { color: #34d399; font-weight: 800; }
+    .svc-dash { color: #64748b; }
+    @media (max-width: 960px) {
+      .svc-estimator-card { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .svc-estimator-card { padding: 1.25rem 1rem; }
+      .svc-scope-grid { grid-template-columns: 1fr; }
+      .svc-scope-item.wide { grid-column: auto; }
+      .svc-est-metrics { grid-template-columns: 1fr; }
+    }
+
     /* FAQ Accordion */
     .faq-grid {
       display: grid;
@@ -716,7 +882,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/subpage-chrome.css?v=3">
+  <link rel="stylesheet" href="/subpage-chrome.css?v=4">
 </head>
 <body>
   <header class="sp-header" id="sp-header">
@@ -967,6 +1133,8 @@
           data-inr-price="&#8377;14,999 &ndash; &#8377;29,999"
           data-usd-time="Typical Timeline: 4 &ndash; 6 Weeks"
           data-inr-time="6&ndash;12 Pages &bull; 7 &ndash; 14 Days"
+          data-usd-list="Multi-tenant auth, roles &amp; PostgreSQL/Supabase schema|Real-time dashboards, WebSockets &amp; admin panels|Stripe, Razorpay, or UPI payment gateway integration|Weekly staging sprints &amp; production launch"
+          data-inr-list="Custom UI/UX + Razorpay &amp; direct UPI payment links|Appointment booking / catalog portal &amp; WhatsApp alerts|Full Schema.org local SEO &amp; GA4 conversion tracking|95+ Google Lighthouse mobile &amp; desktop speed"
           data-usd-href="../contact?service=SaaS+Product+Architecture+%26+MVPs&curr=USD"
           data-inr-href="../contact?service=High-Converting+Business+Platforms&budget=%E2%82%B915%2C000%E2%80%93%E2%82%B930%2C000&curr=INR">
           <div>
@@ -991,6 +1159,8 @@
           data-inr-price="&#8377;30,000 &ndash; &#8377;50,000+"
           data-usd-time="Typical Timeline: 6 &ndash; 10+ Weeks"
           data-inr-time="Typical Timeline: 3 &ndash; 6+ Weeks"
+          data-usd-list="ServiceNow ITSM/CSM/SPM &amp; Scripted REST API integrations|High-throughput workflows, AI agents &amp; audit trails|CI/CD hardening, RBAC security &amp; Core Web Vitals SLA|Dedicated senior engineering partner support"
+          data-inr-list="Full React / Next / Supabase PostgreSQL web application|Multi-tenant role permissions &amp; real-time dashboards|Automated reporting, PDF receipts &amp; webhook APIs|Weekly sprint demos &amp; ongoing maintenance SLA"
           data-usd-href="../contact?service=ServiceNow+Platform+Consultation&curr=USD"
           data-inr-href="../contact?service=SaaS+Product+Architecture+%26+MVPs&budget=%E2%82%B930%2C000%E2%80%93%E2%82%B950%2C000&curr=INR">
           <div>
@@ -1009,11 +1179,124 @@
         </article>
       </div>
 
+      <!-- Interactive Scope Estimator -->
+      <div class="svc-estimator-card" aria-label="Interactive Project Scope Estimator">
+        <div>
+          <div class="svc-est-kicker">Interactive Scope Estimator</div>
+          <h3 class="svc-est-title">Unsure which package fits? Pick what you need:</h3>
+          <div class="svc-scope-grid">
+            <label class="svc-scope-item">
+              <input type="checkbox" class="svc-scope-opt" data-weight="1" checked>
+              <span><strong>Responsive Business Pages</strong>Mobile, tablet &amp; desktop layout + contact form</span>
+            </label>
+            <label class="svc-scope-item">
+              <input type="checkbox" class="svc-scope-opt" data-weight="1" checked>
+              <span><strong>Google SEO + Speed Pack</strong>Schema JSON-LD, Maps &amp; 95+ Lighthouse</span>
+            </label>
+            <label class="svc-scope-item">
+              <input type="checkbox" class="svc-scope-opt" data-weight="2">
+              <span><strong>Payments / Booking Flow</strong>Stripe, Razorpay, UPI or Calendly workflow</span>
+            </label>
+            <label class="svc-scope-item">
+              <input type="checkbox" class="svc-scope-opt" data-weight="3">
+              <span><strong>Custom SaaS / User Dashboards</strong>Auth roles, PostgreSQL DB &amp; admin portal</span>
+            </label>
+            <label class="svc-scope-item wide">
+              <input type="checkbox" class="svc-scope-opt" data-weight="4">
+              <span><strong>ServiceNow / AI / Enterprise Integration</strong>ITSM/CSM, Scripted REST APIs &amp; custom workflow automation</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="svc-est-summary">
+          <div>
+            <div class="svc-est-summary-label">Recommended Engagement Tier</div>
+            <div class="svc-est-tier-name" id="svc-est-name">Custom Business Website</div>
+          </div>
+          <div class="svc-est-metrics">
+            <div>
+              <div class="svc-est-summary-label">Estimated Range</div>
+              <div class="svc-est-price" id="svc-est-price">$1,500 &ndash; $3,500</div>
+            </div>
+            <div>
+              <div class="svc-est-summary-label">Target Delivery</div>
+              <div class="svc-est-time" id="svc-est-time">2 &ndash; 3 Weeks</div>
+            </div>
+          </div>
+          <a href="../contact?service=New+Website+Development&curr=USD" id="svc-est-cta" class="tier-cta-btn" style="background: var(--accent); color: #030712; border-color: var(--accent);">
+            Send Brief with This Estimate &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Scope & Deliverable Comparison Matrix -->
+      <div class="svc-matrix-head">
+        <h3>Scope &amp; Deliverable Matrix</h3>
+        <span>Milestone Split: <strong style="color:#fff;">40% Kickoff &bull; 40% Staging &bull; 20% Launch</strong></span>
+      </div>
+      <div class="svc-matrix-wrap">
+        <table class="svc-matrix-table">
+          <thead>
+            <tr>
+              <th>Deliverable</th>
+              <th id="svc-col-1">Launch Website</th>
+              <th id="svc-col-2" class="featured-col">SaaS MVP / E-Com</th>
+              <th id="svc-col-3">Enterprise / SN</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Custom Responsive UI (360px / 768px / 1440px)</td>
+              <td><span class="svc-ok">&#10003;</span></td>
+              <td><span class="svc-ok">&#10003;</span></td>
+              <td><span class="svc-ok">&#10003;</span></td>
+            </tr>
+            <tr>
+              <td>Lead Capture Form + WhatsApp &amp; Google Maps</td>
+              <td><span class="svc-ok">&#10003;</span></td>
+              <td><span class="svc-ok">&#10003;</span></td>
+              <td><span class="svc-ok">&#10003;</span></td>
+            </tr>
+            <tr>
+              <td>On-Page SEO, Schema.org JSON-LD &amp; Sitemap</td>
+              <td>Standard</td>
+              <td>Full Geo + Local SEO</td>
+              <td>Full Technical + LLM</td>
+            </tr>
+            <tr>
+              <td>Checkout / Payments (Stripe, Razorpay, UPI)</td>
+              <td><span class="svc-dash">&mdash;</span></td>
+              <td><span class="svc-ok">&#10003; Included</span></td>
+              <td><span class="svc-ok">&#10003; Multi-Currency</span></td>
+            </tr>
+            <tr>
+              <td>Database, Auth Roles &amp; Admin Portal</td>
+              <td><span class="svc-dash">&mdash;</span></td>
+              <td>CMS / Booking DB</td>
+              <td>PostgreSQL + RBAC</td>
+            </tr>
+            <tr>
+              <td>100% Source Code &amp; Git Repo Ownership</td>
+              <td><span class="svc-ok">&#10003;</span></td>
+              <td><span class="svc-ok">&#10003;</span></td>
+              <td><span class="svc-ok">&#10003;</span></td>
+            </tr>
+            <tr>
+              <td>Post-Launch Warranty &amp; Bug Fixes</td>
+              <td>14 Days</td>
+              <td>30 Days</td>
+              <td>60 Days + SLA Option</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
       <div class="inr-note">
         <span><strong>Specialized Hubs &amp; Fast-Track:</strong> Explore dedicated ServiceNow or India INR website packages, or chat directly.</span>
         <div class="quick-pills-row">
           <a href="https://wa.me/919905608257?text=Hi%20Debashish%2C%20I%20would%20like%20to%20discuss%20website%20or%20SaaS%20development." target="_blank" rel="noopener noreferrer" class="quick-action-pill whatsapp">WhatsApp Inquiry &#8599;</a>
           <a href="../website-development-india" class="quick-action-pill">India INR Websites &rarr;</a>
+          <a href="../dineflow/pricing.html" class="quick-action-pill">DineFlow SaaS Plans &rarr;</a>
           <a href="../servicenow-consultant" class="quick-action-pill">ServiceNow Consulting &rarr;</a>
           <a href="../contact?service=Core+Web+Vitals+%26+SEO+Audits" class="quick-action-pill">Free 5-Min UX Audit &rarr;</a>
         </div>
@@ -1073,7 +1356,33 @@
     (function () {
       var btnUsd = document.getElementById('svc-btn-usd');
       var btnInr = document.getElementById('svc-btn-inr');
+      var activeCurr = 'USD';
+
+      function updateEstimator() {
+        var cards = document.querySelectorAll('#pricing .tier-card');
+        var checked = Array.prototype.slice.call(document.querySelectorAll('.svc-scope-opt:checked'));
+        var maxW = checked.reduce(function (acc, el) {
+          return Math.max(acc, Number(el.getAttribute('data-weight')) || 1);
+        }, 1);
+        var idx = maxW >= 4 ? 2 : (maxW >= 2 ? 1 : 0);
+        var card = cards[idx];
+        if (!card) return;
+        var title = card.getAttribute(activeCurr === 'INR' ? 'data-inr-title' : 'data-usd-title') || '';
+        var price = card.getAttribute(activeCurr === 'INR' ? 'data-inr-price' : 'data-usd-price') || '';
+        var time = (card.getAttribute(activeCurr === 'INR' ? 'data-inr-time' : 'data-usd-time') || '').replace(/^Typical Timeline:\s*/i, '');
+        var href = card.getAttribute(activeCurr === 'INR' ? 'data-inr-href' : 'data-usd-href') || '../contact';
+        var elName = document.getElementById('svc-est-name');
+        var elPrice = document.getElementById('svc-est-price');
+        var elTime = document.getElementById('svc-est-time');
+        var elCta = document.getElementById('svc-est-cta');
+        if (elName) elName.textContent = title;
+        if (elPrice) elPrice.textContent = price;
+        if (elTime) elTime.textContent = time;
+        if (elCta) elCta.href = href;
+      }
+
       function setSvcCurrency(curr) {
+        activeCurr = curr;
         document.querySelectorAll('#pricing .tier-card').forEach(function (card) {
           var t = card.querySelector('.tier-name');
           var p = card.querySelector('.tier-price');
@@ -1098,21 +1407,34 @@
           }
           if (cta) cta.href = card.getAttribute(curr === 'INR' ? 'data-inr-href' : 'data-usd-href');
         });
+        var c1 = document.getElementById('svc-col-1');
+        var c2 = document.getElementById('svc-col-2');
+        var c3 = document.getElementById('svc-col-3');
+        if (c1) c1.textContent = curr === 'INR' ? '5-Page Starter' : 'Launch Website';
+        if (c2) c2.textContent = curr === 'INR' ? 'Dynamic / E-Com' : 'SaaS MVP / E-Com';
+        if (c3) c3.textContent = curr === 'INR' ? 'Custom SaaS' : 'Enterprise / SN';
+
         if (btnUsd && btnInr) {
           btnUsd.classList.toggle('active', curr === 'USD');
           btnInr.classList.toggle('active', curr === 'INR');
         }
+        updateEstimator();
       }
       if (btnUsd) btnUsd.addEventListener('click', function () { setSvcCurrency('USD'); });
       if (btnInr) btnInr.addEventListener('click', function () { setSvcCurrency('INR'); });
+      document.querySelectorAll('.svc-scope-opt').forEach(function (cb) {
+        cb.addEventListener('change', updateEstimator);
+      });
 
       var tz = '';
       try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
       if (tz.indexOf('Kolkata') !== -1 || tz.indexOf('Calcutta') !== -1 || new Date().getTimezoneOffset() === -330) {
         setSvcCurrency('INR');
+      } else {
+        updateEstimator();
       }
     })();
   </script>
-  <script src="/subpage-chrome.js?v=3" defer></script>
+  <script src="/subpage-chrome.js?v=5" defer></script>
 </body>
 </html>

@@ -2,12 +2,12 @@
  * DineFlow Service Worker - PWA Offline Shell & Asset Caching
  */
 
-const CACHE_NAME = 'dineflow-v3.4.11';
+const CACHE_NAME = 'dineflow-v3.4.13';
 const STATIC_ASSETS = [
   './',
   './index.html',
-  './style.css?v=3.4.11',
-  './app.js?v=3.4.5',
+  './style.css?v=3.4.12',
+  './app.js?v=3.4.8',
   './data.js?v=3.4.1',
   './qr-engine.js?v=2.5.0',
   './dineflow-db.js?v=3.4.1',

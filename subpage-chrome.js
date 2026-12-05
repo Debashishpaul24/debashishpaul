@@ -28,7 +28,7 @@
   }
 
   var specialtyLinks = [
-    { href: '/website-development-india', label: 'India Web Dev' },
+    { href: '/website-development-india', label: 'Website Development' },
     { href: '/servicenow-consultant', label: 'ServiceNow' },
     { href: '/dineflow/', label: 'DineFlow SaaS' },
     { href: 'https://calendly.com/pauldebashish522/30min', label: 'Book 15-Min Call \u2197', external: true, cta: true }
@@ -206,17 +206,17 @@
     '</div>';
 
   var privacyContent =
-    '<div><h4>1. Entity &amp; Data Controller</h4><p>This website is operated by <strong>Admirers Creation \u2013 AI &amp; Digital Solutions</strong>, founded and led by <strong>Debashish Paul</strong>. We act as the data controller for any details submitted through consultation forms on this site.</p></div>' +
-    '<div><h4>2. Data Collected &amp; Purpose</h4><p>When you submit a consultation brief, we collect your <strong>Name</strong>, <strong>Email Address</strong>, <strong>Phone / WhatsApp</strong>, <strong>Service Required</strong>, <strong>Estimated Budget</strong>, and <strong>Project Scope Details</strong> solely to evaluate project feasibility and respond to your inquiry.</p></div>' +
-    '<div><h4>3. Zero Third-Party Selling or Sharing</h4><p>Your inquiry and project concepts remain strictly confidential and are <strong>never sold, rented, or shared</strong> with third-party advertisers, marketers, or data brokers.</p></div>' +
-    '<div><h4>4. Security &amp; Workspace Storage</h4><p>Submissions are transmitted over HTTPS/TLS encryption directly into restricted Google Workspace workflows. Minimal session storage is used strictly for essential navigation and currency preferences.</p></div>' +
-    '<div><h4>5. Privacy Rights (GDPR &amp; CCPA)</h4><p>You may request access, correction, or permanent deletion of your submitted inquiry data at any time by emailing <a href="mailto:pauldebashish115@gmail.com">pauldebashish115@gmail.com</a>.</p></div>';
+    '<div><h4>&#x1F3E2; 1. Entity &amp; Data Controller</h4><p>This website is operated by <strong>Admirers Creation \u2013 AI &amp; Digital Solutions</strong>, founded and led by principal engineer <strong>Debashish Paul</strong>. We act as the data controller for any personal details and communication submitted through this platform.</p></div>' +
+    '<div><h4>&#x1F512; 2. Data Collected &amp; Purpose</h4><p>When you fill out the contact or consultation form on this website, we collect your <strong>Full Name</strong>, <strong>Email Address</strong>, <strong>Phone Number / WhatsApp</strong>, <strong>Service Required</strong>, <strong>Estimated Budget</strong>, and <strong>Project Scope Details</strong>. This data is collected solely to evaluate project feasibility, provide technical estimates, and respond to your inquiry.</p></div>' +
+    '<div><h4>&#x1F6E1;&#xFE0F; 3. Zero Third-Party Selling or Sharing</h4><p>Your privacy is absolute. Your contact information and project concepts are strictly confidential and are <strong>never sold, rented, monetized, or shared</strong> with third-party marketing companies, advertisers, or data brokers.</p></div>' +
+    '<div><h4>&#x26A1; 4. Storage, Security &amp; Cookies</h4><p>Form submissions are securely routed via industry-standard <strong>TLS/SSL encryption</strong> to private, restricted-access Google Workspace workflows. We utilize minimal local session storage for essential UI preferences and performance caching. We do not engage in invasive tracking or sell user behavioral data.</p></div>' +
+    '<div><h4>&#x1F4EC; 5. Global Privacy Rights (GDPR &amp; CCPA)</h4><p>Under international privacy standards (including GDPR and CCPA), you hold the right to request access to your submitted data, request corrections, or request immediate permanent deletion (&ldquo;Right to be Forgotten&rdquo;) at any time by emailing directly to <a href="mailto:pauldebashish115@gmail.com">pauldebashish115@gmail.com</a>.</p></div>';
 
   var termsContent =
-    '<div><h4>1. Intellectual Property &amp; Brand Rights</h4><p>All case studies, interactive UI components, source code, and design systems on this website are the proprietary intellectual property of <strong>Admirers Creation \u2013 AI &amp; Digital Solutions</strong> and <strong>Debashish Paul</strong>.</p></div>' +
-    '<div><h4>2. Project Inquiries &amp; Consultations</h4><p>Submitting an inquiry initiates a preliminary scoping conversation. It does not form a binding vendor-client agreement until a mutual <strong>Statement of Work (SOW)</strong> or contract is executed.</p></div>' +
-    '<div><h4>3. Case Studies &amp; Demonstrations</h4><p>References to third-party frameworks, tools, and showcase demos illustrate architectural and product engineering capabilities. All respective trademarks belong to their owners.</p></div>' +
-    '<div><h4>4. Warranty &amp; Liability Disclaimer</h4><p>This portfolio is provided \u201cas is\u201d for informational and consultation purposes without warranty for temporary third-party hosting or external API outages.</p></div>';
+    '<div><h4>&#x2696;&#xFE0F; 1. Intellectual Property &amp; Brand Rights</h4><p>All case studies, interactive UI components, animations, 3D WebGL assets, custom source code, and design systems presented on this website are the proprietary intellectual property of <strong>Admirers Creation \u2013 AI &amp; Digital Solutions</strong> and <strong>Debashish Paul</strong>. Unauthorized copying, scraping, or redistribution is strictly prohibited.</p></div>' +
+    '<div><h4>&#x1F4BC; 2. Project Inquiries &amp; Consultations</h4><p>Submitting an inquiry through this website initiates a preliminary consultation and technical scoping dialogue. It does not establish a formal vendor-client contract until a customized <strong>Statement of Work (SOW)</strong> or service agreement is executed by both parties.</p></div>' +
+    '<div><h4>&#x1F310; 3. Case Studies &amp; Demonstrations</h4><p>References to third-party tools, frameworks, and client company trademarks are for technical demonstration and portfolio showcase purposes only. All respective trademarks belong to their respective owners.</p></div>' +
+    '<div><h4>&#x1F6E1;&#xFE0F; 4. Warranty &amp; Liability Disclaimer</h4><p>This website is provided &ldquo;as is&rdquo; to showcase design engineering capabilities and production excellence. Admirers Creation is not liable for indirect damages or temporary disruptions arising from third-party hosting networks or external API providers.</p></div>';
 
   var chromeBindingsInitialized = false;
   var lastTrigger = null;
@@ -255,7 +255,7 @@
   function syncHostState() {
     if (!document.body) return;
     var isFooterOnly = document.body.getAttribute('data-sp-mode') === 'footer-only';
-    document.body.classList.toggle('df-hub-active', isFooterOnly && !!document.querySelector('.df-hub-layout'));
+    document.body.classList.toggle('df-hub-active', isFooterOnly && !!document.querySelector('.df-hub-layout, .df-pricing-shell'));
   }
 
   function openDrawer() {
@@ -296,7 +296,7 @@
     if (!backTopBtn) return;
     syncHostState();
     var isFooterOnly = document.body.getAttribute('data-sp-mode') === 'footer-only';
-    var hubVisible = !isFooterOnly || !!document.querySelector('.df-hub-layout');
+    var hubVisible = !isFooterOnly || !!document.querySelector('.df-hub-layout, .df-pricing-shell');
     backTopBtn.classList.toggle('visible', hubVisible && window.scrollY > 320);
   }
 
