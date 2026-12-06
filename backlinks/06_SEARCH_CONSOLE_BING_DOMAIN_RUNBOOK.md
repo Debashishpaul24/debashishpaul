@@ -34,15 +34,15 @@ Confirm every URL—including `/llms.txt`, `/robots.txt`, `/sitemap.xml`, `/Bing
 ## Point 17: Google Search Console Re-Indexing & Favicon Refresh
 
 1. Open [Google Search Console](https://search.google.com/search-console) for `https://www.debashishpaul.in/`.
-2. Under **Sitemaps**, resubmit `sitemap.xml` (`13` URLs, `<lastmod>2026-11-30</lastmod>`).
+2. Under **Sitemaps**, resubmit `sitemap.xml` (`18` URLs, `<lastmod>2026-12-06</lastmod>`).
 3. Use **URL Inspection -> Test Live URL -> Request Indexing** (daily quota ~10 requests/day) in this priority order:
-   1. `https://www.debashishpaul.in/` (refreshes new 58-char `<title>`, visible `<h1>` role, Pricing/FAQ schema & favicon re-crawl)
-   2. `https://www.debashishpaul.in/dineflow/` (refreshes `<h1>` starting with `DineFlow`, 57-char `<title>`, `₹0 / ₹2,499 / ₹4,999` offers & Entity summary)
-   3. `https://www.debashishpaul.in/dineflow/pitch-deck.html` (newly canonicalized & added to sitemap)
-   4. `https://www.debashishpaul.in/services` (now directly indexable without JS redirect)
-   5. `https://www.debashishpaul.in/projects`
-   6. `https://www.debashishpaul.in/about`
-   7. `https://www.debashishpaul.in/contact` & `https://www.debashishpaul.in/testimonials`
+   1. `https://www.debashishpaul.in/` (refreshes new `<title>`, visible `<h1>` role, USD/INR `OfferCatalog` Pricing/FAQ schema & favicon re-crawl)
+   2. `https://www.debashishpaul.in/varnam-digital/` (newly added Indian marketing & growth agency showcase + `INR` / `USD` retainer offers)
+   3. `https://www.debashishpaul.in/dineflow/` (refreshes `<h1>` starting with `DineFlow`, 6 multi-currency `INR`/`USD` offers)
+   4. `https://www.debashishpaul.in/dineflow/pricing.html` (dedicated multi-currency pricing matrix & FAQ schema)
+   5. `https://www.debashishpaul.in/dineflow/pitch-deck.html` (executive PDF/HTML deck & `dateModified`)
+   6. `https://www.debashishpaul.in/services` & `https://www.debashishpaul.in/website-development-india`
+   7. `https://www.debashishpaul.in/projects`, `/servicenow-consultant`, `/about`, `/contact` & `/testimonials`
 
 ---
 
