@@ -448,7 +448,27 @@
     }
 
     @media (max-width: 520px) {
-      .upload-compact-badge { display: none; }
+      .upload-zone-compact {
+        padding: 0.72rem 0.85rem;
+      }
+
+      .upload-compact-content {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        text-align: center;
+      }
+
+      .upload-compact-left {
+        justify-content: center;
+        max-width: 100%;
+      }
+
+      .upload-compact-badge {
+        font-size: 0.68rem;
+        padding: 2px 8px;
+      }
     }
 
     input[type="file"].upload-input-file {

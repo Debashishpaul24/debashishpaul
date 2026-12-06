@@ -3113,8 +3113,26 @@ body.mobile-drawer-open #back-to-top {
 }
 
 @media (max-width: 520px) {
+  .upload-zone-compact {
+    padding: 0.72rem 0.9rem;
+  }
+
+  .upload-compact-content {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    text-align: center;
+  }
+
+  .upload-compact-left {
+    justify-content: center;
+    max-width: 100%;
+  }
+
   .upload-compact-badge {
-    display: none;
+    font-size: 0.68rem;
+    padding: 2px 8px;
   }
 }
 
@@ -4176,7 +4194,7 @@ body.mobile-drawer-open #back-to-top {
   }
 
   .upload-zone-compact {
-    padding: 0.6rem 0.85rem;
+    padding: 0.72rem 0.85rem;
     min-height: 44px;
   }
 
