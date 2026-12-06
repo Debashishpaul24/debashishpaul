@@ -20,12 +20,12 @@
       <image:title>Sterling &amp; Vance LLP - Legal Practice Platform</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://www.debashishpaul.in/assets/project3.jpg</image:loc>
-      <image:title>Hebrew Marketing Agency - B2B Digital Platform</image:title>
-    </image:image>
-    <image:image>
       <image:loc>https://www.debashishpaul.in/assets/roberts-legal-showcase.jpg</image:loc>
       <image:title>Roberts Legal LLP - International Corporate Law &amp; Cross-Border Counsel</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.debashishpaul.in/assets/varnam-digital-showcase.jpg</image:loc>
+      <image:title>Varnam Digital Pvt. Ltd. - Indian Marketing &amp; Growth Agency</image:title>
     </image:image>
   </url>
   <url>
@@ -66,6 +66,16 @@
     <image:image>
       <image:loc>https://www.debashishpaul.in/assets/roberts-legal-showcase.jpg</image:loc>
       <image:title>Roberts Legal LLP - International Corporate Law &amp; Cross-Border Counsel</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.debashishpaul.in/varnam-digital/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.debashishpaul.in/assets/varnam-digital-showcase.jpg</image:loc>
+      <image:title>Varnam Digital Pvt. Ltd. - Indian Marketing &amp; Growth Agency</image:title>
     </image:image>
   </url>
   <url>

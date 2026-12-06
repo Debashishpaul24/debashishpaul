@@ -128,6 +128,7 @@ Animated Portfolio website/
 │   └── index.html
 │
 ├── roberts-legal/             # Client Showcase: International Corporate Law & Cross-Border Counsel
+├── varnam-digital/            # Client Showcase: Indian Full-Funnel Marketing & Growth Agency
 ├── nexus-engineering/         # Client Showcase: Industrial Engineering Platform
 ├── sterling-vance/            # Client Showcase: Corporate & Trial Attorneys LLP
 ├── leaf-and-life/             # Client Showcase: Eco-Conscious Organic Lifestyle Showcase

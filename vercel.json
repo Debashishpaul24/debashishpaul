@@ -9,6 +9,11 @@
       "source": "/roberts-legal",
       "destination": "/roberts-legal/",
       "permanent": true
+    },
+    {
+      "source": "/varnam-digital",
+      "destination": "/varnam-digital/",
+      "permanent": true
     }
   ],
   "headers": [
