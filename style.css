@@ -3382,7 +3382,8 @@ body.mobile-drawer-open #back-to-top {
 .footer-legal-links {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.6rem;
   margin-top: 0.65rem;
 }
 
@@ -3393,6 +3394,7 @@ body.mobile-drawer-open #back-to-top {
   font-size: 0.76rem;
   font-family: var(--font-sans);
   color: var(--text-dim);
+  white-space: nowrap;
   cursor: pointer;
   text-decoration: none;
   transition: color 0.2s ease;
@@ -3776,6 +3778,12 @@ body.mobile-drawer-open #back-to-top {
   .footer-legal-links {
     justify-content: center;
     width: 100%;
+    gap: 0.35rem 0.45rem;
+  }
+
+  .legal-link-btn,
+  .legal-separator {
+    font-size: 0.72rem;
   }
 
   .footer-links {
@@ -4009,6 +4017,12 @@ body.mobile-drawer-open #back-to-top {
   .footer-legal-links {
     justify-content: center;
     width: 100%;
+    gap: 0.35rem 0.45rem;
+  }
+
+  .legal-link-btn,
+  .legal-separator {
+    font-size: 0.72rem;
   }
 
   .footer-links {

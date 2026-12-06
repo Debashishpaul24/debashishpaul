@@ -170,6 +170,8 @@
                 '<button type="button" class="sp-legal-link-btn" id="sp-open-privacy">Privacy Policy</button>' +
                 '<span class="sp-legal-separator">\u2022</span>' +
                 '<button type="button" class="sp-legal-link-btn" id="sp-open-terms">Terms of Service</button>' +
+                '<span class="sp-legal-separator">\u2022</span>' +
+                '<button type="button" class="sp-legal-link-btn" id="sp-open-cookies">Cookie Settings</button>' +
               '</div>' +
             '</div>' +
             '<div class="sp-footer-right">' +
@@ -209,7 +211,7 @@
     '<div><h4>&#x1F3E2; 1. Entity &amp; Data Controller</h4><p>This website is operated by <strong>Admirers Creation \u2013 AI &amp; Digital Solutions</strong>, founded and led by principal engineer <strong>Debashish Paul</strong>. We act as the data controller for any personal details and communication submitted through this platform.</p></div>' +
     '<div><h4>&#x1F512; 2. Data Collected &amp; Purpose</h4><p>When you fill out the contact or consultation form on this website, we collect your <strong>Full Name</strong>, <strong>Email Address</strong>, <strong>Phone Number / WhatsApp</strong>, <strong>Service Required</strong>, <strong>Estimated Budget</strong>, and <strong>Project Scope Details</strong>. This data is collected solely to evaluate project feasibility, provide technical estimates, and respond to your inquiry.</p></div>' +
     '<div><h4>&#x1F6E1;&#xFE0F; 3. Zero Third-Party Selling or Sharing</h4><p>Your privacy is absolute. Your contact information and project concepts are strictly confidential and are <strong>never sold, rented, monetized, or shared</strong> with third-party marketing companies, advertisers, or data brokers.</p></div>' +
-    '<div><h4>&#x26A1; 4. Storage, Security &amp; Cookies</h4><p>Form submissions are securely routed via industry-standard <strong>TLS/SSL encryption</strong> to private, restricted-access Google Workspace workflows. We utilize minimal local session storage for essential UI preferences and performance caching. We do not engage in invasive tracking or sell user behavioral data.</p></div>' +
+    '<div><h4>&#x26A1; 4. Storage, Security &amp; Cookies</h4><p>Form submissions are securely routed via industry-standard <strong>TLS/SSL encryption</strong> to private, restricted-access Google Workspace workflows. We store your first-party consent preference in the <strong>dp_cookie_consent</strong> cookie (180 days), remember lightweight UI and currency preferences (USD/INR), and only activate optional Google Analytics 4 (<strong>G-RQEHBYXQBG</strong>) measurement via Consent Mode v2 when permitted. We never use ad-tech trackers or sell user data. <button type="button" class="sp-legal-link-btn" data-open-cookie-settings style="color: #fbbf24; text-decoration: underline; font-size: inherit;">Manage Cookie Preferences</button></p></div>' +
     '<div><h4>&#x1F4EC; 5. Global Privacy Rights (GDPR &amp; CCPA)</h4><p>Under international privacy standards (including GDPR and CCPA), you hold the right to request access to your submitted data, request corrections, or request immediate permanent deletion (&ldquo;Right to be Forgotten&rdquo;) at any time by emailing directly to <a href="mailto:pauldebashish115@gmail.com">pauldebashish115@gmail.com</a>.</p></div>';
 
   var termsContent =
@@ -324,6 +326,18 @@
         openModal('privacy', target.closest('#sp-open-privacy'));
       } else if (target.closest('#sp-open-terms')) {
         openModal('terms', target.closest('#sp-open-terms'));
+      } else if (target.closest('#sp-open-cookies')) {
+        var cookieBtn = target.closest('#sp-open-cookies');
+        if (window.DP_COOKIE_CONSENT) {
+          window.DP_COOKIE_CONSENT.openSettings(cookieBtn);
+        } else {
+          var cs = document.createElement('script');
+          cs.src = '/cookie-consent.js?v=1';
+          cs.onload = function () {
+            if (window.DP_COOKIE_CONSENT) window.DP_COOKIE_CONSENT.openSettings(cookieBtn);
+          };
+          document.head.appendChild(cs);
+        }
       } else if (target.closest('#sp-modal-close') || target.closest('#sp-modal-ok') || target.closest('#sp-modal-backdrop')) {
         closeModal();
       } else if (target.closest('#sp-back-top')) {

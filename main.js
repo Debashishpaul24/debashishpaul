@@ -1467,7 +1467,7 @@
       </div>
       <div>
         <h4>⚡ 4. Storage, Security & Cookies</h4>
-        <p>Form submissions are securely routed via industry-standard <strong>TLS/SSL encryption</strong> to private, restricted-access Google Workspace workflows. We utilize minimal local session storage for essential UI preferences and performance caching. We do not engage in invasive tracking or sell user behavioral data.</p>
+        <p>Form submissions are securely routed via industry-standard <strong>TLS/SSL encryption</strong> to private, restricted-access Google Workspace workflows. We store your first-party consent preference in the <strong>dp_cookie_consent</strong> cookie (180 days), remember lightweight UI and currency preferences (USD/INR), and only activate optional Google Analytics 4 (<strong>G-RQEHBYXQBG</strong>) measurement via Consent Mode v2 when permitted. We never use ad-tech trackers or sell user data. <button type="button" class="legal-link-btn" data-open-cookie-settings style="color: #fbbf24; text-decoration: underline; font-size: inherit;">Manage Cookie Preferences</button></p>
       </div>
       <div>
         <h4>📬 5. Global Privacy Rights (GDPR & CCPA)</h4>
