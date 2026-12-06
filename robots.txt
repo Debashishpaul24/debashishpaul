@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /*-demo.html
+Disallow: /*maintenance.html
 Disallow: /dineflow-v2/
 Disallow: /scratch/
 
