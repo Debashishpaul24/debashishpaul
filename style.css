@@ -1415,16 +1415,6 @@ body.mobile-drawer-open #back-to-top {
   padding: 2rem 0 5.5rem;
 }
 
-.brands-kicker {
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(148, 163, 184, 0.9);
-  margin: 0 0 0.65rem 0.25rem;
-}
-
 .brands-row {
   display: flex;
   justify-content: space-between;
@@ -1497,10 +1487,6 @@ body.mobile-drawer-open #back-to-top {
 @media (max-width: 720px) {
   .brands-section {
     padding: 0.5rem 0 2.5rem;
-  }
-
-  .brands-kicker {
-    margin-left: 0.15rem;
   }
 
   .brands-row {
