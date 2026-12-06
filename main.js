@@ -328,8 +328,9 @@
           targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
           lastActiveSectionId = sectionId;
+          const topRouteIds = new Set(['about', 'projects', 'services', 'testimonials', 'contact']);
           try {
-            window.history.pushState(null, '', `/${sectionId}`);
+            window.history.pushState(null, '', topRouteIds.has(sectionId) ? `/${sectionId}` : `/#${sectionId}`);
           } catch (_) {}
 
           // Update active link state
