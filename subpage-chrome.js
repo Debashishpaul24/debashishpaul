@@ -31,7 +31,7 @@
     { href: '/website-development-india', label: 'Website Development' },
     { href: '/servicenow-consultant', label: 'ServiceNow' },
     { href: '/dineflow/', label: 'DineFlow SaaS' },
-    { href: 'https://calendly.com/pauldebashish522/30min', label: 'Book 15-Min Call \u2197', external: true, cta: true }
+    { href: 'https://calendly.com/pauldebashish522/15min', label: 'Book 15-Min Call \u2197', external: true, cta: true }
   ];
 
   var socialLinks = [

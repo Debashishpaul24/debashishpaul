@@ -1626,7 +1626,7 @@
                 <li><span class="df-check">✓</span> Custom Domain &amp; White-label Branding</li>
                 <li><span class="df-check">✓</span> Priority 24/7 Dedicated Support</li>
               </ul>
-              <a href="https://calendly.com/pauldebashish522/30min" target="_blank" rel="noopener noreferrer" onclick="return openCalendlyPopup(event);" class="df-plan-cta-btn">
+              <a href="https://calendly.com/pauldebashish522/15min" target="_blank" rel="noopener noreferrer" onclick="return openCalendlyPopup(event);" class="df-plan-cta-btn">
                 <span>Schedule Fleet Walkthrough ↗</span>
               </a>
             </div>
@@ -2196,7 +2196,7 @@
           <a href="?view=hub&section=restaurant-directory" class="df-pill-btn" title="View All Outlets Directory">
             <span>🏪 <span class="df-hide-mobile">Outlets </span>Directory</span>
           </a>
-          <a href="https://calendly.com/pauldebashish522/30min" target="_blank" rel="noopener noreferrer" onclick="return window.openCalendlyPopup ? window.openCalendlyPopup(event) : true;" class="df-pill-btn btn-live-demo-glow" title="Schedule a 1-on-1 Live Demo with Debashish Paul">
+          <a href="https://calendly.com/pauldebashish522/15min" target="_blank" rel="noopener noreferrer" onclick="return window.openCalendlyPopup ? window.openCalendlyPopup(event) : true;" class="df-pill-btn btn-live-demo-glow" title="Schedule a 1-on-1 Live Demo with Debashish Paul">
             <span class="df-live-beacon"></span><span>📅 <span class="df-hide-mobile">Book </span>Live Demo ↗</span>
           </a>
           <a href="../#contact" target="_blank" class="df-pill-btn btn-contact-sales-glow" title="Contact Sales & Custom Onboarding">
@@ -2358,7 +2358,7 @@
             Schedule a 1-on-1 walkthrough with SaaS Creator <strong>Debashish Paul</strong> to activate a commercial license, pilot tabletop QR stands, or request custom features.
           </p>
           <div class="df-prospect-actions-grid">
-            <a href="https://calendly.com/pauldebashish522/30min" target="_blank" rel="noopener noreferrer" onclick="return window.openCalendlyPopup ? window.openCalendlyPopup(event) : true;" class="df-pill-btn btn-live-demo-glow">
+            <a href="https://calendly.com/pauldebashish522/15min" target="_blank" rel="noopener noreferrer" onclick="return window.openCalendlyPopup ? window.openCalendlyPopup(event) : true;" class="df-pill-btn btn-live-demo-glow">
               <span class="df-live-beacon"></span><span>📅 Schedule Live Demo ↗</span>
             </a>
             <a href="../#contact" target="_blank" class="df-pill-btn btn-contact-sales-glow">
@@ -2863,7 +2863,7 @@
                 </div>
               </div>
               <div class="df-customer-b2b-cta-actions">
-                <a href="https://calendly.com/pauldebashish522/30min" target="_blank" rel="noopener noreferrer" onclick="return window.openCalendlyPopup ? window.openCalendlyPopup(event) : true;" class="df-pill-btn btn-live-demo-glow">
+                <a href="https://calendly.com/pauldebashish522/15min" target="_blank" rel="noopener noreferrer" onclick="return window.openCalendlyPopup ? window.openCalendlyPopup(event) : true;" class="df-pill-btn btn-live-demo-glow">
                   <span class="df-live-beacon"></span><span>📅 Book Live Demo ↗</span>
                 </a>
                 <a href="../#contact" target="_blank" class="df-pill-btn btn-contact-sales-glow">
@@ -4409,7 +4409,7 @@
           <a href="?r=${tenant.slug}&t=${tenant.slug === 'bella-vista' ? 'BV-02' : (tenant.slug === 'sakura-asian' ? 'SK-02' : 'T12')}" target="_blank" class="df-pill-btn" title="Open Customer View for this restaurant">
             <span>Customer QR ↗</span>
           </a>
-          <a href="https://calendly.com/pauldebashish522/30min" target="_blank" rel="noopener noreferrer" onclick="return window.openCalendlyPopup ? window.openCalendlyPopup(event) : true;" class="df-pill-btn btn-live-demo-glow" title="Schedule a 1-on-1 Live Demo with Debashish Paul">
+          <a href="https://calendly.com/pauldebashish522/15min" target="_blank" rel="noopener noreferrer" onclick="return window.openCalendlyPopup ? window.openCalendlyPopup(event) : true;" class="df-pill-btn btn-live-demo-glow" title="Schedule a 1-on-1 Live Demo with Debashish Paul">
             <span class="df-live-beacon"></span><span>📅 Book Live Demo ↗</span>
           </a>
           <a href="../#contact" target="_blank" class="df-pill-btn btn-contact-sales-glow" title="Contact Sales & Custom Onboarding">
@@ -8982,7 +8982,7 @@
             <button id="btn-open-create-user-modal" class="df-pill-btn" style="background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); color: var(--df-emerald-ink, #10B981); font-weight: 700;" title="Create new restaurant staff profile">
               <span>+ Create Staff Profile</span>
             </button>
-            <a href="https://calendly.com/pauldebashish522/30min" target="_blank" rel="noopener noreferrer" onclick="return window.openCalendlyPopup ? window.openCalendlyPopup(event) : true;" class="df-pill-btn btn-live-demo-glow" title="Schedule a 1-on-1 Live Demo with Debashish Paul">
+            <a href="https://calendly.com/pauldebashish522/15min" target="_blank" rel="noopener noreferrer" onclick="return window.openCalendlyPopup ? window.openCalendlyPopup(event) : true;" class="df-pill-btn btn-live-demo-glow" title="Schedule a 1-on-1 Live Demo with Debashish Paul">
               <span class="df-live-beacon"></span><span>📅 Book Live Demo ↗</span>
             </a>
             <a href="../#contact" target="_blank" class="df-pill-btn btn-contact-sales-glow" title="Contact Sales & Custom Onboarding">
@@ -9347,7 +9347,7 @@
                 <span class="df-micro-badge" style="background: rgba(99,102,241,0.15); color: var(--df-indigo-ink, #818CF8); border: 1px solid rgba(99,102,241,0.35); padding: 0.45rem 0.75rem;">
                   Master Admin: Debashish Paul ⚡
                 </span>
-                <a href="https://calendly.com/pauldebashish522/30min" target="_blank" rel="noopener noreferrer" onclick="return window.openCalendlyPopup ? window.openCalendlyPopup(event) : true;" class="df-pill-btn btn-live-demo-glow" style="font-size: 0.78rem; padding: 0.42rem 0.9rem;" title="Schedule Enterprise Consultation with Debashish Paul">
+                <a href="https://calendly.com/pauldebashish522/15min" target="_blank" rel="noopener noreferrer" onclick="return window.openCalendlyPopup ? window.openCalendlyPopup(event) : true;" class="df-pill-btn btn-live-demo-glow" style="font-size: 0.78rem; padding: 0.42rem 0.9rem;" title="Schedule Enterprise Consultation with Debashish Paul">
                   <span class="df-live-beacon"></span><span>📅 Schedule Enterprise Consultation ↗</span>
                 </a>
               </div>
