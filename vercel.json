@@ -14,6 +14,11 @@
       "source": "/varnam-digital",
       "destination": "/varnam-digital/",
       "permanent": true
+    },
+    {
+      "source": "/meridian-finance",
+      "destination": "/meridian-finance/",
+      "permanent": true
     }
   ],
   "headers": [

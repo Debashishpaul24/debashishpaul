@@ -13,6 +13,7 @@ $targets = @(
   "/website-development-india",
   "/projects",
   "/varnam-digital/",
+  "/meridian-finance/",
   "/roberts-legal/",
   "/nexus-engineering/",
   "/sterling-vance/",
