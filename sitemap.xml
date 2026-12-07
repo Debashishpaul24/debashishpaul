@@ -16,11 +16,11 @@
       <image:title>NEXUS Engineering &amp; Advisory Services Showcase</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://www.debashishpaul.in/leaf-and-life/assets/facade-night.png</image:loc>
+      <image:loc>https://www.debashishpaul.in/assets/leaf-and-life-showcase.jpg</image:loc>
       <image:title>Leaf &amp; Life Cafe &amp; Bistro Showcase</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://www.debashishpaul.in/across-the-street/assets/hero-facade.jpg</image:loc>
+      <image:loc>https://www.debashishpaul.in/assets/across-the-street-showcase.jpg</image:loc>
       <image:title>Across The Street European Dining Showcase</image:title>
     </image:image>
     <image:image>
@@ -42,22 +42,22 @@
   </url>
   <url>
     <loc>https://www.debashishpaul.in/leaf-and-life/</loc>
-    <lastmod>2026-09-23</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://www.debashishpaul.in/leaf-and-life/assets/facade-night.png</image:loc>
-      <image:title>Leaf &amp; Life Cafe &amp; Bistro Facade</image:title>
+      <image:loc>https://www.debashishpaul.in/assets/leaf-and-life-showcase.jpg</image:loc>
+      <image:title>Leaf &amp; Life Cafe &amp; Bistro Showcase</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://www.debashishpaul.in/across-the-street/</loc>
-    <lastmod>2026-09-23</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://www.debashishpaul.in/across-the-street/assets/hero-facade.jpg</image:loc>
-      <image:title>Across The Street European Cottage Dining</image:title>
+      <image:loc>https://www.debashishpaul.in/assets/across-the-street-showcase.jpg</image:loc>
+      <image:title>Across The Street European Cottage Dining Showcase</image:title>
     </image:image>
   </url>
   <url>
