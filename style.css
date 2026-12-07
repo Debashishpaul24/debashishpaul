@@ -1661,27 +1661,40 @@ body.mobile-drawer-open #back-to-top {
   box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
 }
 
-/* Unified 3-Column Responsive Grid */
+/* Unified 4-Column Desktop Responsive Grid */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2.25rem 1.85rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem 1.1rem;
   align-items: stretch;
 }
 
 .project-card {
   position: relative;
-  border-radius: 24px;
+  border-radius: 16px;
   background: rgba(16, 16, 22, 0.65);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--border-subtle);
-  padding: 1.15rem;
+  padding: 0.65rem 0.68rem;
   display: flex;
   flex-direction: column;
+  min-width: 0;
   height: 100%;
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease, opacity 0.3s ease;
   cursor: pointer;
+}
+
+@media (max-width: 1180px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem 1.1rem;
+  }
+
+  .project-card {
+    padding: 0.85rem;
+    border-radius: 18px;
+  }
 }
 
 .project-card.is-hidden {
@@ -1713,29 +1726,36 @@ body.mobile-drawer-open #back-to-top {
 .card-link-overlay {
   position: absolute;
   inset: 0;
-  z-index: 2;
-  border-radius: 24px;
+  z-index: 5;
+  border-radius: inherit;
+  cursor: pointer;
+}
+
+.card-link-overlay:focus-visible {
+  outline: 2px solid var(--border-accent);
+  outline-offset: 2px;
 }
 
 /* Live Demo Badge on media thumbnail */
 .live-demo-badge {
   position: absolute;
-  top: 0.85rem;
-  right: 0.85rem;
+  top: 0.55rem;
+  right: 0.55rem;
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  background: rgba(10, 13, 18, 0.82);
+  gap: 0.35rem;
+  background: rgba(10, 13, 18, 0.84);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(212, 175, 55, 0.45);
   color: #f7e8b6;
-  font-size: 0.72rem;
+  font-size: 0.64rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  padding: 0.3rem 0.75rem;
+  padding: 0.22rem 0.56rem;
   border-radius: 999px;
-  z-index: 3;
+  z-index: 6;
+  pointer-events: none;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   white-space: nowrap !important;
@@ -1779,12 +1799,13 @@ body.mobile-drawer-open #back-to-top {
 }
 
 .card-media-wrapper {
-  border-radius: 16px;
+  border-radius: 10px;
   overflow: hidden;
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
+  max-height: 160px;
   background: #0d0d12;
-  margin-bottom: 1.15rem;
+  margin-bottom: 0.55rem;
 }
 
 .media-watermark {
@@ -1927,9 +1948,10 @@ body.mobile-drawer-open #back-to-top {
 }
 
 .card-info {
-  padding: 0.25rem 0.35rem 0.25rem;
+  padding: 0.08rem 0.14rem 0.1rem;
   position: relative;
-  z-index: 3;
+  z-index: 6;
+  pointer-events: none;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -1937,10 +1959,10 @@ body.mobile-drawer-open #back-to-top {
 
 .card-info-top {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 0.65rem;
-  margin-bottom: 0.45rem;
+  gap: 0.4rem;
+  margin-bottom: 0.24rem;
 }
 
 .card-info-top .card-title {
@@ -1950,21 +1972,23 @@ body.mobile-drawer-open #back-to-top {
 .project-view-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.3rem 0.65rem;
-  border-radius: 8px;
+  gap: 0.25rem;
+  padding: 0.2rem 0.46rem;
+  border-radius: 6px;
   background: rgba(212, 175, 55, 0.14);
   border: 1px solid rgba(212, 175, 55, 0.38);
   color: #f7e8b6;
-  font-size: 0.74rem;
+  font-size: 0.67rem;
   font-weight: 700;
   white-space: nowrap !important;
   flex-shrink: 0;
   position: relative;
-  z-index: 4;
+  z-index: 7;
+  pointer-events: auto;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.project-card:hover .project-view-btn,
 .project-view-btn:hover {
   background: #d4af37;
   color: #090c10;
@@ -1976,27 +2000,40 @@ body.mobile-drawer-open #back-to-top {
 .card-title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.06rem;
-  line-height: 1.3;
+  font-size: 0.9rem;
+  line-height: 1.24;
   letter-spacing: -0.02em;
   color: #ffffff;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.24rem;
 }
 
 .card-desc {
-  font-size: 0.86rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
-  line-height: 1.5;
-  margin-bottom: 0.75rem;
+  line-height: 1.38;
+  margin-bottom: 0.5rem;
   flex-grow: 1;
+}
+
+.projects-grid .card-desc {
+  flex-grow: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .card-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 0.4rem;
+  gap: 0.24rem 0.26rem;
   align-items: center;
   margin-top: auto;
+}
+
+.projects-grid .tag-pill {
+  font-size: 0.62rem;
+  padding: 0.15rem 0.44rem;
 }
 
 .tag-pill.tag-live {

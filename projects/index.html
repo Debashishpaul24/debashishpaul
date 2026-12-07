@@ -1,18 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-RQEHBYXQBG"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+    function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
     gtag('config', 'G-RQEHBYXQBG');
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Curated Web &amp; SaaS Projects | Debashish Paul</title>
-  <meta name="description" content="Explore production platforms built by Debashish Paul: DineFlow QR SaaS, Meridian Finance &amp; Wealth Partners, Varnam Digital, Roberts Legal LLP, and NEXUS Engineering.">
-  <meta name="keywords" content="Debashish Paul Projects, DineFlow QR Restaurant SaaS, Meridian Finance Wealth Partners, NEXUS Engineering Advisory, Roberts Legal LLP, Varnam Digital Pvt Ltd, Sterling and Vance LLP, Leaf and Life Bistro, Across The Street Cottage Dining, Full-Stack Portfolio">
+  <meta name="description"
+    content="Explore production platforms built by Debashish Paul: DineFlow QR SaaS, Meridian Finance &amp; Wealth Partners, Varnam Digital, Roberts Legal LLP, and NEXUS Engineering.">
+  <meta name="keywords"
+    content="Debashish Paul Projects, DineFlow QR Restaurant SaaS, Meridian Finance Wealth Partners, NEXUS Engineering Advisory, Roberts Legal LLP, Varnam Digital Pvt Ltd, Sterling and Vance LLP, Leaf and Life Bistro, Across The Street Cottage Dining, Full-Stack Portfolio">
   <meta name="author" content="Debashish Paul">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#07090e">
@@ -31,14 +34,16 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.debashishpaul.in/projects">
   <meta property="og:title" content="Curated Production Projects - Debashish Paul">
-  <meta property="og:description" content="Explore production web applications, commercial SaaS platforms, and enterprise solutions architected and engineered by Debashish Paul.">
+  <meta property="og:description"
+    content="Explore production web applications, commercial SaaS platforms, and enterprise solutions architected and engineered by Debashish Paul.">
   <meta property="og:image" content="https://www.debashishpaul.in/assets/og-preview.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@debashishpaul24">
   <meta name="twitter:title" content="Curated Production Projects - Debashish Paul">
-  <meta name="twitter:description" content="Production web applications, commercial SaaS platforms, and enterprise solutions architected by Debashish Paul.">
+  <meta name="twitter:description"
+    content="Production web applications, commercial SaaS platforms, and enterprise solutions architected by Debashish Paul.">
   <meta name="twitter:image" content="https://www.debashishpaul.in/assets/og-preview.png">
 
   <!-- JSON-LD Structured Data: BreadcrumbList + CollectionPage -->
@@ -135,15 +140,21 @@
   <style>
     :root {
       --bg-dark: #07090e;
-      --card-bg: rgba(255, 255, 255, 0.03);
-      --card-border: rgba(255, 255, 255, 0.08);
+      --card-bg: rgba(16, 19, 28, 0.72);
+      --card-border: rgba(255, 255, 255, 0.09);
       --accent: #E5A93C;
       --blue: #38bdf8;
       --text: #ffffff;
       --text-muted: #94a3b8;
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       background: var(--bg-dark);
       color: var(--text);
@@ -152,14 +163,27 @@
       padding: 2.5rem 1.5rem 4rem;
       overflow-x: hidden;
     }
-    .container { max-width: 1180px; margin: 0 auto; }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
     .breadcrumb {
       font-size: 0.85rem;
       color: var(--text-muted);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
     }
-    .breadcrumb a { color: var(--blue); text-decoration: none; }
-    .breadcrumb a:hover { text-decoration: underline; }
+
+    .breadcrumb a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
     .badge-tag {
       display: inline-flex;
       align-items: center;
@@ -169,153 +193,337 @@
       background: rgba(56, 189, 248, 0.1);
       border: 1px solid rgba(56, 189, 248, 0.28);
       color: var(--blue);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      margin-bottom: 1rem;
-    }
-    h1 {
-      font-size: clamp(1.8rem, 4vw, 2.75rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
       margin-bottom: 0.9rem;
     }
+
+    h1 {
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      margin-bottom: 0.8rem;
+    }
+
     .lead-desc {
       color: var(--text-muted);
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       max-width: 760px;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2.25rem;
     }
+
+    /* Browser Chrome Preview Frame */
+    .card-browser-frame {
+      display: flex;
+      flex-direction: column;
+      background: #0b0e16;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      text-decoration: none;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .browser-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      padding: 0.3rem 0.55rem;
+      background: rgba(255, 255, 255, 0.035);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .browser-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .browser-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .browser-dots span:nth-child(1) {
+      background: #ff5f57;
+    }
+
+    .browser-dots span:nth-child(2) {
+      background: #febc2e;
+    }
+
+    .browser-dots span:nth-child(3) {
+      background: #28c840;
+    }
+
+    .browser-url {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-family: 'Space Grotesk', monospace;
+      font-size: 0.61rem;
+      color: #94a3b8;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 5px;
+      padding: 1px 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+    }
+
+    .browser-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.56rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      padding: 1px 5px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .browser-live-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 6px #10b981;
+    }
+
+    .browser-screen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 155px;
+      overflow: hidden;
+      background: #0d111a;
+    }
+
+    .flagship-preview-wrap .browser-screen {
+      aspect-ratio: 1200 / 740;
+      max-height: none;
+    }
+
+    .browser-screen img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Flagship Hero Card (DineFlow) */
     .flagship-card {
-      background: linear-gradient(135deg, rgba(229, 169, 60, 0.09), rgba(15, 23, 42, 0.75));
-      border: 1px solid rgba(229, 169, 60, 0.35);
-      border-radius: 20px;
-      padding: 2.25rem;
+      background: linear-gradient(135deg, rgba(229, 169, 60, 0.09), rgba(15, 23, 42, 0.78));
+      border: 1px solid rgba(229, 169, 60, 0.34);
+      border-radius: 22px;
+      padding: 1.85rem 2rem;
       margin-bottom: 2rem;
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
       gap: 2rem;
       align-items: center;
     }
+
     .flagship-label {
       display: inline-block;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #030712;
       background: var(--accent);
-      padding: 0.26rem 0.7rem;
+      padding: 0.26rem 0.72rem;
       border-radius: 999px;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.85rem;
     }
+
     .flagship-card h2 {
-      font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+      font-size: clamp(1.38rem, 2.3vw, 1.82rem);
       font-weight: 800;
-      margin-bottom: 0.75rem;
+      line-height: 1.22;
+      margin-bottom: 0.7rem;
       color: #fff;
     }
+
     .flagship-card p {
       color: #cbd5e1;
-      font-size: 0.95rem;
-      margin-bottom: 1.25rem;
+      font-size: 0.93rem;
+      margin-bottom: 1.1rem;
     }
+
     .metrics-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.9rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
     }
+
     .metric-box {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 1rem;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 0.7rem 0.75rem;
     }
+
     .metric-val {
-      font-size: 1.35rem;
-      font-weight: 800;
+      font-family: 'Space Grotesk', monospace;
+      font-size: 1.15rem;
+      font-weight: 700;
       color: var(--accent);
-      line-height: 1.2;
-      margin-bottom: 0.2rem;
+      line-height: 1.15;
+      margin-bottom: 0.15rem;
     }
+
     .metric-lbl {
-      font-size: 0.78rem;
+      font-size: 0.71rem;
+      line-height: 1.25;
       color: var(--text-muted);
     }
+
+    .flagship-preview-wrap {
+      border-radius: 14px;
+      border: 1px solid rgba(229, 169, 60, 0.35);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+
+    .flagship-preview-wrap:hover .browser-screen img {
+      transform: scale(1.025);
+    }
+
+    /* 4-Column Compact Desktop Showcase Grid */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
-      margin-bottom: 3rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.05rem;
+      margin-bottom: 2.5rem;
     }
-    .projects-grid > .project-card:last-child:nth-child(odd) {
-      grid-column: 1 / -1;
-    }
+
     .project-card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 16px;
-      padding: 1.85rem;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      transition: border-color 0.2s, transform 0.2s;
+      min-width: 0;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
     }
+
+    .project-card:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
     .project-card:hover {
-      border-color: rgba(56, 189, 248, 0.35);
-      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.48);
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
     }
+
+    .project-card:hover h2 {
+      color: var(--blue);
+    }
+
+    .project-card:hover .browser-screen img {
+      transform: scale(1.03);
+    }
+
+    .project-card-body {
+      padding: 0.7rem 0.82rem 0.8rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+    }
+
+    .project-card-body>.btn-row {
+      margin-top: auto;
+    }
+
     .project-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 0.9rem;
+      gap: 0.5rem;
+      margin-bottom: 0.32rem;
     }
+
     .sector-pill {
-      font-size: 0.72rem;
+      font-size: 0.6rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 0.24rem 0.6rem;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.05);
+      letter-spacing: 0.05em;
+      padding: 0.14rem 0.45rem;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.06);
       color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
+
     .project-card h2 {
-      font-size: 1.22rem;
+      font-size: 0.96rem;
       font-weight: 800;
+      line-height: 1.24;
       color: #fff;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.28rem;
     }
+
     .project-card p {
-      font-size: 0.9rem;
+      font-size: 0.77rem;
+      line-height: 1.38;
       color: var(--text-muted);
-      margin-bottom: 1.25rem;
+      margin-bottom: 0.55rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
+
     .chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 1.35rem;
+      gap: 0.24rem;
+      margin-top: auto;
+      margin-bottom: 0;
     }
+
     .chip {
-      font-size: 0.72rem;
+      font-size: 0.62rem;
       font-weight: 600;
-      padding: 0.22rem 0.58rem;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.04);
+      padding: 0.14rem 0.42rem;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.045);
       border: 1px solid rgba(255, 255, 255, 0.08);
       color: #94a3b8;
     }
+
     .btn-row {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 0.6rem;
     }
+
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -323,14 +531,19 @@
       background: var(--accent);
       color: #030712;
       font-weight: 800;
-      font-size: 0.86rem;
-      padding: 0.68rem 1.15rem;
+      font-size: 0.84rem;
+      padding: 0.65rem 1.1rem;
       border-radius: 10px;
       text-decoration: none;
       white-space: nowrap;
       transition: transform 0.2s, background 0.2s;
     }
-    .btn-primary:hover { transform: translateY(-1px); background: #f3b84d; }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      background: #f3b84d;
+    }
+
     .btn-secondary {
       display: inline-flex;
       align-items: center;
@@ -339,14 +552,18 @@
       border: 1px solid rgba(56, 189, 248, 0.32);
       color: #e0f2fe;
       font-weight: 700;
-      font-size: 0.84rem;
-      padding: 0.62rem 1rem;
-      border-radius: 10px;
+      font-size: 0.75rem;
+      padding: 0.4rem 0.78rem;
+      border-radius: 8px;
       text-decoration: none;
       white-space: nowrap;
       transition: background 0.2s;
     }
-    .btn-secondary:hover { background: rgba(56, 189, 248, 0.22); }
+
+    .btn-secondary:hover {
+      background: rgba(56, 189, 248, 0.22);
+    }
+
     .cta-banner {
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(229, 169, 60, 0.06));
       border: 1px solid rgba(56, 189, 248, 0.25);
@@ -354,27 +571,95 @@
       padding: 2.25rem 1.75rem;
       text-align: center;
     }
-    .cta-banner h2 { font-size: 1.5rem; margin-bottom: 0.6rem; }
-    .cta-banner p { color: var(--text-muted); margin-bottom: 1.4rem; max-width: 600px; margin-left: auto; margin-right: auto; }
-    @media (max-width: 900px) {
-      .flagship-card { grid-template-columns: 1fr; padding: 1.75rem; }
-      .projects-grid { grid-template-columns: 1fr; }
+
+    .cta-banner h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.6rem;
     }
+
+    .cta-banner p {
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @media (max-width: 1180px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.2rem;
+      }
+
+      .project-card-body {
+        padding: 0.88rem 0.96rem 0.96rem;
+      }
+
+      .project-card h2 {
+        font-size: 1.04rem;
+      }
+
+      .project-card p {
+        font-size: 0.82rem;
+        -webkit-line-clamp: 2;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .flagship-card {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 1.65rem;
+        gap: 1.5rem;
+      }
+    }
+
     @media (max-width: 640px) {
-      body { padding: 1.5rem 1rem 3rem; }
-      .project-card { padding: 1.4rem 1.2rem; }
-      .metrics-grid { grid-template-columns: 1fr 1fr; }
+      body {
+        padding: 1.5rem 1rem 3rem;
+      }
+
+      .flagship-card {
+        padding: 1.25rem;
+      }
+
+      .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .projects-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.1rem;
+      }
+
+      .project-card-body {
+        padding: 0.85rem 0.92rem 0.95rem;
+      }
     }
-    @media (max-width: 400px) {
-      .metrics-grid { grid-template-columns: 1fr; }
-      .btn-row .btn-primary, .btn-row .btn-secondary { width: 100%; }
+
+    @media (max-width: 420px) {
+      .badge-tag {
+        font-size: 0.67rem;
+        padding: 0.28rem 0.7rem;
+      }
+
+      .btn-row .btn-primary,
+      .btn-row .btn-secondary {
+        width: 100%;
+      }
+
+      .browser-url {
+        font-size: 0.64rem;
+      }
     }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="/subpage-chrome.css?v=5">
 </head>
+
 <body>
   <header class="sp-header" id="sp-header">
     <div class="sp-header-inner">
@@ -389,9 +674,12 @@
       <div class="sp-header-actions">
         <a href="/contact" class="sp-header-cta">
           <span>Start a Project</span>
-          <svg class="sp-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg>
+          <svg class="sp-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M7 17L17 7M17 7H7M17 7V17" />
+          </svg>
         </a>
-        <button type="button" class="sp-menu-toggle" id="sp-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="sp-mobile-drawer">
+        <button type="button" class="sp-menu-toggle" id="sp-menu-toggle" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="sp-mobile-drawer">
           <span class="sp-hamburger-bar bar-1"></span>
           <span class="sp-hamburger-bar bar-2"></span>
           <span class="sp-hamburger-bar bar-3"></span>
@@ -411,19 +699,40 @@
     </div>
 
     <h1>Curated Production Projects &amp; Commercial SaaS</h1>
-    <p class="lead-desc">End-to-end commercial SaaS infrastructure, real-time web applications, and high-converting industry web platforms architected for measurable ROI.</p>
+    <p class="lead-desc">End-to-end commercial SaaS infrastructure, real-time web applications, and high-converting
+      industry web platforms architected for measurable ROI.</p>
 
     <!-- Flagship Showcase: DineFlow -->
     <section class="flagship-card" aria-label="Flagship SaaS Product">
       <div>
         <span class="flagship-label">Flagship Commercial SaaS</span>
         <h2>DineFlow - Zero-Commission QR Restaurant Ordering &amp; Kitchen KDS</h2>
-        <p>Multi-tenant restaurant operating system replacing commission-heavy aggregators with instant QR table ordering, sub-50ms WebSocket Kitchen Display Kanban, 80mm ESC/POS thermal KOT printing, and direct UPI payments.</p>
+        <p>Multi-tenant restaurant operating system replacing commission-heavy aggregators with instant QR table
+          ordering, sub-50ms WebSocket Kitchen Display Kanban, 80mm ESC/POS thermal KOT printing, and direct UPI
+          payments.</p>
         <div class="chips">
           <span class="chip">Multi-Tenant PostgreSQL</span>
           <span class="chip">WebSocket Sync (&lt;50ms)</span>
           <span class="chip">80mm ESC/POS KOT</span>
           <span class="chip">Dynamic UPI &amp; GST Billing</span>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="metric-val">0%</div>
+            <div class="metric-lbl">Commission</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">&lt;50ms</div>
+            <div class="metric-lbl">KDS Sync</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">&#8377;0</div>
+            <div class="metric-lbl">Free Core Plan</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">80mm</div>
+            <div class="metric-lbl">Thermal KOT</div>
+          </div>
         </div>
         <div class="btn-row">
           <a href="../dineflow/" class="btn-primary">Explore DineFlow SaaS &rarr;</a>
@@ -431,165 +740,238 @@
           <a href="../dineflow/pitch-deck.html" class="btn-secondary">Investor Pitch Deck</a>
         </div>
       </div>
-      <div class="metrics-grid">
-        <div class="metric-box">
-          <div class="metric-val">0%</div>
-          <div class="metric-lbl">Order Commission</div>
-        </div>
-        <div class="metric-box">
-          <div class="metric-val">&lt;50ms</div>
-          <div class="metric-lbl">Kitchen KDS Sync</div>
-        </div>
-        <div class="metric-box">
-          <div class="metric-val">&#8377;0</div>
-          <div class="metric-lbl">Forever-Free Core QR Plan</div>
-        </div>
-        <div class="metric-box">
-          <div class="metric-val">80mm</div>
-          <div class="metric-lbl">Direct Thermal KOT Print</div>
-        </div>
+      <div class="flagship-preview-wrap">
+        <a href="../dineflow/demo.html" class="card-browser-frame" style="border-bottom: 0;"
+          aria-label="Open DineFlow Interactive Dual-Device Sandbox">
+          <div class="browser-chrome">
+            <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="browser-url">debashishpaul.in/dineflow/?view=demo</span>
+            <span class="browser-live-pill"><span class="browser-live-dot"></span> Live UI</span>
+          </div>
+          <div class="browser-screen">
+            <img src="/assets/dineflow-product-preview.jpg" width="1200" height="740"
+              alt="DineFlow Dual-Device Operations Sandbox showing Mobile QR Ordering and Live Kitchen Display KDS"
+              fetchpriority="high" decoding="async">
+          </div>
+        </a>
       </div>
     </section>
 
     <!-- Client Vertical Projects -->
     <div class="projects-grid">
-      <article class="project-card">
-        <div>
+      <a href="../nexus-engineering/" class="project-card"
+        aria-label="Open NEXUS Engineering &amp; Advisory Live Website">
+        <div class="card-browser-frame">
+          <div class="browser-chrome">
+            <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="browser-url">debashishpaul.in/nexus-engineering/</span>
+            <span class="browser-live-pill"><span class="browser-live-dot"></span> Live Demo</span>
+          </div>
+          <div class="browser-screen">
+            <img src="/assets/nexus-showcase.jpg?v=2" width="1200" height="740"
+              alt="NEXUS Engineering &amp; Advisory Services Website Preview" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="project-card-body">
           <div class="project-meta">
             <span class="sector-pill">Engineering &amp; Architecture</span>
           </div>
           <h2>NEXUS Engineering &amp; Advisory</h2>
-          <p>High-authority architectural and interior engineering advisory platform engineered with structured service matrices, executive credibility flows, and lead qualification.</p>
+          <p>High-authority architectural and interior engineering advisory platform engineered with structured service
+            matrices, executive credibility flows, and lead qualification.</p>
           <div class="chips">
             <span class="chip">B2B Advisory UX</span>
             <span class="chip">Performance Optimized</span>
             <span class="chip">Schema.org</span>
           </div>
         </div>
-        <div class="btn-row">
-          <a href="../nexus-engineering/" class="btn-secondary">View Live Demo &#8599;</a>
-        </div>
-      </article>
+      </a>
 
-      <article class="project-card">
-        <div>
+      <a href="../sterling-vance/" class="project-card"
+        aria-label="Open Sterling &amp; Vance LLP Live Website">
+        <div class="card-browser-frame">
+          <div class="browser-chrome">
+            <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="browser-url">debashishpaul.in/sterling-vance/</span>
+            <span class="browser-live-pill"><span class="browser-live-dot"></span> Live Demo</span>
+          </div>
+          <div class="browser-screen">
+            <img src="/assets/sterling-vance-showcase.jpg?v=2" width="1200" height="740"
+              alt="Sterling &amp; Vance LLP Law Firm Website Preview" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="project-card-body">
           <div class="project-meta">
             <span class="sector-pill">Legal &amp; Corporate Advisory</span>
           </div>
           <h2>Sterling &amp; Vance LLP</h2>
-          <p>Enterprise corporate litigation and legal advisory web presence built around discreet practice portals, partner profiles, and direct retainer consultation scheduling.</p>
+          <p>Enterprise corporate litigation and legal advisory web presence built around discreet practice portals,
+            partner profiles, and direct retainer consultation scheduling.</p>
           <div class="chips">
             <span class="chip">Corporate Authority UI</span>
             <span class="chip">Retainer Funnel</span>
             <span class="chip">SEO Architecture</span>
           </div>
         </div>
-        <div class="btn-row">
-          <a href="../sterling-vance/" class="btn-secondary">View Live Demo &#8599;</a>
-        </div>
-      </article>
+      </a>
 
-      <article class="project-card">
-        <div>
+      <a href="../leaf-and-life/" class="project-card"
+        aria-label="Open Leaf &amp; Life Café &amp; Bistro Live Website">
+        <div class="card-browser-frame">
+          <div class="browser-chrome">
+            <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="browser-url">debashishpaul.in/leaf-and-life/</span>
+            <span class="browser-live-pill"><span class="browser-live-dot"></span> Live Demo</span>
+          </div>
+          <div class="browser-screen">
+            <img src="/assets/leaf-and-life-showcase.jpg" width="1200" height="740"
+              alt="Leaf &amp; Life Café &amp; Bistro Website Preview" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="project-card-body">
           <div class="project-meta">
             <span class="sector-pill">Botanical Hospitality</span>
           </div>
           <h2>Leaf &amp; Life Caf&eacute; &amp; Bistro</h2>
-          <p>Editorial botanical restaurant portal featuring curated seasonal menus, table booking capture, and mobile-first customer flows.</p>
+          <p>Editorial botanical restaurant portal featuring curated seasonal menus, table booking capture, and
+            mobile-first customer flows.</p>
           <div class="chips">
             <span class="chip">Hospitality UX</span>
             <span class="chip">Table Booking Flow</span>
             <span class="chip">Mobile-First</span>
           </div>
         </div>
-        <div class="btn-row">
-          <a href="../leaf-and-life/" class="btn-secondary">View Live Demo &#8599;</a>
-        </div>
-      </article>
+      </a>
 
-      <article class="project-card">
-        <div>
+      <a href="../across-the-street/" class="project-card"
+        aria-label="Open Across The Street Live Website">
+        <div class="card-browser-frame">
+          <div class="browser-chrome">
+            <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="browser-url">debashishpaul.in/across-the-street/</span>
+            <span class="browser-live-pill"><span class="browser-live-dot"></span> Live Demo</span>
+          </div>
+          <div class="browser-screen">
+            <img src="/assets/across-the-street-showcase.jpg" width="1200" height="740"
+              alt="Across The Street European Dining Website Preview" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="project-card-body">
           <div class="project-meta">
             <span class="sector-pill">Fine Dining &amp; Bistro</span>
           </div>
           <h2>Across The Street</h2>
-          <p>European cottage dining web experience combining artisanal visual storytelling, menu presentation, and frictionless reservation discovery.</p>
+          <p>European cottage dining web experience combining artisanal visual storytelling, menu presentation, and
+            frictionless reservation discovery.</p>
           <div class="chips">
             <span class="chip">Editorial Motion</span>
             <span class="chip">Menu Showcase</span>
             <span class="chip">Fast LCP</span>
           </div>
         </div>
-        <div class="btn-row">
-          <a href="../across-the-street/" class="btn-secondary">View Live Demo &#8599;</a>
-        </div>
-      </article>
+      </a>
 
-      <article class="project-card">
-        <div>
+      <a href="../roberts-legal/" class="project-card"
+        aria-label="Open Roberts Legal LLP Live Website">
+        <div class="card-browser-frame">
+          <div class="browser-chrome">
+            <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="browser-url">debashishpaul.in/roberts-legal/</span>
+            <span class="browser-live-pill"><span class="browser-live-dot"></span> Live Demo</span>
+          </div>
+          <div class="browser-screen">
+            <img src="/assets/roberts-legal-showcase.jpg" width="1200" height="740"
+              alt="Roberts Legal LLP Cross-Border Law Website Preview" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="project-card-body">
           <div class="project-meta">
             <span class="sector-pill">International Law &amp; Cross-Border Practice</span>
           </div>
           <h2>Roberts Legal LLP</h2>
-          <p>Editorial corporate law and multi-corridor dispute resolution showcase finished in Deep British Racing Forest, Bone Chalk, and Oxblood Claret — featuring practice-mandate routing, corridor partner filtering, statutory briefing modals, and confidential docket submission.</p>
+          <p>Editorial corporate law and multi-corridor dispute resolution showcase finished in Deep British Racing
+            Forest, Bone Chalk, and Oxblood Claret &mdash; featuring practice-mandate routing, corridor partner filtering,
+            statutory briefing modals, and confidential docket submission.</p>
           <div class="chips">
             <span class="chip">Editorial Law Design</span>
             <span class="chip">Corridor Filtering</span>
             <span class="chip">LegalService Schema</span>
           </div>
         </div>
-        <div class="btn-row">
-          <a href="../roberts-legal/" class="btn-secondary">View Live Demo &#8599;</a>
-        </div>
-      </article>
+      </a>
 
-      <article class="project-card">
-        <div>
+      <a href="../varnam-digital/" class="project-card"
+        aria-label="Open Varnam Digital Pvt. Ltd. Live Website">
+        <div class="card-browser-frame">
+          <div class="browser-chrome">
+            <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="browser-url">debashishpaul.in/varnam-digital/</span>
+            <span class="browser-live-pill"><span class="browser-live-dot"></span> Live Demo</span>
+          </div>
+          <div class="browser-screen">
+            <img src="/assets/varnam-digital-showcase.jpg" width="1200" height="740"
+              alt="Varnam Digital Indian Marketing Agency Website Preview" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="project-card-body">
           <div class="project-meta">
             <span class="sector-pill">Indian Marketing &amp; Growth Agency</span>
           </div>
           <h2>Varnam Digital Pvt. Ltd.</h2>
-          <p>Full-funnel Indian brand strategy, performance media, vernacular creator commerce &amp; CRO agency portal finished in Marigold Gold, Coral Flamingo, and Peacock Teal &mdash; featuring live ROAS telemetry, filterable vertical case studies, 90-day sprint blueprints, and ₹ INR / $ USD retainer tiers.</p>
+          <p>Full-funnel Indian brand strategy, performance media, vernacular creator commerce &amp; CRO agency portal
+            finished in Marigold Gold, Coral Flamingo, and Peacock Teal &mdash; featuring live ROAS telemetry,
+            filterable vertical case studies, 90-day sprint blueprints, and &#8377; INR / $ USD retainer tiers.</p>
           <div class="chips">
             <span class="chip">Indian Agency UI</span>
             <span class="chip">Case Study Modal</span>
             <span class="chip">INR / USD Switcher</span>
           </div>
         </div>
-        <div class="btn-row">
-          <a href="../varnam-digital/" class="btn-secondary">View Live Demo &#8599;</a>
-        </div>
-      </article>
+      </a>
 
-      <article class="project-card">
-        <div>
+      <a href="../meridian-finance/" class="project-card"
+        aria-label="Open Meridian Finance &amp; Wealth Partners Live Website">
+        <div class="card-browser-frame">
+          <div class="browser-chrome">
+            <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="browser-url">debashishpaul.in/meridian-finance/</span>
+            <span class="browser-live-pill"><span class="browser-live-dot"></span> Live Demo</span>
+          </div>
+          <div class="browser-screen">
+            <img src="/assets/meridian-finance-showcase.jpg" width="1200" height="740"
+              alt="Meridian Finance &amp; Wealth Partners Institutional Advisory Website Preview" loading="lazy"
+              decoding="async">
+          </div>
+        </div>
+        <div class="project-card-body">
           <div class="project-meta">
             <span class="sector-pill">Institutional Finance &amp; Wealth</span>
           </div>
           <h2>Meridian Finance &amp; Wealth Partners</h2>
-          <p>Swiss-inspired wealth management &amp; corporate treasury platform featuring interactive sovereign yield telemetry curves, live capital compounding projector, multi-currency $ USD / &#8377; INR fee retainers, and confidential partner intake.</p>
+          <p>Swiss-inspired wealth management &amp; corporate treasury platform featuring interactive sovereign yield
+            telemetry curves, live capital compounding projector, multi-currency $ USD / &#8377; INR fee retainers, and
+            confidential partner intake.</p>
           <div class="chips">
             <span class="chip">Wealth Telemetry</span>
             <span class="chip">Compound Projector</span>
             <span class="chip">USD / INR Mandates</span>
           </div>
         </div>
-        <div class="btn-row">
-          <a href="../meridian-finance/" class="btn-secondary">View Live Demo &#8599;</a>
-        </div>
-      </article>
+      </a>
     </div>
 
     <div class="cta-banner">
       <h2>Have a Custom Web App or SaaS Product in Mind?</h2>
-      <p>From interactive high-converting company websites to full-stack multi-tenant platforms built to scale from day one.</p>
+      <p>From interactive high-converting company websites to full-stack multi-tenant platforms built to scale from day
+        one.</p>
       <div class="btn-row" style="justify-content:center;">
         <a href="../contact" class="btn-primary">Start a Project Discussion &rarr;</a>
         <a href="../services" class="btn-secondary">View Pricing Tiers &amp; Services</a>
       </div>
     </div>
   </div>
-  <script src="/cookie-consent.js?v=1" defer></script>
+  <script src="/cookie-consent.js?v=2" defer></script>
   <script src="/subpage-chrome.js?v=7" defer></script>
 </body>
+
 </html>

@@ -812,6 +812,7 @@
   }
 
   function scheduleBannerIfUnset() {
+    if (window.self !== window.top) return;
     if (readStoredConsent()) return;
 
     var loader = document.getElementById('loader');

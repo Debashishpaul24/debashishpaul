@@ -6,24 +6,24 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-RQEHBYXQBG"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    (function(){
-      var s=null;
-      try{
-        var m=document.cookie.match(/(?:^|;\s*)dp_cookie_consent=([^;]+)/);
-        s=m?JSON.parse(decodeURIComponent(m[1])):JSON.parse(localStorage.getItem('dp_cookie_consent')||'null');
-      }catch(e){}
-      gtag('consent','default',{
-        analytics_storage: s&&s.analytics?'granted':'denied',
-        functionality_storage: !s||s.preferences!==false?'granted':'denied',
-        personalization_storage: !s||s.preferences!==false?'granted':'denied',
+    function gtag() { dataLayer.push(arguments); }
+    (function () {
+      var s = null;
+      try {
+        var m = document.cookie.match(/(?:^|;\s*)dp_cookie_consent=([^;]+)/);
+        s = m ? JSON.parse(decodeURIComponent(m[1])) : JSON.parse(localStorage.getItem('dp_cookie_consent') || 'null');
+      } catch (e) { }
+      gtag('consent', 'default', {
+        analytics_storage: s && s.analytics ? 'granted' : 'denied',
+        functionality_storage: !s || s.preferences !== false ? 'granted' : 'denied',
+        personalization_storage: !s || s.preferences !== false ? 'granted' : 'denied',
         security_storage: 'granted',
         ad_storage: 'denied',
         ad_user_data: 'denied',
         ad_personalization: 'denied',
         wait_for_update: 500
       });
-      window.__dpConsentDefaultPushed=true;
+      window.__dpConsentDefaultPushed = true;
     })();
     gtag('js', new Date());
 
@@ -694,12 +694,22 @@
   </noscript>
 
   <!-- Calendly Popup Widget Stylesheet (Non-Render-Blocking) -->
-  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet"></noscript>
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" media="print"
+    onload="this.media='all'">
+  <noscript>
+    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+  </noscript>
 
   <link rel="alternate" type="text/plain" title="LLM Context Summary" href="/llms.txt">
-  <link rel="stylesheet" href="style.css?v=111">
-  <noscript><style>#loader, #canvas-container { display: none !important; }</style></noscript>
+  <link rel="stylesheet" href="style.css?v=114">
+  <noscript>
+    <style>
+      #loader,
+      #canvas-container {
+        display: none !important;
+      }
+    </style>
+  </noscript>
 </head>
 
 <body>
@@ -743,7 +753,8 @@
           </svg>
         </a>
 
-        <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+        <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="mobile-nav-drawer">
           <span class="hamburger-bar bar-1"></span>
           <span class="hamburger-bar bar-2"></span>
           <span class="hamburger-bar bar-3"></span>
@@ -752,13 +763,15 @@
     </header>
 
     <!-- Mobile Slide-out Navigation Drawer (< 768px) -->
-    <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Navigation Menu">
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true" role="dialog" aria-modal="true"
+      aria-label="Navigation Menu">
       <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
       <div class="mobile-nav-panel">
         <div class="mobile-nav-header">
           <a href="/" class="logo mobile-nav-logo" aria-label="Debashish Paul Homepage">DEBASHISH</a>
           <button type="button" class="mobile-nav-close" id="mobile-nav-close" aria-label="Close navigation menu">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round">
               <line x1="18" y1="6" x2="6" y2="18"></line>
               <line x1="6" y1="6" x2="18" y2="18"></line>
             </svg>
@@ -770,27 +783,37 @@
             <a href="/about" class="mobile-nav-link" data-section="about">
               <span class="mobile-nav-num">01</span>
               <span class="mobile-nav-text">About</span>
-              <svg class="mobile-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+              <svg class="mobile-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
             </a>
             <a href="/projects" class="mobile-nav-link" data-section="projects">
               <span class="mobile-nav-num">02</span>
               <span class="mobile-nav-text">Projects</span>
-              <svg class="mobile-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+              <svg class="mobile-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
             </a>
             <a href="/services" class="mobile-nav-link" data-section="services">
               <span class="mobile-nav-num">03</span>
               <span class="mobile-nav-text">Services</span>
-              <svg class="mobile-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+              <svg class="mobile-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
             </a>
             <a href="/testimonials" class="mobile-nav-link" data-section="testimonials">
               <span class="mobile-nav-num">04</span>
               <span class="mobile-nav-text">Testimonials</span>
-              <svg class="mobile-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+              <svg class="mobile-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
             </a>
             <a href="/contact" class="mobile-nav-link" data-section="contact">
               <span class="mobile-nav-num">05</span>
               <span class="mobile-nav-text">Contact</span>
-              <svg class="mobile-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+              <svg class="mobile-nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
             </a>
           </nav>
 
@@ -808,7 +831,8 @@
             <div class="mobile-nav-socials">
               <!-- WhatsApp -->
               <a href="https://wa.me/919905608257" target="_blank" rel="noopener noreferrer"
-                class="mobile-social-icon-btn whatsapp" aria-label="Chat on WhatsApp" title="WhatsApp (+91 99056 08257)">
+                class="mobile-social-icon-btn whatsapp" aria-label="Chat on WhatsApp"
+                title="WhatsApp (+91 99056 08257)">
                 <svg viewBox="0 0 24 24" fill="currentColor">
                   <path
                     d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.64c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.25-1.49-1.4-1.74-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.45 1.03 2.62.13.17 1.78 2.72 4.31 3.81.6.26 1.07.42 1.44.54.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.29z" />
@@ -816,9 +840,10 @@
               </a>
 
               <!-- Email -->
-              <a href="mailto:pauldebashish115@gmail.com" class="mobile-social-icon-btn email"
-                aria-label="Send Email" title="Email (pauldebashish115@gmail.com)">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <a href="mailto:pauldebashish115@gmail.com" class="mobile-social-icon-btn email" aria-label="Send Email"
+                title="Email (pauldebashish115@gmail.com)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
                   <rect width="20" height="16" x="2" y="4" rx="2" />
                   <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                 </svg>
@@ -886,14 +911,14 @@
         <div class="hero-social-card glass-card">
           <div class="card-header-row">
             <div class="avatar-stack">
-              <img src="assets/avatar1.jpg" alt="Client Endorsement - Solutions Architecture Partner" class="avatar" width="34" height="34"
-                loading="eager" decoding="async">
-              <img src="assets/avatar2.jpg" alt="Client Endorsement - Creative Agency Founder" class="avatar" width="34" height="34"
-                loading="eager" decoding="async">
-              <img src="assets/avatar3.jpg" alt="Client Endorsement - Enterprise Engineering VP" class="avatar" width="34" height="34"
-                loading="eager" decoding="async">
-              <img src="assets/avatar4.jpg" alt="Client Endorsement - Global Business Founder" class="avatar" width="34" height="34"
-                loading="eager" decoding="async">
+              <img src="assets/avatar1.jpg" alt="Client Endorsement - Solutions Architecture Partner" class="avatar"
+                width="34" height="34" loading="eager" decoding="async">
+              <img src="assets/avatar2.jpg" alt="Client Endorsement - Creative Agency Founder" class="avatar" width="34"
+                height="34" loading="eager" decoding="async">
+              <img src="assets/avatar3.jpg" alt="Client Endorsement - Enterprise Engineering VP" class="avatar"
+                width="34" height="34" loading="eager" decoding="async">
+              <img src="assets/avatar4.jpg" alt="Client Endorsement - Global Business Founder" class="avatar" width="34"
+                height="34" loading="eager" decoding="async">
               <a href="/testimonials" class="avatar-badge" title="Read Client Testimonials"
                 aria-label="Read Client Testimonials">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -1072,7 +1097,8 @@
       <section class="brands-section" aria-label="Practice Areas and Capabilities">
         <div class="section-container">
           <nav class="brands-row" aria-label="Specialty Quick Links">
-            <a href="/dineflow/" class="brand-item brand-flagship"><span class="brand-bolt" aria-hidden="true">&#9889;</span> DineFlow SaaS</a>
+            <a href="/dineflow/" class="brand-item brand-flagship"><span class="brand-bolt"
+                aria-hidden="true">&#9889;</span> DineFlow SaaS</a>
             <a href="#bespoke-platforms" class="brand-item">Website Development</a>
             <a href="/servicenow-consultant" class="brand-item">ServiceNow</a>
             <a href="/projects" class="brand-item">Full-Stack MVPs</a>
@@ -1084,1290 +1110,1408 @@
 
       <!-- Selected Projects Section (Work Catalog with Industry Filtering) -->
       <section class="projects-section" id="projects">
-            <div class="section-container">
-              <!-- Section Header & Catalog Filter Tabs -->
-              <div class="projects-header">
-                <div class="badge-tag">
-                  <span class="badge-dot"></span> Signature SaaS &amp; Client Showcase
-                </div>
-                <h2 class="section-title">Architected for Scale, Engineered to Convert</h2>
-                <p class="projects-lead-desc">
-                  Explore my signature full-stack hospitality SaaS operating system featuring real-time bi-directional operations, followed by bespoke client systems across high-value verticals.
-                </p>
-              </div>
-
-              <!-- CROWNED SIGNATURE FLAGSHIP SAAS SHOWCASE -->
-              <div class="signature-flagship-wrapper">
-                <div class="signature-flagship-card glass-card">
-                  <!-- Top Crown Ribbon Strip -->
-                  <div class="flagship-top-strip">
-                    <div class="flagship-badge-group">
-                      <span class="flagship-crown-pill">
-                        <svg class="crown-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                          <polyline points="2 17 12 22 22 17"></polyline>
-                          <polyline points="2 12 12 17 22 12"></polyline>
-                        </svg>
-                        <span>SIGNATURE SAAS PLATFORM</span>
-                      </span>
-                      <span class="flagship-status-pill">
-                        <span class="pulse-green-dot"></span> LIVE DEMO READY
-                      </span>
-                    </div>
-                    <div class="flagship-stack-pills">
-                      <span class="tech-pill">⚡ &lt;50ms Real-Time Sync</span>
-                      <span class="tech-pill">📱 0 App Installs</span>
-                      <span class="tech-pill">💸 0% Aggregator Cut</span>
-                    </div>
-                  </div>
-
-                  <!-- 1-Line Plain-English Interactive Helper Banner -->
-                  <div class="flagship-helper-banner">
-                    <span class="helper-bulb">💡</span>
-                    <span class="helper-text">
-                      <strong>Interactive Sandbox:</strong> Experience live QR ordering on mobile and watch orders dispatch to the kitchen display in real time.
-                    </span>
-                  </div>
-
-                  <!-- Main 2-Column Showcase Body -->
-                  <div class="flagship-body-grid">
-                    <!-- Left Column: Visual Media & Live Interactive Sandbox Preview -->
-                    <div class="flagship-media-col">
-                      <div class="flagship-media-frame has-video-preview">
-                        <div class="flagship-preview-watermark">Full-Stack SaaS</div>
-                        <div class="flagship-live-tag">
-                          <span class="live-pulse-dot"></span> Live Dual-Device Sandbox
-                        </div>
-                        
-                        <img src="assets/dineflow-showcase.jpg?v=2" alt="DineFlow QR Restaurant Platform Showcase" class="flagship-img" width="700" height="420" fetchpriority="high">
-                        <img data-src="assets/dineflow-demo.webp" alt="DineFlow Live Operations Demo" class="flagship-video-preview" width="700" height="420" loading="lazy">
-                        
-                        <!-- Overlay Launch Banner -->
-                        <div class="flagship-media-overlay">
-                          <a href="dineflow/demo.html?view=demo" target="_blank" rel="noopener" class="btn-flagship-sandbox-launch" title="Launch Dual-Device Operations Sandbox (Customer Mobile & Kitchen KDS)">
-                            <span class="launch-icon">⚡</span>
-                            <div class="launch-text">
-                              <strong>Launch Dual-Device Sandbox</strong>
-                              <small>See Customer Phone &amp; Kitchen Screen Live Side-by-Side</small>
-                            </div>
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-                          </a>
-                        </div>
-                      </div>
-
-                      <!-- 3-Step Live Restaurant Loop -->
-                      <div class="flagship-flow-steps">
-                        <div class="flow-step">
-                          <span class="flow-step-icon">📱</span>
-                          <div class="flow-step-text">
-                            <strong>1. Guest Scans QR</strong>
-                            <span>Browse &amp; order on phone</span>
-                          </div>
-                        </div>
-                        <div class="flow-arrow" aria-hidden="true">→</div>
-                        <div class="flow-step">
-                          <span class="flow-step-icon">👨‍🍳</span>
-                          <div class="flow-step-text">
-                            <strong>2. Kitchen Rings</strong>
-                            <span>KDS updates in &lt;50ms</span>
-                          </div>
-                        </div>
-                        <div class="flow-arrow" aria-hidden="true">→</div>
-                        <div class="flow-step">
-                          <span class="flow-step-icon">💳</span>
-                          <div class="flow-step-text">
-                            <strong>3. Direct UPI</strong>
-                            <span>100% money in bank</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <!-- Quick Test Ports -->
-                      <div class="flagship-role-links">
-                        <span class="role-links-label">Quick Test Ports:</span>
-                        <div class="role-pills-wrap">
-                        <a href="dineflow/?r=the-urban-plate&t=T12" target="_blank" rel="noopener" class="role-pill" title="Table T12 Guest Ordering Experience">📱 Guest Menu ↗</a>
-                        <a href="dineflow/?view=admin" target="_blank" rel="noopener" class="role-pill" title="Kitchen Display System">👨‍🍳 Kitchen KDS ↗</a>
-                        <a href="dineflow/?view=super-admin" target="_blank" rel="noopener" class="role-pill" title="Multi-Outlet Franchise Super Admin HQ">📊 Owner HQ ↗</a>
-                        <a href="dineflow/?section=faq" target="_blank" rel="noopener" class="role-pill" title="Frequently Asked Questions & Operator Guide">❓ Operator FAQ ↗</a>
-                      </div>
-                      </div>
-                    </div>
-
-                    <!-- Right Column: Architecture & Business Value Engine -->
-                    <div class="flagship-info-col">
-                      <div class="flagship-header">
-                        <div class="flagship-sub-badge">Hospitality SaaS Operating System</div>
-                        <h3 class="flagship-title">DineFlow - QR-Based Digital Dining &amp; Real-Time Kitchen OS</h3>
-                        <p class="flagship-tagline">
-                          Accelerates table turns by 22 mins, eliminates handwritten order mistakes, and keeps 100% of dine-in revenue free from 25% third-party aggregator commissions.
-                        </p>
-                      </div>
-
-                      <!-- 4 Core Commercial & Architectural Pillars -->
-                      <div class="flagship-pillars-grid">
-                        <div class="flagship-pillar-item">
-                          <div class="pillar-icon">⏱️</div>
-                          <div class="pillar-content">
-                            <strong>22-Min Faster Turns</strong>
-                            <p>Instant table-side QR ordering turns dining tables 31% faster during peak rush.</p>
-                          </div>
-                        </div>
-                        <div class="flagship-pillar-item">
-                          <div class="pillar-icon">🎯</div>
-                          <div class="pillar-content">
-                            <strong>Zero Kitchen Errors</strong>
-                            <p>Customer spice levels &amp; allergy notes dispatch straight to the chef's KDS ticket.</p>
-                          </div>
-                        </div>
-                        <div class="flagship-pillar-item">
-                          <div class="pillar-icon">💸</div>
-                          <div class="pillar-content">
-                            <strong>₹0 Aggregator Cuts</strong>
-                            <p>Direct table-side UPI settlement sends revenue straight to the owner's bank account.</p>
-                          </div>
-                        </div>
-                        <div class="flagship-pillar-item">
-                          <div class="pillar-icon">📈</div>
-                          <div class="pillar-content">
-                            <strong>+23% Ticket Size</strong>
-                            <p>High-resolution dish photography &amp; smart pairing prompts boost average guest spend.</p>
-                          </div>
-                        </div>
-                      </div>
-
-                      <!-- Performance & Hardware Metric Callouts -->
-                      <div class="flagship-metrics-strip">
-                        <div class="metric-chip">
-                          <span class="chip-num">0</span>
-                          <span class="chip-label">App Installs</span>
-                        </div>
-                        <div class="metric-chip">
-                          <span class="chip-num">&lt;50ms</span>
-                          <span class="chip-label">Sync Latency</span>
-                        </div>
-                        <div class="metric-chip">
-                          <span class="chip-num">+31%</span>
-                          <span class="chip-label">Table Velocity</span>
-                        </div>
-                        <div class="metric-chip">
-                          <span class="chip-num">100%</span>
-                          <span class="chip-label">Retained Margin</span>
-                        </div>
-                      </div>
-
-                      <!-- High-Impact Action Hub CTAs -->
-                      <div class="flagship-cta-cluster">
-                        <a href="dineflow/" target="_blank" rel="noopener" class="btn-flagship-primary" title="Explore Full DineFlow SaaS Architecture &amp; Live Hub">
-                          <span>🚀 Explore Live Platform Hub</span>
-                          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-                        </a>
-                        <a href="dineflow/?section=roi-calculator" target="_blank" rel="noopener" class="btn-flagship-secondary" title="Simulate Restaurant Revenue & Labor Savings">
-                          <span>📊 ROI Calculator &amp; Free Pilot</span>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Sub-Catalog Divider: Client Engagements & Vertical Systems -->
-              <div class="catalog-divider-bar" id="bespoke-platforms">
-                <div class="catalog-divider-header">
-                  <span class="catalog-mini-label">CLIENT ENGAGEMENTS &amp; VERTICAL SYSTEMS</span>
-                  <h3 class="catalog-heading">Bespoke Client Platforms</h3>
-                  <p class="catalog-sub">Filter by industry domain to explore turnkey client platforms, conversion funnels, and enterprise architectures.</p>
-                </div>
-
-                <!-- Industry Domain Filter Pills -->
-                <div class="catalog-filter-wrapper">
-                  <div class="catalog-filter-bar" role="tablist" aria-label="Filter Projects by Domain">
-                    <button type="button" class="catalog-tab-btn active" data-filter="all" role="tab"
-                      aria-selected="true">
-                      <svg class="tab-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-                        <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-                        <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
-                        <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-                      </svg>
-                      <span class="tab-label">All Works</span>
-                      <span class="tab-count">7</span>
-                    </button>
-                    <button type="button" class="catalog-tab-btn" data-filter="interior" role="tab"
-                      aria-selected="false">
-                      <svg class="tab-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
-                      </svg>
-                      <span class="tab-label">Architecture</span>
-                      <span class="tab-count">1</span>
-                    </button>
-                    <button type="button" class="catalog-tab-btn" data-filter="restaurant" role="tab"
-                      aria-selected="false">
-                      <svg class="tab-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M18 2v20M2 15h10M5 2v8a3 3 0 0 0 6 0V2M18 2a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4"></path>
-                      </svg>
-                      <span class="tab-label">Restaurants</span>
-                      <span class="tab-count">2</span>
-                    </button>
-                    <button type="button" class="catalog-tab-btn" data-filter="legal" role="tab" aria-selected="false">
-                      <svg class="tab-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M2 22h20M6 18V11M10 18V11M14 18V11M18 18V11M12 2l9 5H3l9-5z"></path>
-                      </svg>
-                      <span class="tab-label">Legal & Corporate</span>
-                      <span class="tab-count">2</span>
-                    </button>
-                    <button type="button" class="catalog-tab-btn" data-filter="finance" role="tab" aria-selected="false">
-                      <svg class="tab-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
-                        <polyline points="17 6 23 6 23 12"></polyline>
-                      </svg>
-                      <span class="tab-label">Finance &amp; Wealth</span>
-                      <span class="tab-count">1</span>
-                    </button>
-                    <button type="button" class="catalog-tab-btn" data-filter="agency" role="tab" aria-selected="false">
-                      <svg class="tab-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
-                        <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
-                        <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
-                        <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
-                      </svg>
-                      <span class="tab-label">Agencies</span>
-                      <span class="tab-count">1</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Unified Responsive Project Showcase Grid (Client Case Studies) -->
-              <div class="projects-grid" id="projectsGrid">
-
-                <!-- Card 1: NEXUS Engineering & Advisory Services -->
-                <article class="project-card has-live-link" data-category="interior">
-                  <a href="nexus-engineering/" target="_blank" rel="noopener" class="card-link-overlay"
-                    aria-label="Open NEXUS Engineering & Advisory Services Live Website"></a>
-                  <div class="card-media-wrapper">
-                    <div class="media-watermark">Engineering</div>
-                    <div class="live-demo-badge">
-                      <span class="live-dot"></span> Live Demo
-                    </div>
-                    <img src="assets/nexus-showcase.jpg?v=2"
-                      alt="NEXUS Engineering & Advisory Services - Architectural, Structural & Interior Engineering" class="card-img" width="600" height="380" fetchpriority="high" decoding="async">
-                  </div>
-                  <div class="card-info">
-                    <div class="card-info-top">
-                      <h3 class="card-title">NEXUS Engineering &amp; Advisory</h3>
-                      <a href="nexus-engineering/" target="_blank" rel="noopener" class="project-view-btn"
-                        aria-label="Explore NEXUS Engineering & Advisory Services Website">
-                        <span>Explore</span>
-                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
-                          stroke-width="2.2">
-                          <path d="M7 17L17 7M17 7H7M17 7V17" />
-                        </svg>
-                      </a>
-                    </div>
-                    <p class="card-desc">Architectural, Structural & Turnkey Engineering Advisory. End-to-end spatial engineering, civil stewardship & bespoke interior environments.</p>
-                    <div class="card-tags">
-                      <span class="tag-pill">Engineering Advisory</span>
-                      <span class="tag-pill">Structural &amp; Architecture</span>
-                      <span class="tag-pill">Spatial Engineering</span>
-                    </div>
-                  </div>
-                </article>
-
-                <!-- Card 2: Leaf & Life - Café & Bistro -->
-                <article class="project-card has-live-link" data-category="restaurant">
-                  <a href="leaf-and-life/" target="_blank" rel="noopener" class="card-link-overlay"
-                    aria-label="Open Leaf & Life - Café & Bistro Live Website"></a>
-                  <div class="card-media-wrapper">
-                    <div class="media-watermark">Bistro</div>
-                    <div class="live-demo-badge">
-                      <span class="live-dot"></span> Live Demo
-                    </div>
-                    <img src="assets/leaf-and-life-showcase.jpg" alt="Leaf & Life - Café & Bistro Website"
-                      class="card-img" width="600" height="380" loading="lazy" decoding="async">
-                  </div>
-                  <div class="card-info">
-                    <div class="card-info-top">
-                      <h3 class="card-title">Leaf & Life - Café & Bistro</h3>
-                      <a href="leaf-and-life/" target="_blank" rel="noopener" class="project-view-btn"
-                        aria-label="Explore Leaf & Life Website">
-                        <span>Explore</span>
-                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
-                          stroke-width="2.2">
-                          <path d="M7 17L17 7M17 7H7M17 7V17" />
-                        </svg>
-                      </a>
-                    </div>
-                    <p class="card-desc">Botanical Date-Night Bistro Featuring The Viral London Love Booth & Tabletop
-                      Board Games.</p>
-                    <div class="card-tags">
-                      <span class="tag-pill">Hospitality &amp; Bistro</span>
-                      <span class="tag-pill">Photo-Spot &amp; Games</span>
-                      <span class="tag-pill">Interactive Experience</span>
-                    </div>
-                  </div>
-                </article>
-
-                <!-- Card 3: Across The Street - The Dining Room -->
-                <article class="project-card has-live-link" data-category="restaurant">
-                  <a href="across-the-street/" target="_blank" rel="noopener" class="card-link-overlay"
-                    aria-label="Open Across The Street - The Dining Room Live Website"></a>
-                  <div class="card-media-wrapper">
-                    <div class="media-watermark">Dining</div>
-                    <div class="live-demo-badge">
-                      <span class="live-dot"></span> Live Demo
-                    </div>
-                    <img src="assets/across-the-street-showcase.jpg"
-                      alt="Across The Street - The Dining Room Website" class="card-img" width="600" height="380" loading="lazy" decoding="async">
-                  </div>
-                  <div class="card-info">
-                    <div class="card-info-top">
-                      <h3 class="card-title">Across The Street - The Dining Room</h3>
-                      <a href="across-the-street/" target="_blank" rel="noopener" class="project-view-btn"
-                        aria-label="Explore Across The Street Website">
-                        <span>Explore</span>
-                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
-                          stroke-width="2.2">
-                          <path d="M7 17L17 7M17 7H7M17 7V17" />
-                        </svg>
-                      </a>
-                    </div>
-                    <p class="card-desc">European Cottage Dining Sanctuary Crafted To Convert Visitors Into Table
-                      Reservations.</p>
-                    <div class="card-tags">
-                      <span class="tag-pill">Hospitality &amp; F&amp;B</span>
-                      <span class="tag-pill">Table Reservation Engine</span>
-                      <span class="tag-pill">Bespoke Dining</span>
-                    </div>
-                  </div>
-                </article>
-
-                <!-- Card 4: Sterling & Vance LLP Law Firm -->
-                <article class="project-card has-live-link" data-category="legal">
-                  <a href="sterling-vance/" target="_blank" rel="noopener" class="card-link-overlay"
-                    aria-label="Open Sterling & Vance LLP Live Website"></a>
-                  <div class="card-media-wrapper">
-                    <div class="media-watermark">Legal</div>
-                    <div class="live-demo-badge">
-                      <span class="live-dot"></span> Live Demo
-                    </div>
-                    <img src="assets/sterling-vance-showcase.jpg?v=2" alt="Sterling & Vance LLP - Corporate Law & Trial Attorneys Website" class="card-img"
-                      width="600" height="380" loading="lazy" decoding="async">
-                  </div>
-                  <div class="card-info">
-                    <div class="card-info-top">
-                      <h3 class="card-title">Sterling & Vance LLP Law Firm</h3>
-                      <a href="sterling-vance/" target="_blank" rel="noopener" class="project-view-btn"
-                        aria-label="Explore Sterling & Vance Website">
-                        <span>Explore</span>
-                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
-                          stroke-width="2.2">
-                          <path d="M7 17L17 7M17 7H7M17 7V17" />
-                        </svg>
-                      </a>
-                    </div>
-                    <p class="card-desc">Corporate litigation, IP &amp; private wealth law authority portal crafted to convert high-value retainer inquiries.</p>
-                    <div class="card-tags">
-                      <span class="tag-pill">Corporate Law</span>
-                      <span class="tag-pill">Retainer Funnel</span>
-                      <span class="tag-pill">Litigation Counsel</span>
-                    </div>
-                  </div>
-                </article>
-
-                <!-- Card 5: Roberts Legal LLP Corporate Law -->
-                <article class="project-card has-live-link" data-category="legal">
-                  <a href="roberts-legal/" target="_blank" rel="noopener" class="card-link-overlay"
-                    aria-label="Open Roberts Legal LLP Live Website"></a>
-                  <div class="card-media-wrapper">
-                    <div class="media-watermark">Corporate Law</div>
-                    <div class="live-demo-badge">
-                      <span class="live-dot"></span> Live Demo
-                    </div>
-                    <img src="assets/roberts-legal-showcase.jpg" alt="Roberts Legal LLP Corporate Law Website" class="card-img"
-                      width="600" height="380" loading="lazy" decoding="async">
-                  </div>
-                  <div class="card-info">
-                    <div class="card-info-top">
-                      <h3 class="card-title">Roberts Legal LLP</h3>
-                      <a href="roberts-legal/" target="_blank" rel="noopener" class="project-view-btn"
-                        aria-label="Explore Roberts Legal LLP Website">
-                        <span>Explore</span>
-                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
-                          stroke-width="2.2">
-                          <path d="M7 17L17 7M17 7H7M17 7V17" />
-                        </svg>
-                      </a>
-                    </div>
-                    <p class="card-desc">Editorial cross-border corporate law, M&amp;A, and corridor arbitration advisory portal.</p>
-                    <div class="card-tags">
-                      <span class="tag-pill">Corporate Law</span>
-                      <span class="tag-pill">Corridor Filter</span>
-                      <span class="tag-pill">Docket Intake</span>
-                    </div>
-                  </div>
-                </article>
-
-                <!-- Card 6: Varnam Digital Pvt. Ltd. (Indian Marketing Agency) -->
-                <article class="project-card has-live-link" data-category="agency">
-                  <a href="varnam-digital/" target="_blank" rel="noopener" class="card-link-overlay"
-                    aria-label="Open Varnam Digital Pvt. Ltd. Live Website"></a>
-                  <div class="card-media-wrapper">
-                    <div class="media-watermark">Marketing Agency</div>
-                    <div class="live-demo-badge">
-                      <span class="live-dot"></span> Live Demo
-                    </div>
-                    <img src="assets/varnam-digital-showcase.jpg" alt="Varnam Digital Pvt. Ltd. Indian Marketing Agency Website" class="card-img"
-                      width="600" height="380" loading="lazy" decoding="async">
-                  </div>
-                  <div class="card-info">
-                    <div class="card-info-top">
-                      <h3 class="card-title">Varnam Digital Pvt. Ltd.</h3>
-                      <a href="varnam-digital/" target="_blank" rel="noopener" class="project-view-btn"
-                        aria-label="Explore Varnam Digital Website">
-                        <span>Explore</span>
-                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
-                          stroke-width="2.2">
-                          <path d="M7 17L17 7M17 7H7M17 7V17" />
-                        </svg>
-                      </a>
-                    </div>
-                    <p class="card-desc">Full-funnel Indian brand strategy, performance media, vernacular creator &amp; CRO agency portal across Bengaluru, Mumbai &amp; NCR.</p>
-                    <div class="card-tags">
-                      <span class="tag-pill">Indian Growth Agency</span>
-                      <span class="tag-pill">ROAS Telemetry</span>
-                      <span class="tag-pill">INR / USD Retainers</span>
-                    </div>
-                  </div>
-                </article>
-
-                <!-- Card 7: Meridian Finance & Wealth Partners -->
-                <article class="project-card has-live-link" data-category="finance">
-                  <a href="meridian-finance/" target="_blank" rel="noopener" class="card-link-overlay"
-                    aria-label="Open Meridian Finance & Wealth Partners Live Website"></a>
-                  <div class="card-media-wrapper">
-                    <div class="media-watermark">Finance &amp; Wealth</div>
-                    <div class="live-demo-badge">
-                      <span class="live-dot"></span> Live Demo
-                    </div>
-                    <img src="assets/meridian-finance-showcase.jpg" alt="Meridian Finance & Wealth Partners Institutional Advisory Website" class="card-img"
-                      width="600" height="380" loading="lazy" decoding="async">
-                  </div>
-                  <div class="card-info">
-                    <div class="card-info-top">
-                      <h3 class="card-title">Meridian Finance &amp; Wealth</h3>
-                      <a href="meridian-finance/" target="_blank" rel="noopener" class="project-view-btn"
-                        aria-label="Explore Meridian Finance Website">
-                        <span>Explore</span>
-                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
-                          stroke-width="2.2">
-                          <path d="M7 17L17 7M17 7H7M17 7V17" />
-                        </svg>
-                      </a>
-                    </div>
-                    <p class="card-desc">Institutional wealth architecture, corporate treasury telemetry, and real-time multi-currency capital yield modeling.</p>
-                    <div class="card-tags">
-                      <span class="tag-pill">Wealth &amp; Treasury</span>
-                      <span class="tag-pill">Yield Projector</span>
-                      <span class="tag-pill">USD / INR Mandates</span>
-                    </div>
-                  </div>
-                </article>
-
-              </div>
+        <div class="section-container">
+          <!-- Section Header & Catalog Filter Tabs -->
+          <div class="projects-header">
+            <div class="badge-tag">
+              <span class="badge-dot"></span> Signature SaaS &amp; Client Showcase
             </div>
-          </section>
+            <h2 class="section-title">Architected for Scale, Engineered to Convert</h2>
+            <p class="projects-lead-desc">
+              Explore my signature full-stack hospitality SaaS operating system featuring real-time bi-directional
+              operations, followed by bespoke client systems across high-value verticals.
+            </p>
+          </div>
 
-          <!-- Specialized Capabilities & Services Section -->
-          <section class="services-section" id="services">
-            <div class="section-container">
-              <div class="services-header">
-                <div class="badge-tag">
-                  <span class="badge-dot"></span> Specialized Capabilities &amp; Consulting
-                </div>
-                <h2 class="section-title">Custom Web Development, SaaS Architecture &amp; ServiceNow Solutions</h2>
-                <p class="services-lead-desc">
-                  From production-grade multi-tenant SaaS platforms to bespoke high-converting business portals - engineering clean, scalable code that drives real business revenue.
-                </p>
-              </div>
-
-              <div class="services-grid">
-                <!-- Service 1: SaaS Product Architecture -->
-                <div class="service-card glass-card">
-                  <div class="service-card-top">
-                    <div class="service-num">01</div>
-                    <span class="service-category-tag">SaaS &amp; Cloud Systems</span>
-                  </div>
-                  <h3 class="service-title">SaaS Product Architecture &amp; MVPs</h3>
-                  <p class="service-desc">
-                    Production-ready SaaS foundations with multi-tenant database schemas, robust authentication, and intuitive operational dashboards.
-                  </p>
-                  <ul class="service-deliverables">
-                    <li><span class="check-icon">&#10003;</span> Multi-tenant database schemas &amp; Row-Level Security</li>
-                    <li><span class="check-icon">&#10003;</span> Sub-100ms real-time event streaming &amp; WebSockets</li>
-                    <li><span class="check-icon">&#10003;</span> Production-ready from day one with zero vendor lock-in</li>
-                  </ul>
-                  <div class="service-tech-chips">
-                    <span class="service-tech-chip">PostgreSQL</span>
-                    <span class="service-tech-chip">Supabase</span>
-                    <span class="service-tech-chip">TypeScript</span>
-                    <span class="service-tech-chip">Node.js</span>
-                  </div>
-                  <div class="service-card-actions">
-                    <a href="#contact" data-service="SaaS Product Architecture &amp; MVPs" class="btn-service-inquire">
-                      <span>Inquire for Project</span> &rarr;
-                    </a>
-                    <a href="dineflow/" target="_blank" rel="noopener" class="service-proof-link">
-                      <span>Live Proof: DineFlow</span> &#8599;
-                    </a>
-                  </div>
-                </div>
-
-                <!-- Service 2: High-Converting Business Platforms -->
-                <div class="service-card glass-card">
-                  <div class="service-card-top">
-                    <div class="service-num">02</div>
-                    <span class="service-category-tag">Enterprise &amp; Growth</span>
-                  </div>
-                  <h3 class="service-title">High-Converting Business Platforms</h3>
-                  <p class="service-desc">
-                    Bespoke corporate websites and client acquisition engines engineered for professional practices, legal firms, and consultancies.
-                  </p>
-                  <ul class="service-deliverables">
-                    <li><span class="check-icon">&#10003;</span> High-converting visitor funnels &amp; lead capture systems</li>
-                    <li><span class="check-icon">&#10003;</span> Luxury aesthetic craft with bespoke typography &amp; layout</li>
-                    <li><span class="check-icon">&#10003;</span> SEO structured data &amp; Google Rich Snippet compliance</li>
-                  </ul>
-                  <div class="service-tech-chips">
-                    <span class="service-tech-chip">Next.js / React</span>
-                    <span class="service-tech-chip">Modern CSS</span>
-                    <span class="service-tech-chip">Analytics</span>
-                    <span class="service-tech-chip">CMS Handoff</span>
-                  </div>
-                  <div class="service-card-actions">
-                    <a href="#contact" data-service="High-Converting Business Platforms" class="btn-service-inquire">
-                      <span>Inquire for Project</span> &rarr;
-                    </a>
-                    <a href="#projects" class="service-proof-link">
-                      <span>Live Proof: NEXUS &amp; S&amp;V</span> &#8599;
-                    </a>
-                  </div>
-                </div>
-
-                <!-- Service 3: Full-Stack Web Engineering -->
-                <div class="service-card glass-card">
-                  <div class="service-card-top">
-                    <div class="service-num">03</div>
-                    <span class="service-category-tag">Full-Stack Engineering</span>
-                  </div>
-                  <h3 class="service-title">Full-Stack Web Engineering</h3>
-                  <p class="service-desc">
-                    Scalable, secure, and accessible web applications engineered with modern component architectures and clean API integration.
-                  </p>
-                  <ul class="service-deliverables">
-                    <li><span class="check-icon">&#10003;</span> Modular, type-safe frontend &amp; backend codebases</li>
-                    <li><span class="check-icon">&#10003;</span> WCAG AA accessibility &amp; resilient cross-device UX</li>
-                    <li><span class="check-icon">&#10003;</span> Zero technical debt with maintainable architectures</li>
-                  </ul>
-                  <div class="service-tech-chips">
-                    <span class="service-tech-chip">React</span>
-                    <span class="service-tech-chip">TypeScript</span>
-                    <span class="service-tech-chip">REST APIs</span>
-                    <span class="service-tech-chip">State Engines</span>
-                  </div>
-                  <div class="service-card-actions">
-                    <a href="#contact" data-service="Full-Stack Web Engineering" class="btn-service-inquire">
-                      <span>Inquire for Project</span> &rarr;
-                    </a>
-                    <a href="#projects" class="service-proof-link">
-                      <span>View Case Studies</span> &#8599;
-                    </a>
-                  </div>
-                </div>
-
-                <!-- Service 4: 60fps Motion & Interactive UI/UX -->
-                <div class="service-card glass-card">
-                  <div class="service-card-top">
-                    <div class="service-num">04</div>
-                    <span class="service-category-tag">Creative Tech &amp; UI</span>
-                  </div>
-                  <h3 class="service-title">60fps Motion &amp; Interactive UI/UX</h3>
-                  <p class="service-desc">
-                    Immersive web experiences featuring smooth scroll physics, WebGL Canvas rendering, and micro-interactions that captivate users.
-                  </p>
-                  <ul class="service-deliverables">
-                    <li><span class="check-icon">&#10003;</span> Buttery-smooth 60fps hardware-accelerated animations</li>
-                    <li><span class="check-icon">&#10003;</span> Interactive device simulators &amp; animated visual pipelines</li>
-                    <li><span class="check-icon">&#10003;</span> High-fidelity Figma-to-code pixel-accurate implementation</li>
-                  </ul>
-                  <div class="service-tech-chips">
-                    <span class="service-tech-chip">Canvas / WebGL</span>
-                    <span class="service-tech-chip">GSAP Physics</span>
-                    <span class="service-tech-chip">CSS Motion</span>
-                    <span class="service-tech-chip">Figma</span>
-                  </div>
-                  <div class="service-card-actions">
-                    <a href="#contact" data-service="60fps Motion &amp; Interactive UI/UX" class="btn-service-inquire">
-                      <span>Inquire for Project</span> &rarr;
-                    </a>
-                    <a href="dineflow/demo.html" target="_blank" rel="noopener" class="service-proof-link">
-                      <span>Live Proof: Simulator</span> &#8599;
-                    </a>
-                  </div>
-                </div>
-
-                <!-- Service 5: Real-Time APIs & Integrations -->
-                <div class="service-card glass-card">
-                  <div class="service-card-top">
-                    <div class="service-num">05</div>
-                    <span class="service-category-tag">Cloud &amp; Integrations</span>
-                  </div>
-                  <h3 class="service-title">Real-Time APIs &amp; Integrations</h3>
-                  <p class="service-desc">
-                    Event-driven microservices, real-time sync engines, third-party payment gateways, and automated webhook pipelines.
-                  </p>
-                  <ul class="service-deliverables">
-                    <li><span class="check-icon">&#10003;</span> PostgreSQL Change Data Capture (CDC) streaming</li>
-                    <li><span class="check-icon">&#10003;</span> Zero-fee UPI, Stripe &amp; custom payment gateway wiring</li>
-                    <li><span class="check-icon">&#10003;</span> Hardware integration (80mm ESC/POS thermal printing)</li>
-                  </ul>
-                  <div class="service-tech-chips">
-                    <span class="service-tech-chip">WebSockets</span>
-                    <span class="service-tech-chip">PostgreSQL CDC</span>
-                    <span class="service-tech-chip">Stripe / UPI</span>
-                    <span class="service-tech-chip">Webhooks</span>
-                  </div>
-                  <div class="service-card-actions">
-                    <a href="#contact" data-service="Real-Time APIs &amp; Integrations" class="btn-service-inquire">
-                      <span>Inquire for Project</span> &rarr;
-                    </a>
-                    <a href="dineflow/" target="_blank" rel="noopener" class="service-proof-link">
-                      <span>Live Proof: KDS Sync</span> &#8599;
-                    </a>
-                  </div>
-                </div>
-
-                <!-- Service 6: Core Web Vitals & SEO Audits -->
-                <div class="service-card glass-card">
-                  <div class="service-card-top">
-                    <div class="service-num">06</div>
-                    <span class="service-category-tag">Performance &amp; SEO</span>
-                  </div>
-                  <h3 class="service-title">Core Web Vitals &amp; SEO Audits</h3>
-                  <p class="service-desc">
-                    Comprehensive code-level performance audits, sub-second LCP optimization, asset minification, and Google Rich Snippet schemas.
-                  </p>
-                  <ul class="service-deliverables">
-                    <li><span class="check-icon">&#10003;</span> Guaranteed 95+ Google Lighthouse speed benchmarks</li>
-                    <li><span class="check-icon">&#10003;</span> Sub-1.2s Largest Contentful Paint (LCP) page loads</li>
-                    <li><span class="check-icon">&#10003;</span> JSON-LD Rich Snippet schema for maximum SERP click-through</li>
-                  </ul>
-                  <div class="service-tech-chips">
-                    <span class="service-tech-chip">Lighthouse 95+</span>
-                    <span class="service-tech-chip">JSON-LD</span>
-                    <span class="service-tech-chip">Service Worker</span>
-                    <span class="service-tech-chip">Web Vitals</span>
-                  </div>
-                  <div class="service-card-actions">
-                    <a href="#contact" data-service="Core Web Vitals &amp; SEO Audits" class="btn-service-inquire">
-                      <span>Inquire for Project</span> &rarr;
-                    </a>
-                    <a href="dineflow/?section=faq" target="_blank" rel="noopener" class="service-proof-link">
-                      <span>Live Proof: Rich Snippets</span> &#8599;
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Structured Execution Workflow Strip -->
-              <div class="services-process-strip">
-                <div class="process-strip-header">
-                  <span class="process-eyebrow">Structured Execution Workflow</span>
-                  <h3 class="process-title">How Every Project Moves From Blueprint to Production</h3>
-                </div>
-                <div class="process-steps-grid">
-                  <div class="process-step-item">
-                    <div class="process-step-num">Step 01</div>
-                    <div class="process-step-name">Discovery &amp; Blueprint</div>
-                    <p class="process-step-desc">Deep-dive into business goals, user personas, technical constraints, and deliverable milestones.</p>
-                  </div>
-                  <div class="process-step-item">
-                    <div class="process-step-num">Step 02</div>
-                    <div class="process-step-name">System Architecture</div>
-                    <p class="process-step-desc">Database schema design, UX wireframing, component hierarchy, and API contract specification.</p>
-                  </div>
-                  <div class="process-step-item">
-                    <div class="process-step-num">Step 03</div>
-                    <div class="process-step-name">Agile Sprints &amp; CI/CD</div>
-                    <p class="process-step-desc">Clean, type-safe engineering with continuous deployment, testing, and weekly progress previews.</p>
-                  </div>
-                  <div class="process-step-item">
-                    <div class="process-step-num">Step 04</div>
-                    <div class="process-step-name">Production &amp; Handover</div>
-                    <p class="process-step-desc">Core Web Vitals optimization, zero-downtime deployment, analytics tracking, and documentation.</p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Engagement Pricing Tiers & Timelines (Point 11 + Geo Currency Switcher) -->
-              <div class="engagement-tiers-block" id="services-pricing">
-                <div class="tiers-header">
-                  <div class="badge-tag">
-                    <span class="badge-dot"></span> Transparent Investment &amp; Timelines
-                  </div>
-                  <h3 class="tiers-title">Engagement Tiers for Websites, SaaS MVPs &amp; Enterprise Systems</h3>
-                  <p class="tiers-subtitle">Fixed-scope milestones with weekly staging previews across US, UK, EU, UAE, and India timezones.</p>
-                  <div class="tiers-currency-switcher" role="group" aria-label="Pricing Currency Switcher">
-                    <button type="button" class="tiers-curr-btn active" id="tiers-btn-usd" data-curr="USD">$ USD Global</button>
-                    <button type="button" class="tiers-curr-btn" id="tiers-btn-inr" data-curr="INR">&#8377; INR India</button>
-                  </div>
-                </div>
-
-                <div class="tiers-grid">
-                  <article class="tier-card glass-card"
-                    data-usd-title="Custom Business Website"
-                    data-inr-title="5-Page Business Website"
-                    data-usd-price="$1,500 &ndash; $3,500"
-                    data-inr-price="&#8377;4,999"
-                    data-usd-time="Timeline: 2 &ndash; 3 Weeks"
-                    data-inr-time="Up to 5 Pages &bull; 3 &ndash; 5 Days"
-                    data-usd-list="Custom responsive UI/UX tailored to your brand|Conversion funnel, lead capture &amp; calendar booking|Technical SEO, Schema.org JSON-LD &amp; 95+ Lighthouse|Mobile-first layout &amp; analytics tracking"
-                    data-inr-list="Responsive on all devices (Mobile, Tablet &amp; Desktop)|WhatsApp Business chat &amp; inquiry integration|Google Map embed &amp; location pin|Lead form, SSL &amp; clean Google-ready SEO">
-                    <div>
-                      <span class="tier-badge">Launch Tier</span>
-                      <h4 class="tier-name">Custom Business Website</h4>
-                      <div class="tier-price">$1,500 &ndash; $3,500</div>
-                      <div class="tier-timeline">Timeline: 2 &ndash; 3 Weeks</div>
-                      <ul class="tier-list">
-                        <li><span class="check-icon">&#10003;</span> Custom responsive UI/UX tailored to your brand</li>
-                        <li><span class="check-icon">&#10003;</span> Conversion funnel, lead capture &amp; calendar booking</li>
-                        <li><span class="check-icon">&#10003;</span> Technical SEO, Schema.org JSON-LD &amp; 95+ Lighthouse</li>
-                        <li><span class="check-icon">&#10003;</span> Mobile-first layout &amp; analytics tracking</li>
-                      </ul>
-                    </div>
-                    <button type="button" class="tier-cta-btn btn-service-inquire" data-service="New Website Development" data-usd-budget="$1,500 - $3,500 (Starter / MVP)" data-inr-budget="&#8377;4,999 (5-Page Business Starter)" data-budget="$1,500 - $3,500 (Starter / MVP)">
-                      Request Launch Scope &rarr;
-                    </button>
-                  </article>
-
-                  <article class="tier-card tier-card-featured glass-card"
-                    data-usd-title="Full-Stack SaaS MVP / E-Commerce"
-                    data-inr-title="Dynamic / Booking / E-Commerce"
-                    data-usd-price="$3,500 &ndash; $7,500"
-                    data-inr-price="&#8377;14,999 &ndash; &#8377;29,999"
-                    data-usd-time="Timeline: 4 &ndash; 6 Weeks"
-                    data-inr-time="6&ndash;12 Pages &bull; 7 &ndash; 14 Days">
-                    <div>
-                      <span class="tier-badge tier-badge-featured">Most Popular</span>
-                      <h4 class="tier-name">Full-Stack SaaS MVP / E-Commerce</h4>
-                      <div class="tier-price">$3,500 &ndash; $7,500</div>
-                      <div class="tier-timeline">Timeline: 4 &ndash; 6 Weeks</div>
-                      <ul class="tier-list">
-                        <li><span class="check-icon">&#10003;</span> Multi-tenant auth, roles &amp; PostgreSQL/Supabase schema</li>
-                        <li><span class="check-icon">&#10003;</span> Real-time dashboards, WebSockets &amp; admin panels</li>
-                        <li><span class="check-icon">&#10003;</span> Stripe, Razorpay, or UPI payment gateway integration</li>
-                        <li><span class="check-icon">&#10003;</span> Weekly sprint previews &amp; zero-downtime launch</li>
-                      </ul>
-                    </div>
-                    <button type="button" class="tier-cta-btn tier-cta-featured btn-service-inquire" data-service="SaaS Product Architecture &amp; MVPs" data-usd-budget="$3,500 - $7,500 (Full-Stack / E-commerce)" data-inr-budget="&#8377;15,000&#8211;&#8377;30,000" data-budget="$3,500 - $7,500 (Full-Stack / E-commerce)">
-                      Scope Your SaaS MVP &rarr;
-                    </button>
-                  </article>
-
-                  <article class="tier-card glass-card"
-                    data-usd-title="Enterprise &amp; ServiceNow Architecture"
-                    data-inr-title="Custom SaaS / Enterprise Platform"
-                    data-usd-price="$7,500 &ndash; $15,000+"
-                    data-inr-price="&#8377;30,000 &ndash; &#8377;50,000+"
-                    data-usd-time="Timeline: 6 &ndash; 10+ Weeks"
-                    data-inr-time="Timeline: 3 &ndash; 6+ Weeks">
-                    <div>
-                      <span class="tier-badge">Enterprise Scale</span>
-                      <h4 class="tier-name">Enterprise &amp; ServiceNow Architecture</h4>
-                      <div class="tier-price">$7,500 &ndash; $15,000+</div>
-                      <div class="tier-timeline">Timeline: 6 &ndash; 10+ Weeks</div>
-                      <ul class="tier-list">
-                        <li><span class="check-icon">&#10003;</span> ServiceNow ITSM/CSM/SPM &amp; Scripted REST APIs</li>
-                        <li><span class="check-icon">&#10003;</span> High-throughput workflows, AI agents &amp; audit logs</li>
-                        <li><span class="check-icon">&#10003;</span> CI/CD hardening, RBAC security &amp; Web Vitals SLA</li>
-                        <li><span class="check-icon">&#10003;</span> Dedicated senior engineering partner support</li>
-                      </ul>
-                    </div>
-                    <button type="button" class="tier-cta-btn btn-service-inquire" data-service="ServiceNow Platform Consultation" data-usd-budget="$7,500 - $15,000+ (Enterprise &amp; AI)" data-inr-budget="&#8377;30,000&#8211;&#8377;50,000" data-budget="$7,500 - $15,000+ (Enterprise &amp; AI)">
-                      Book Executive Call &rarr;
-                    </button>
-                  </article>
-                </div>
-
-                <div class="services-inr-note glass-card">
-                  <span><strong>India &amp; Global Fast-Track:</strong> Want a quick estimate or async review of your current site?</span>
-                  <div class="tiers-quick-actions">
-                    <a href="https://wa.me/919905608257?text=Hi%20Debashish%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20website%20or%20SaaS%20project." target="_blank" rel="noopener noreferrer" class="inr-quick-btn inr-whatsapp-btn">
-                      Chat on WhatsApp &#8599;
-                    </a>
-                    <button type="button" class="inr-quick-btn btn-service-inquire" data-service="Core Web Vitals &amp; SEO Audits" data-usd-budget="Flexible / Open for Discussion" data-inr-budget="Flexible / Open for Discussion">
-                      Free 5-Min Speed &amp; UX Audit &rarr;
-                    </button>
-                    <a href="/website-development-india" class="inr-quick-btn">India INR Plans &rarr;</a>
-                    <a href="/servicenow-consultant" class="inr-quick-btn">ServiceNow Hub &rarr;</a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Web Development & ServiceNow FAQ (Point 11, Synced with FAQPage JSON-LD) -->
-              <div class="portfolio-faq-block" id="services-faq">
-                <div class="tiers-header">
-                  <div class="badge-tag">
-                    <span class="badge-dot"></span> Common Questions
-                  </div>
-                  <h3 class="tiers-title">Web Development &amp; ServiceNow FAQ</h3>
-                </div>
-
-                <div class="portfolio-faq-grid">
-                  <details class="portfolio-faq-item glass-card" open>
-                    <summary>How much does custom website development or a SaaS MVP cost with Debashish Paul?<span class="faq-plus">+</span></summary>
-                    <p class="faq-body">Fixed-scope engagement pricing depends on your project complexity and region. Use the $ USD Global / &#8377; INR India currency toggle in the pricing tiers above for transparent packages, timelines, and deliverables, or explore regional INR packages on the <a href="website-development-india" style="color:#f59e0b;font-weight:600;text-decoration:none;">India Website Development</a> page.</p>
-                  </details>
-
-                  <details class="portfolio-faq-item glass-card">
-                    <summary>What is the typical delivery timeline for a website or SaaS platform?<span class="faq-plus">+</span></summary>
-                    <p class="faq-body">High-converting business websites typically launch in 2 to 3 weeks. Full-stack SaaS MVPs with multi-tenant authentication, database schemas, and real-time dashboards typically take 4 to 6 weeks, with weekly sprint previews.</p>
-                  </details>
-
-                  <details class="portfolio-faq-item glass-card">
-                    <summary>Do you build industry-specific platforms for restaurants, law firms, finance, marketing agencies, and engineering firms?<span class="faq-plus">+</span></summary>
-                    <p class="faq-body">Yes. Proven live systems include DineFlow (zero-commission QR restaurant ordering &amp; Kitchen KDS), Meridian Finance &amp; Wealth Partners (wealth &amp; treasury advisory), Varnam Digital Pvt. Ltd. (Indian brand &amp; performance growth agency), Roberts Legal LLP (cross-border M&amp;A &amp; arbitration), Sterling &amp; Vance LLP, NEXUS Engineering &amp; Advisory, Leaf &amp; Life Caf&eacute;, and Across The Street Dining.</p>
-                  </details>
-
-                  <details class="portfolio-faq-item glass-card">
-                    <summary>Can you integrate ServiceNow workflows or custom APIs into web applications?<span class="faq-plus">+</span></summary>
-                    <p class="faq-body">Yes. With over 8 years of enterprise ServiceNow experience (ITSM, CSM, SPM, Scoped Apps, and Scripted REST APIs) at TCS and Wipro, Debashish Paul architects seamless integrations between custom web apps, Stripe/UPI gateways, Supabase/PostgreSQL, and ServiceNow.</p>
-                  </details>
-
-                  <details class="portfolio-faq-item glass-card">
-                    <summary>Are your websites optimized for Google SEO, Core Web Vitals, and AI search?<span class="faq-plus">+</span></summary>
-                    <p class="faq-body">Every build targets 95+ Google Lighthouse performance scores, sub-1.2s Largest Contentful Paint (LCP), semantic HTML5 structure, Schema.org JSON-LD rich snippets, and clean markup discoverable by both search engines and AI search platforms.</p>
-                  </details>
-
-                  <details class="portfolio-faq-item glass-card">
-                    <summary>Do international clients in the US, UK, EU, UAE, and India work with you directly?<span class="faq-plus">+</span></summary>
-                    <p class="faq-body">Yes. Clients across the US, UK, Canada, Europe, UAE, Singapore, and India collaborate directly with Debashish Paul with timezone overlap, async-first sprint visibility, and &lt;24h response times.</p>
-                  </details>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- Testimonials Section -->
-          <section class="testimonials-section" id="testimonials">
-            <div class="section-container">
-              <div class="section-header-center">
-                <div class="badge-tag">
-                  <span class="badge-dot"></span> Peer & Client Endorsements
-                </div>
-                <h2 class="section-title">Endorsements from Engineering Leaders & Clients</h2>
-              </div>
-
-              <!-- Horizontal Right-to-Left Slider Container -->
-              <div class="testimonials-slider-container">
-                <div class="testimonials-track" id="testimonials-track">
-
-                  <!-- Card 1: Enterprise Architecture -->
-                  <div class="testimonial-card glass-card">
-                    <div class="card-top-meta">
-                      <div class="stars">★★★★★</div>
-                      <span class="tag-pill testimonial-tag">Enterprise Systems</span>
-                    </div>
-                    <p class="quote">"Debashish is an exceptional senior software engineer who bridges complex architectural requirements with clean, scalable frontend systems. His deep focus on web performance, zero technical debt, and enterprise-grade code quality makes him a tremendous asset to any mission-critical platform."</p>
-                    <div class="client-info">
-                      <strong>Rajesh Sengupta</strong>
-                      <span>Principal Solutions Architect, TATA Consultancy Services</span>
-                    </div>
-                  </div>
-
-                  <!-- Card 2: UI/UX & Motion -->
-                  <div class="testimonial-card glass-card">
-                    <div class="card-top-meta">
-                      <div class="stars">★★★★★</div>
-                      <span class="tag-pill testimonial-tag">UI/UX & 60fps Motion</span>
-                    </div>
-                    <p class="quote">"Working alongside Debashish on complex digital interfaces has been incredible. He possesses a rare talent for micro-interactions and translates high-fidelity Figma prototypes into buttery-smooth 60fps web experiences that run effortlessly across all mobile and desktop devices."</p>
-                    <div class="client-info">
-                      <strong>Priya Nair</strong>
-                      <span>Senior Frontend Lead, Enterprise Digital Practice</span>
-                    </div>
-                  </div>
-
-                  <!-- Card 3: Delivery Leadership -->
-                  <div class="testimonial-card glass-card">
-                    <div class="card-top-meta">
-                      <div class="stars">★★★★★</div>
-                      <span class="tag-pill testimonial-tag">Delivery Leadership</span>
-                    </div>
-                    <p class="quote">"Debashish consistently demonstrates exceptional ownership from sprint planning to production release. He anticipates edge cases before they surface, communicates transparently with global stakeholders, and delivers high-performance milestones ahead of schedule."</p>
-                    <div class="client-info">
-                      <strong>Amitav Roy</strong>
-                      <span>Senior Delivery Manager, Global Technology Solutions</span>
-                    </div>
-                  </div>
-
-                  <!-- Card 4: Client Consulting -->
-                  <div class="testimonial-card glass-card">
-                    <div class="card-top-meta">
-                      <div class="stars">★★★★★</div>
-                      <span class="tag-pill testimonial-tag">Client Acquisition</span>
-                    </div>
-                    <p class="quote">"Debashish transformed our digital presence into a genuine client acquisition engine. His engineering precision, aesthetic craft, and consultative speed doubled our inbound client consultation inquiries within the first month of going live."</p>
-                    <div class="client-info">
-                      <strong>Siddharth Mehta</strong>
-                      <span>Founder & Managing Director, Apex Digital Consulting</span>
-                    </div>
-                  </div>
-
-                </div>
-
-                <!-- Slider Controls -->
-                <div class="slider-controls">
-                  <button class="slider-btn prev-btn" id="slider-prev" aria-label="Previous Testimonial">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                      <path d="M15 19l-7-7 7-7" />
+          <!-- CROWNED SIGNATURE FLAGSHIP SAAS SHOWCASE -->
+          <div class="signature-flagship-wrapper">
+            <div class="signature-flagship-card glass-card">
+              <!-- Top Crown Ribbon Strip -->
+              <div class="flagship-top-strip">
+                <div class="flagship-badge-group">
+                  <span class="flagship-crown-pill">
+                    <svg class="crown-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                      stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                      <polyline points="2 17 12 22 22 17"></polyline>
+                      <polyline points="2 12 12 17 22 12"></polyline>
                     </svg>
-                  </button>
-                  <div class="slider-dots" id="slider-dots"></div>
-                  <button class="slider-btn next-btn" id="slider-next" aria-label="Next Testimonial">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                      <path d="M9 5l7 7-7 7" />
-                    </svg>
-                  </button>
+                    <span>SIGNATURE SAAS PLATFORM</span>
+                  </span>
+                  <span class="flagship-status-pill">
+                    <span class="pulse-green-dot"></span> LIVE DEMO READY
+                  </span>
+                </div>
+                <div class="flagship-stack-pills">
+                  <span class="tech-pill">⚡ &lt;50ms Real-Time Sync</span>
+                  <span class="tech-pill">📱 0 App Installs</span>
+                  <span class="tech-pill">💸 0% Aggregator Cut</span>
                 </div>
               </div>
 
-            </div>
-          </section>
+              <!-- 1-Line Plain-English Interactive Helper Banner -->
+              <div class="flagship-helper-banner">
+                <span class="helper-bulb">💡</span>
+                <span class="helper-text">
+                  <strong>Interactive Sandbox:</strong> Experience live QR ordering on mobile and watch orders dispatch
+                  to the kitchen display in real time.
+                </span>
+              </div>
 
-          <!-- Contact & Lead Capture Form Section -->
-          <section class="contact-section" id="contact">
-            <div class="section-container">
-              <div class="contact-grid">
-
-                <!-- Left Column: Contact Intro & Direct Channels -->
-                <div class="contact-info-col">
-                  <div class="badge-tag">
-                    <span class="badge-dot"></span> Get In Touch
-                  </div>
-                  <h2 class="section-title">Let's Build Something Extraordinary Together</h2>
-                  <p class="contact-subtitle">
-                    Have an upcoming project, engineering challenge, or idea? Fill out the form and I'll get back to you
-                    within 24 hours.
-                  </p>
-
-                  <div class="contact-channels">
-                    <a href="https://calendly.com/pauldebashish522/15min" target="_blank" rel="noopener noreferrer"
-                      onclick="Calendly.initPopupWidget({url: 'https://calendly.com/pauldebashish522/15min'});return false;"
-                      class="channel-card channel-card-interactive glass-card" title="Book a 15-Min Discovery Call">
-                      <div class="channel-icon accent-gold-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
-                          <line x1="16" x2="16" y1="2" y2="6"/>
-                          <line x1="8" x2="8" y1="2" y2="6"/>
-                          <line x1="3" x2="21" y1="10" y2="10"/>
-                        </svg>
-                      </div>
-                      <div>
-                        <span class="channel-label">Schedule a Call</span>
-                        <span class="channel-val highlight-gold">Book 15-Min Discovery Call ↗</span>
-                      </div>
-                    </a>
-
-                    <div class="channel-card glass-card">
-                      <div class="channel-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                          <rect width="20" height="16" x="2" y="4" rx="2" />
-                          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                        </svg>
-                      </div>
-                      <div>
-                        <span class="channel-label">Email Directly</span>
-                        <a href="mailto:pauldebashish115@gmail.com" class="channel-val">pauldebashish115@gmail.com</a>
-                      </div>
+              <!-- Main 2-Column Showcase Body -->
+              <div class="flagship-body-grid">
+                <!-- Left Column: Visual Media & Live Interactive Sandbox Preview -->
+                <div class="flagship-media-col">
+                  <div class="flagship-media-frame has-video-preview">
+                    <div class="flagship-preview-watermark">Full-Stack SaaS</div>
+                    <div class="flagship-live-tag">
+                      <span class="live-pulse-dot"></span> Live Dual-Device Sandbox
                     </div>
 
-                    <div class="channel-card glass-card">
-                      <div class="channel-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                          <circle cx="12" cy="10" r="3" />
-                        </svg>
-                      </div>
-                      <div>
-                        <span class="channel-label">Availability & Timezone</span>
-                        <span class="channel-val">Global Remote • US / UK / Global Timezone Overlap</span>
-                      </div>
-                    </div>
-                  </div>
+                    <img src="assets/dineflow-showcase.jpg?v=2" alt="DineFlow QR Restaurant Platform Showcase"
+                      class="flagship-img" width="700" height="420" fetchpriority="high">
+                    <img data-src="assets/dineflow-demo.webp" alt="DineFlow Live Operations Demo"
+                      class="flagship-video-preview" width="700" height="420" loading="lazy">
 
-                  <!-- Social Media Visual Connect Circles -->
-                  <div class="contact-social-circles-wrapper">
-                    <span class="social-circles-label">Find me on</span>
-                    <div class="social-circles-row">
-                      <!-- LinkedIn -->
-                      <a href="https://www.linkedin.com/in/debashishpaul24/" target="_blank" rel="noopener noreferrer"
-                        class="social-circle-btn linkedin" aria-label="LinkedIn" title="Connect on LinkedIn">
-                        <svg viewBox="0 0 24 24" fill="currentColor">
-                          <path
-                            d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.64 1.64 0 1 0 0-3.28 1.64 1.64 0 0 0 0 3.28m1.4 9.74v-8.37H5.06v8.37h2.8z" />
-                        </svg>
-                      </a>
-
-                      <!-- WhatsApp -->
-                      <a href="https://wa.me/919905608257" target="_blank" rel="noopener noreferrer"
-                        class="social-circle-btn whatsapp" aria-label="WhatsApp"
-                        title="Chat on WhatsApp (+91 99056 08257)">
-                        <svg viewBox="0 0 24 24" fill="currentColor">
-                          <path
-                            d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.64c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.25-1.49-1.4-1.74-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.45 1.03 2.62.13.17 1.78 2.72 4.31 3.81.6.26 1.07.42 1.44.54.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.29z" />
-                        </svg>
-                      </a>
-
-                      <!-- Facebook -->
-                      <a href="https://www.facebook.com/debashish.paul24/" target="_blank" rel="noopener noreferrer"
-                        class="social-circle-btn facebook" aria-label="Facebook" title="Visit Facebook Profile">
-                        <svg viewBox="0 0 24 24" fill="currentColor">
-                          <path
-                            d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95C18.05 21.45 22 17.19 22 12z" />
-                        </svg>
-                      </a>
-                    </div>
-                  </div>
-
-                  <div class="response-pledge">
-                    <span class="pulse-indicator"></span>
-                    <span>Available globally · Async-first workflow · Rapid 24h inquiry response</span>
-                  </div>
-                </div>
-
-                <!-- Right Column: Interactive Lead Generation Form -->
-                <div class="contact-form-col">
-                  <div class="form-card glass-card">
-                    <form id="contact-form" class="contact-form" action="/api/lead" method="POST">
-                      <input type="text" name="hp_website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;padding:0;border:0;opacity:0;overflow:hidden;pointer-events:none;">
-
-                      <!-- Row 1: Name (Req) & Business Name -->
-                      <div class="form-row">
-                        <div class="form-group">
-                          <div class="form-label-row">
-                            <label for="lead-name" class="form-label">Name <span class="req">*</span></label>
-                          </div>
-                          <input type="text" id="lead-name" name="name" class="form-input"
-                            placeholder="e.g. Alex Morgan" required autocomplete="name">
+                    <!-- Overlay Launch Banner -->
+                    <div class="flagship-media-overlay">
+                      <a href="dineflow/demo.html?view=demo" target="_blank" rel="noopener"
+                        class="btn-flagship-sandbox-launch"
+                        title="Launch Dual-Device Operations Sandbox (Customer Mobile & Kitchen KDS)">
+                        <span class="launch-icon">⚡</span>
+                        <div class="launch-text">
+                          <strong>Launch Dual-Device Sandbox</strong>
+                          <small>See Customer Phone &amp; Kitchen Screen Live Side-by-Side</small>
                         </div>
-                        <div class="form-group">
-                          <div class="form-label-row">
-                            <label for="lead-business" class="form-label">Business / Organization</label>
-                          </div>
-                          <input type="text" id="lead-business" name="business_name" class="form-input"
-                            placeholder="e.g. Enterprise IT / Startup" autocomplete="organization">
-                        </div>
-                      </div>
-
-                      <!-- Row 2: Work Email (Req) & Phone / WhatsApp -->
-                      <div class="form-row">
-                        <div class="form-group">
-                          <div class="form-label-row">
-                            <label for="lead-email" class="form-label">Email <span class="req">*</span></label>
-                          </div>
-                          <input type="email" id="lead-email" name="email" class="form-input"
-                            placeholder="e.g. alex@gmail.com" required autocomplete="email">
-                        </div>
-                        <div class="form-group">
-                          <div class="form-label-row">
-                            <label for="lead-phone" class="form-label">Phone / WhatsApp</label>
-                          </div>
-                          <div class="phone-input-wrapper">
-                            <span class="phone-flag-prefix" id="phone-flag-icon" title="Country Flag">
-                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <circle cx="12" cy="12" r="10" />
-                                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-                                <path d="M2 12h20" />
-                              </svg>
-                            </span>
-                            <input type="tel" id="lead-phone" name="phone" class="form-input phone-input-with-flag"
-                              placeholder="+1 (555) 000-0000" autocomplete="tel" inputmode="tel">
-                          </div>
-                        </div>
-                      </div>
-
-                      <!-- Row 3: Service Required & Estimated Scope/Budget -->
-                      <div class="form-row">
-                        <div class="form-group">
-                          <div class="form-label-row">
-                            <label for="lead-service" class="form-label">Service Required <span class="req">*</span></label>
-                          </div>
-                          <select id="lead-service" name="service" class="form-select">
-                            <option value="New Website Development" selected>🌐 Website Development / Redesign</option>
-                            <option value="DineFlow QR Restaurant OS &amp; Pilot">🍽️ DineFlow QR Restaurant OS &amp; Free Pilot</option>
-                            <option value="ServiceNow Platform Consultation">⚡ ServiceNow Platform Consultation (ITSM, Portal, Scoped Apps)</option>
-                            <option value="SaaS Product Architecture &amp; MVPs">🚀 SaaS Product Architecture &amp; MVPs</option>
-                            <option value="High-Converting Business Platforms">💼 High-Converting Business Platforms</option>
-                            <option value="Core Web Vitals &amp; SEO Audits">🔍 Architecture, Performance &amp; Security Audit</option>
-                            <option value="Other / Custom Requirement">💬 Other Strategic Advisory / Custom Project</option>
-                          </select>
-                        </div>
-                        <div class="form-group">
-                          <div class="form-label-row">
-                            <label for="lead-budget" class="form-label" id="budget-label">Estimated Budget</label>
-                            <div class="currency-switcher" id="currency-switcher" role="group" aria-label="Currency Switcher">
-                              <button type="button" class="curr-btn active" id="curr-btn-usd" data-curr="USD">$ USD</button>
-                              <button type="button" class="curr-btn" id="curr-btn-inr" data-curr="INR">₹ INR</button>
-                            </div>
-                          </div>
-                          <select id="lead-budget" name="budget" class="form-select">
-                            <option value="Flexible / Open for Discussion">Flexible / Open to Discuss on Call</option>
-                            <option value="$1,500 - $3,500 (Starter / MVP)">$1,500 – $3,500 (Starter / MVP Platform)</option>
-                            <option value="$3,500 - $7,500 (Full-Stack / E-commerce)">$3,500 – $7,500 (Full-Stack &amp; E-commerce)</option>
-                            <option value="$7,500 - $15,000+ (Enterprise & AI)">$7,500 – $15,000+ (Enterprise Architecture / Scoped Apps)</option>
-                            <option value="Flexible Hourly / Advisory">Flexible Hourly / Retainer Advisory</option>
-                          </select>
-                        </div>
-                      </div>
-
-                      <!-- Row 4: Tell us about your requirement (Req) with Adaptive Placeholder -->
-                      <div class="form-group">
-                        <div class="form-label-row">
-                          <label for="lead-message" class="form-label">Project Brief / Requirement <span class="req">*</span></label>
-                        </div>
-                        <textarea id="lead-message" name="message" class="form-textarea" rows="4"
-                          placeholder="Describe your vision, target deliverables, timeline, or current challenges..." required></textarea>
-                      </div>
-
-                      <!-- Row 5: Attach Reference Files or Wireframes (Compact Horizontal Pill) -->
-                      <div class="form-group">
-                        <div class="form-label-row">
-                          <label for="file-input" id="file-input-label" class="form-label">Attach Reference Files or Wireframes</label>
-                        </div>
-                        <div class="upload-zone upload-zone-compact" id="upload-zone">
-                          <input type="file" id="file-input" name="file" class="upload-input-file"
-                            accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp,.zip" multiple
-                            aria-label="Attach Reference Files or Wireframes">
-                          <div class="upload-compact-content">
-                            <div class="upload-compact-left">
-                              <svg class="upload-compact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48" />
-                              </svg>
-                              <span class="upload-compact-prompt">Drag &amp; drop or <span class="browse-link">Browse files</span></span>
-                            </div>
-                            <span class="upload-compact-badge">Up to 5 files · Max 3MB</span>
-                          </div>
-                        </div>
-
-                        <!-- Multi-File Preview Chip List -->
-                        <div class="file-preview-list" id="file-preview-list" aria-live="polite"></div>
-                      </div>
-
-                      <button type="submit" id="submit-btn" class="btn-primary form-submit-btn">
-                        <span class="btn-text">Get a Free Consultation</span>
-                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                          stroke-width="2.5">
                           <path d="M7 17L17 7M17 7H7M17 7V17" />
                         </svg>
-                        <span class="btn-spinner" aria-hidden="true"></span>
-                      </button>
+                      </a>
+                    </div>
+                  </div>
 
-                      <!-- Instant Calendly Discovery Call Fast-Track -->
-                      <div class="form-calendly-fasttrack">
-                        <span>Prefer an instant discussion?</span>
-                        <a href="https://calendly.com/pauldebashish522/15min" target="_blank" rel="noopener noreferrer" class="calendly-link">
-                          <span>⚡ Book 15-Min Discovery Call ↗</span>
-                        </a>
+                  <!-- 3-Step Live Restaurant Loop -->
+                  <div class="flagship-flow-steps">
+                    <div class="flow-step">
+                      <span class="flow-step-icon">📱</span>
+                      <div class="flow-step-text">
+                        <strong>1. Guest Scans QR</strong>
+                        <span>Browse &amp; order on phone</span>
                       </div>
+                    </div>
+                    <div class="flow-arrow" aria-hidden="true">→</div>
+                    <div class="flow-step">
+                      <span class="flow-step-icon">👨‍🍳</span>
+                      <div class="flow-step-text">
+                        <strong>2. Kitchen Rings</strong>
+                        <span>KDS updates in &lt;50ms</span>
+                      </div>
+                    </div>
+                    <div class="flow-arrow" aria-hidden="true">→</div>
+                    <div class="flow-step">
+                      <span class="flow-step-icon">💳</span>
+                      <div class="flow-step-text">
+                        <strong>3. Direct UPI</strong>
+                        <span>100% money in bank</span>
+                      </div>
+                    </div>
+                  </div>
 
-                      <!-- Feedback status notice -->
-                      <div id="form-feedback" class="form-feedback" style="display: none;"></div>
-
-                    </form>
+                  <!-- Quick Test Ports -->
+                  <div class="flagship-role-links">
+                    <span class="role-links-label">Quick Test Ports:</span>
+                    <div class="role-pills-wrap">
+                      <a href="dineflow/?r=the-urban-plate&t=T12" target="_blank" rel="noopener" class="role-pill"
+                        title="Table T12 Guest Ordering Experience">📱 Guest Menu ↗</a>
+                      <a href="dineflow/?view=admin" target="_blank" rel="noopener" class="role-pill"
+                        title="Kitchen Display System">👨‍🍳 Kitchen KDS ↗</a>
+                      <a href="dineflow/?view=super-admin" target="_blank" rel="noopener" class="role-pill"
+                        title="Multi-Outlet Franchise Super Admin HQ">📊 Owner HQ ↗</a>
+                      <a href="dineflow/?section=faq" target="_blank" rel="noopener" class="role-pill"
+                        title="Frequently Asked Questions & Operator Guide">❓ Operator FAQ ↗</a>
+                    </div>
                   </div>
                 </div>
 
-              </div>
-            </div>
-          </section>
+                <!-- Right Column: Architecture & Business Value Engine -->
+                <div class="flagship-info-col">
+                  <div class="flagship-header">
+                    <div class="flagship-sub-badge">Hospitality SaaS Operating System</div>
+                    <h3 class="flagship-title">DineFlow - QR-Based Digital Dining &amp; Real-Time Kitchen OS</h3>
+                    <p class="flagship-tagline">
+                      Accelerates table turns by 22 mins, eliminates handwritten order mistakes, and keeps 100% of
+                      dine-in revenue free from 25% third-party aggregator commissions.
+                    </p>
+                  </div>
 
-          <!-- Footer Section -->
-          <footer class="footer-section">
-            <div class="section-container">
-              <div class="footer-bottom">
-                <div class="footer-left">
-                  <a href="/" class="logo" aria-label="Debashish Paul Homepage">DEBASHISH</a>
-                  <p class="copyright">© 2026 Debashish Paul • Admirers Creation – AI & Digital Solutions. All Rights Reserved.</p>
-                  <div class="footer-legal-links">
-                    <button type="button" class="legal-link-btn" id="open-privacy-btn">Privacy Policy</button>
-                    <span class="legal-separator">•</span>
-                    <button type="button" class="legal-link-btn" id="open-terms-btn">Terms of Service</button>
-                    <span class="legal-separator">•</span>
-                    <button type="button" class="legal-link-btn" id="open-cookies-btn">Cookie Settings</button>
+                  <!-- 4 Core Commercial & Architectural Pillars -->
+                  <div class="flagship-pillars-grid">
+                    <div class="flagship-pillar-item">
+                      <div class="pillar-icon">⏱️</div>
+                      <div class="pillar-content">
+                        <strong>22-Min Faster Turns</strong>
+                        <p>Instant table-side QR ordering turns dining tables 31% faster during peak rush.</p>
+                      </div>
+                    </div>
+                    <div class="flagship-pillar-item">
+                      <div class="pillar-icon">🎯</div>
+                      <div class="pillar-content">
+                        <strong>Zero Kitchen Errors</strong>
+                        <p>Customer spice levels &amp; allergy notes dispatch straight to the chef's KDS ticket.</p>
+                      </div>
+                    </div>
+                    <div class="flagship-pillar-item">
+                      <div class="pillar-icon">💸</div>
+                      <div class="pillar-content">
+                        <strong>₹0 Aggregator Cuts</strong>
+                        <p>Direct table-side UPI settlement sends revenue straight to the owner's bank account.</p>
+                      </div>
+                    </div>
+                    <div class="flagship-pillar-item">
+                      <div class="pillar-icon">📈</div>
+                      <div class="pillar-content">
+                        <strong>+23% Ticket Size</strong>
+                        <p>High-resolution dish photography &amp; smart pairing prompts boost average guest spend.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Performance & Hardware Metric Callouts -->
+                  <div class="flagship-metrics-strip">
+                    <div class="metric-chip">
+                      <span class="chip-num">0</span>
+                      <span class="chip-label">App Installs</span>
+                    </div>
+                    <div class="metric-chip">
+                      <span class="chip-num">&lt;50ms</span>
+                      <span class="chip-label">Sync Latency</span>
+                    </div>
+                    <div class="metric-chip">
+                      <span class="chip-num">+31%</span>
+                      <span class="chip-label">Table Velocity</span>
+                    </div>
+                    <div class="metric-chip">
+                      <span class="chip-num">100%</span>
+                      <span class="chip-label">Retained Margin</span>
+                    </div>
+                  </div>
+
+                  <!-- High-Impact Action Hub CTAs -->
+                  <div class="flagship-cta-cluster">
+                    <a href="dineflow/" target="_blank" rel="noopener" class="btn-flagship-primary"
+                      title="Explore Full DineFlow SaaS Architecture &amp; Live Hub">
+                      <span>🚀 Explore Live Platform Hub</span>
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M7 17L17 7M17 7H7M17 7V17" />
+                      </svg>
+                    </a>
+                    <a href="dineflow/?section=roi-calculator" target="_blank" rel="noopener"
+                      class="btn-flagship-secondary" title="Simulate Restaurant Revenue & Labor Savings">
+                      <span>📊 ROI Calculator &amp; Free Pilot</span>
+                    </a>
                   </div>
                 </div>
-                <div class="footer-links">
-                  <a href="/about">About</a>
-                  <a href="/projects">Projects</a>
-                  <a href="/services">Services</a>
-                  <a href="/testimonials">Testimonials</a>
-                  <a href="/contact">Contact</a>
-                </div>
               </div>
             </div>
-          </footer>
+          </div>
 
-        </div> <!-- /.content-glass-flow -->
+          <!-- Sub-Catalog Divider: Client Engagements & Vertical Systems -->
+          <div class="catalog-divider-bar" id="bespoke-platforms">
+            <div class="catalog-divider-header">
+              <span class="catalog-mini-label">CLIENT ENGAGEMENTS &amp; VERTICAL SYSTEMS</span>
+              <h3 class="catalog-heading">Bespoke Client Platforms</h3>
+              <p class="catalog-sub">Filter by industry domain to explore turnkey client platforms, conversion funnels,
+                and enterprise architectures.</p>
+            </div>
 
-    </div>
+            <!-- Industry Domain Filter Pills -->
+            <div class="catalog-filter-wrapper">
+              <div class="catalog-filter-bar" role="tablist" aria-label="Filter Projects by Domain">
+                <button type="button" class="catalog-tab-btn active" data-filter="all" role="tab" aria-selected="true">
+                  <svg class="tab-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                  </svg>
+                  <span class="tab-label">All Works</span>
+                  <span class="tab-count">7</span>
+                </button>
+                <button type="button" class="catalog-tab-btn" data-filter="interior" role="tab" aria-selected="false">
+                  <svg class="tab-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                  </svg>
+                  <span class="tab-label">Architecture</span>
+                  <span class="tab-count">1</span>
+                </button>
+                <button type="button" class="catalog-tab-btn" data-filter="restaurant" role="tab" aria-selected="false">
+                  <svg class="tab-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 2v20M2 15h10M5 2v8a3 3 0 0 0 6 0V2M18 2a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4"></path>
+                  </svg>
+                  <span class="tab-label">Restaurants</span>
+                  <span class="tab-count">2</span>
+                </button>
+                <button type="button" class="catalog-tab-btn" data-filter="legal" role="tab" aria-selected="false">
+                  <svg class="tab-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 22h20M6 18V11M10 18V11M14 18V11M18 18V11M12 2l9 5H3l9-5z"></path>
+                  </svg>
+                  <span class="tab-label">Legal & Corporate</span>
+                  <span class="tab-count">2</span>
+                </button>
+                <button type="button" class="catalog-tab-btn" data-filter="finance" role="tab" aria-selected="false">
+                  <svg class="tab-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                    <polyline points="17 6 23 6 23 12"></polyline>
+                  </svg>
+                  <span class="tab-label">Finance &amp; Wealth</span>
+                  <span class="tab-count">1</span>
+                </button>
+                <button type="button" class="catalog-tab-btn" data-filter="agency" role="tab" aria-selected="false">
+                  <svg class="tab-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z">
+                    </path>
+                    <path
+                      d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z">
+                    </path>
+                    <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+                    <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+                  </svg>
+                  <span class="tab-label">Agencies</span>
+                  <span class="tab-count">1</span>
+                </button>
+              </div>
+            </div>
+          </div>
 
-    <!-- Reusable Frosted Glass Legal Modal (Privacy Policy & Terms of Service) -->
-    <div id="legal-modal" class="legal-modal" aria-hidden="true" role="dialog" aria-modal="true"
-      aria-labelledby="modal-title">
-      <div class="legal-modal-backdrop" id="modal-backdrop"></div>
-      <div class="legal-modal-container">
-        <div class="legal-modal-card glass-card">
-          <div class="modal-header">
-            <div class="modal-header-info">
+          <!-- Unified Responsive Project Showcase Grid (Client Case Studies) -->
+          <div class="projects-grid" id="projectsGrid">
+
+            <!-- Card 1: NEXUS Engineering & Advisory Services -->
+            <article class="project-card has-live-link" data-category="interior">
+              <a href="nexus-engineering/" target="_blank" rel="noopener" class="card-link-overlay"
+                aria-label="Open NEXUS Engineering & Advisory Services Live Website"></a>
+              <div class="card-media-wrapper">
+                <div class="media-watermark">Engineering</div>
+                <div class="live-demo-badge">
+                  <span class="live-dot"></span> Live Demo
+                </div>
+                <img src="assets/nexus-showcase.jpg?v=2"
+                  alt="NEXUS Engineering & Advisory Services - Architectural, Structural & Interior Engineering"
+                  class="card-img" width="600" height="380" fetchpriority="high" decoding="async">
+              </div>
+              <div class="card-info">
+                <div class="card-info-top">
+                  <h3 class="card-title">NEXUS Engineering &amp; Advisory</h3>
+                  <a href="nexus-engineering/" target="_blank" rel="noopener" class="project-view-btn"
+                    aria-label="Explore NEXUS Engineering & Advisory Services Website">
+                    <span>Explore</span>
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                      stroke-width="2.2">
+                      <path d="M7 17L17 7M17 7H7M17 7V17" />
+                    </svg>
+                  </a>
+                </div>
+                <p class="card-desc">Architectural, Structural & Turnkey Engineering Advisory. End-to-end spatial
+                  engineering, civil stewardship & bespoke interior environments.</p>
+                <div class="card-tags">
+                  <span class="tag-pill">Engineering Advisory</span>
+                  <span class="tag-pill">Structural &amp; Architecture</span>
+                  <span class="tag-pill">Spatial Engineering</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2: Leaf & Life - Café & Bistro -->
+            <article class="project-card has-live-link" data-category="restaurant">
+              <a href="leaf-and-life/" target="_blank" rel="noopener" class="card-link-overlay"
+                aria-label="Open Leaf & Life - Café & Bistro Live Website"></a>
+              <div class="card-media-wrapper">
+                <div class="media-watermark">Bistro</div>
+                <div class="live-demo-badge">
+                  <span class="live-dot"></span> Live Demo
+                </div>
+                <img src="assets/leaf-and-life-showcase.jpg" alt="Leaf & Life - Café & Bistro Website" class="card-img"
+                  width="600" height="380" loading="lazy" decoding="async">
+              </div>
+              <div class="card-info">
+                <div class="card-info-top">
+                  <h3 class="card-title">Leaf & Life - Café & Bistro</h3>
+                  <a href="leaf-and-life/" target="_blank" rel="noopener" class="project-view-btn"
+                    aria-label="Explore Leaf & Life Website">
+                    <span>Explore</span>
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                      stroke-width="2.2">
+                      <path d="M7 17L17 7M17 7H7M17 7V17" />
+                    </svg>
+                  </a>
+                </div>
+                <p class="card-desc">Botanical Date-Night Bistro Featuring The Viral London Love Booth & Tabletop
+                  Board Games.</p>
+                <div class="card-tags">
+                  <span class="tag-pill">Hospitality &amp; Bistro</span>
+                  <span class="tag-pill">Photo-Spot &amp; Games</span>
+                  <span class="tag-pill">Interactive Experience</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3: Across The Street - The Dining Room -->
+            <article class="project-card has-live-link" data-category="restaurant">
+              <a href="across-the-street/" target="_blank" rel="noopener" class="card-link-overlay"
+                aria-label="Open Across The Street - The Dining Room Live Website"></a>
+              <div class="card-media-wrapper">
+                <div class="media-watermark">Dining</div>
+                <div class="live-demo-badge">
+                  <span class="live-dot"></span> Live Demo
+                </div>
+                <img src="assets/across-the-street-showcase.jpg" alt="Across The Street - The Dining Room Website"
+                  class="card-img" width="600" height="380" loading="lazy" decoding="async">
+              </div>
+              <div class="card-info">
+                <div class="card-info-top">
+                  <h3 class="card-title">Across The Street - The Dining Room</h3>
+                  <a href="across-the-street/" target="_blank" rel="noopener" class="project-view-btn"
+                    aria-label="Explore Across The Street Website">
+                    <span>Explore</span>
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                      stroke-width="2.2">
+                      <path d="M7 17L17 7M17 7H7M17 7V17" />
+                    </svg>
+                  </a>
+                </div>
+                <p class="card-desc">European Cottage Dining Sanctuary Crafted To Convert Visitors Into Table
+                  Reservations.</p>
+                <div class="card-tags">
+                  <span class="tag-pill">Hospitality &amp; F&amp;B</span>
+                  <span class="tag-pill">Table Reservation Engine</span>
+                  <span class="tag-pill">Bespoke Dining</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 4: Sterling & Vance LLP Law Firm -->
+            <article class="project-card has-live-link" data-category="legal">
+              <a href="sterling-vance/" target="_blank" rel="noopener" class="card-link-overlay"
+                aria-label="Open Sterling & Vance LLP Live Website"></a>
+              <div class="card-media-wrapper">
+                <div class="media-watermark">Legal</div>
+                <div class="live-demo-badge">
+                  <span class="live-dot"></span> Live Demo
+                </div>
+                <img src="assets/sterling-vance-showcase.jpg?v=2"
+                  alt="Sterling & Vance LLP - Corporate Law & Trial Attorneys Website" class="card-img" width="600"
+                  height="380" loading="lazy" decoding="async">
+              </div>
+              <div class="card-info">
+                <div class="card-info-top">
+                  <h3 class="card-title">Sterling & Vance LLP Law Firm</h3>
+                  <a href="sterling-vance/" target="_blank" rel="noopener" class="project-view-btn"
+                    aria-label="Explore Sterling & Vance Website">
+                    <span>Explore</span>
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                      stroke-width="2.2">
+                      <path d="M7 17L17 7M17 7H7M17 7V17" />
+                    </svg>
+                  </a>
+                </div>
+                <p class="card-desc">Corporate litigation, IP &amp; private wealth law authority portal crafted to
+                  convert high-value retainer inquiries.</p>
+                <div class="card-tags">
+                  <span class="tag-pill">Corporate Law</span>
+                  <span class="tag-pill">Retainer Funnel</span>
+                  <span class="tag-pill">Litigation Counsel</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 5: Roberts Legal LLP Corporate Law -->
+            <article class="project-card has-live-link" data-category="legal">
+              <a href="roberts-legal/" target="_blank" rel="noopener" class="card-link-overlay"
+                aria-label="Open Roberts Legal LLP Live Website"></a>
+              <div class="card-media-wrapper">
+                <div class="media-watermark">Corporate Law</div>
+                <div class="live-demo-badge">
+                  <span class="live-dot"></span> Live Demo
+                </div>
+                <img src="assets/roberts-legal-showcase.jpg" alt="Roberts Legal LLP Corporate Law Website"
+                  class="card-img" width="600" height="380" loading="lazy" decoding="async">
+              </div>
+              <div class="card-info">
+                <div class="card-info-top">
+                  <h3 class="card-title">Roberts Legal LLP</h3>
+                  <a href="roberts-legal/" target="_blank" rel="noopener" class="project-view-btn"
+                    aria-label="Explore Roberts Legal LLP Website">
+                    <span>Explore</span>
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                      stroke-width="2.2">
+                      <path d="M7 17L17 7M17 7H7M17 7V17" />
+                    </svg>
+                  </a>
+                </div>
+                <p class="card-desc">Editorial cross-border corporate law, M&amp;A, and corridor arbitration advisory
+                  portal.</p>
+                <div class="card-tags">
+                  <span class="tag-pill">Corporate Law</span>
+                  <span class="tag-pill">Corridor Filter</span>
+                  <span class="tag-pill">Docket Intake</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 6: Varnam Digital Pvt. Ltd. (Indian Marketing Agency) -->
+            <article class="project-card has-live-link" data-category="agency">
+              <a href="varnam-digital/" target="_blank" rel="noopener" class="card-link-overlay"
+                aria-label="Open Varnam Digital Pvt. Ltd. Live Website"></a>
+              <div class="card-media-wrapper">
+                <div class="media-watermark">Marketing Agency</div>
+                <div class="live-demo-badge">
+                  <span class="live-dot"></span> Live Demo
+                </div>
+                <img src="assets/varnam-digital-showcase.jpg"
+                  alt="Varnam Digital Pvt. Ltd. Indian Marketing Agency Website" class="card-img" width="600"
+                  height="380" loading="lazy" decoding="async">
+              </div>
+              <div class="card-info">
+                <div class="card-info-top">
+                  <h3 class="card-title">Varnam Digital Pvt. Ltd.</h3>
+                  <a href="varnam-digital/" target="_blank" rel="noopener" class="project-view-btn"
+                    aria-label="Explore Varnam Digital Website">
+                    <span>Explore</span>
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                      stroke-width="2.2">
+                      <path d="M7 17L17 7M17 7H7M17 7V17" />
+                    </svg>
+                  </a>
+                </div>
+                <p class="card-desc">Full-funnel Indian brand strategy, performance media, vernacular creator &amp; CRO
+                  agency portal across Bengaluru, Mumbai &amp; NCR.</p>
+                <div class="card-tags">
+                  <span class="tag-pill">Indian Growth Agency</span>
+                  <span class="tag-pill">ROAS Telemetry</span>
+                  <span class="tag-pill">INR / USD Retainers</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 7: Meridian Finance & Wealth Partners -->
+            <article class="project-card has-live-link" data-category="finance">
+              <a href="meridian-finance/" target="_blank" rel="noopener" class="card-link-overlay"
+                aria-label="Open Meridian Finance & Wealth Partners Live Website"></a>
+              <div class="card-media-wrapper">
+                <div class="media-watermark">Finance &amp; Wealth</div>
+                <div class="live-demo-badge">
+                  <span class="live-dot"></span> Live Demo
+                </div>
+                <img src="assets/meridian-finance-showcase.jpg"
+                  alt="Meridian Finance & Wealth Partners Institutional Advisory Website" class="card-img" width="600"
+                  height="380" loading="lazy" decoding="async">
+              </div>
+              <div class="card-info">
+                <div class="card-info-top">
+                  <h3 class="card-title">Meridian Finance &amp; Wealth</h3>
+                  <a href="meridian-finance/" target="_blank" rel="noopener" class="project-view-btn"
+                    aria-label="Explore Meridian Finance Website">
+                    <span>Explore</span>
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                      stroke-width="2.2">
+                      <path d="M7 17L17 7M17 7H7M17 7V17" />
+                    </svg>
+                  </a>
+                </div>
+                <p class="card-desc">Institutional wealth architecture, corporate treasury telemetry, and real-time
+                  multi-currency capital yield modeling.</p>
+                <div class="card-tags">
+                  <span class="tag-pill">Wealth &amp; Treasury</span>
+                  <span class="tag-pill">Yield Projector</span>
+                  <span class="tag-pill">USD / INR Mandates</span>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Specialized Capabilities & Services Section -->
+      <section class="services-section" id="services">
+        <div class="section-container">
+          <div class="services-header">
+            <div class="badge-tag">
+              <span class="badge-dot"></span> Specialized Capabilities &amp; Consulting
+            </div>
+            <h2 class="section-title">Custom Web Development, SaaS Architecture &amp; ServiceNow Solutions</h2>
+            <p class="services-lead-desc">
+              From production-grade multi-tenant SaaS platforms to bespoke high-converting business portals -
+              engineering clean, scalable code that drives real business revenue.
+            </p>
+          </div>
+
+          <div class="services-grid">
+            <!-- Service 1: SaaS Product Architecture -->
+            <div class="service-card glass-card">
+              <div class="service-card-top">
+                <div class="service-num">01</div>
+                <span class="service-category-tag">SaaS &amp; Cloud Systems</span>
+              </div>
+              <h3 class="service-title">SaaS Product Architecture &amp; MVPs</h3>
+              <p class="service-desc">
+                Production-ready SaaS foundations with multi-tenant database schemas, robust authentication, and
+                intuitive operational dashboards.
+              </p>
+              <ul class="service-deliverables">
+                <li><span class="check-icon">&#10003;</span> Multi-tenant database schemas &amp; Row-Level Security</li>
+                <li><span class="check-icon">&#10003;</span> Sub-100ms real-time event streaming &amp; WebSockets</li>
+                <li><span class="check-icon">&#10003;</span> Production-ready from day one with zero vendor lock-in</li>
+              </ul>
+              <div class="service-tech-chips">
+                <span class="service-tech-chip">PostgreSQL</span>
+                <span class="service-tech-chip">Supabase</span>
+                <span class="service-tech-chip">TypeScript</span>
+                <span class="service-tech-chip">Node.js</span>
+              </div>
+              <div class="service-card-actions">
+                <a href="#contact" data-service="SaaS Product Architecture &amp; MVPs" class="btn-service-inquire">
+                  <span>Inquire for Project</span> &rarr;
+                </a>
+                <a href="dineflow/" target="_blank" rel="noopener" class="service-proof-link">
+                  <span>Live Proof: DineFlow</span> &#8599;
+                </a>
+              </div>
+            </div>
+
+            <!-- Service 2: High-Converting Business Platforms -->
+            <div class="service-card glass-card">
+              <div class="service-card-top">
+                <div class="service-num">02</div>
+                <span class="service-category-tag">Enterprise &amp; Growth</span>
+              </div>
+              <h3 class="service-title">High-Converting Business Platforms</h3>
+              <p class="service-desc">
+                Bespoke corporate websites and client acquisition engines engineered for professional practices, legal
+                firms, and consultancies.
+              </p>
+              <ul class="service-deliverables">
+                <li><span class="check-icon">&#10003;</span> High-converting visitor funnels &amp; lead capture systems
+                </li>
+                <li><span class="check-icon">&#10003;</span> Luxury aesthetic craft with bespoke typography &amp; layout
+                </li>
+                <li><span class="check-icon">&#10003;</span> SEO structured data &amp; Google Rich Snippet compliance
+                </li>
+              </ul>
+              <div class="service-tech-chips">
+                <span class="service-tech-chip">Next.js / React</span>
+                <span class="service-tech-chip">Modern CSS</span>
+                <span class="service-tech-chip">Analytics</span>
+                <span class="service-tech-chip">CMS Handoff</span>
+              </div>
+              <div class="service-card-actions">
+                <a href="#contact" data-service="High-Converting Business Platforms" class="btn-service-inquire">
+                  <span>Inquire for Project</span> &rarr;
+                </a>
+                <a href="#projects" class="service-proof-link">
+                  <span>Live Proof: NEXUS &amp; S&amp;V</span> &#8599;
+                </a>
+              </div>
+            </div>
+
+            <!-- Service 3: Full-Stack Web Engineering -->
+            <div class="service-card glass-card">
+              <div class="service-card-top">
+                <div class="service-num">03</div>
+                <span class="service-category-tag">Full-Stack Engineering</span>
+              </div>
+              <h3 class="service-title">Full-Stack Web Engineering</h3>
+              <p class="service-desc">
+                Scalable, secure, and accessible web applications engineered with modern component architectures and
+                clean API integration.
+              </p>
+              <ul class="service-deliverables">
+                <li><span class="check-icon">&#10003;</span> Modular, type-safe frontend &amp; backend codebases</li>
+                <li><span class="check-icon">&#10003;</span> WCAG AA accessibility &amp; resilient cross-device UX</li>
+                <li><span class="check-icon">&#10003;</span> Zero technical debt with maintainable architectures</li>
+              </ul>
+              <div class="service-tech-chips">
+                <span class="service-tech-chip">React</span>
+                <span class="service-tech-chip">TypeScript</span>
+                <span class="service-tech-chip">REST APIs</span>
+                <span class="service-tech-chip">State Engines</span>
+              </div>
+              <div class="service-card-actions">
+                <a href="#contact" data-service="Full-Stack Web Engineering" class="btn-service-inquire">
+                  <span>Inquire for Project</span> &rarr;
+                </a>
+                <a href="#projects" class="service-proof-link">
+                  <span>View Case Studies</span> &#8599;
+                </a>
+              </div>
+            </div>
+
+            <!-- Service 4: 60fps Motion & Interactive UI/UX -->
+            <div class="service-card glass-card">
+              <div class="service-card-top">
+                <div class="service-num">04</div>
+                <span class="service-category-tag">Creative Tech &amp; UI</span>
+              </div>
+              <h3 class="service-title">60fps Motion &amp; Interactive UI/UX</h3>
+              <p class="service-desc">
+                Immersive web experiences featuring smooth scroll physics, WebGL Canvas rendering, and
+                micro-interactions that captivate users.
+              </p>
+              <ul class="service-deliverables">
+                <li><span class="check-icon">&#10003;</span> Buttery-smooth 60fps hardware-accelerated animations</li>
+                <li><span class="check-icon">&#10003;</span> Interactive device simulators &amp; animated visual
+                  pipelines</li>
+                <li><span class="check-icon">&#10003;</span> High-fidelity Figma-to-code pixel-accurate implementation
+                </li>
+              </ul>
+              <div class="service-tech-chips">
+                <span class="service-tech-chip">Canvas / WebGL</span>
+                <span class="service-tech-chip">GSAP Physics</span>
+                <span class="service-tech-chip">CSS Motion</span>
+                <span class="service-tech-chip">Figma</span>
+              </div>
+              <div class="service-card-actions">
+                <a href="#contact" data-service="60fps Motion &amp; Interactive UI/UX" class="btn-service-inquire">
+                  <span>Inquire for Project</span> &rarr;
+                </a>
+                <a href="dineflow/demo.html" target="_blank" rel="noopener" class="service-proof-link">
+                  <span>Live Proof: Simulator</span> &#8599;
+                </a>
+              </div>
+            </div>
+
+            <!-- Service 5: Real-Time APIs & Integrations -->
+            <div class="service-card glass-card">
+              <div class="service-card-top">
+                <div class="service-num">05</div>
+                <span class="service-category-tag">Cloud &amp; Integrations</span>
+              </div>
+              <h3 class="service-title">Real-Time APIs &amp; Integrations</h3>
+              <p class="service-desc">
+                Event-driven microservices, real-time sync engines, third-party payment gateways, and automated webhook
+                pipelines.
+              </p>
+              <ul class="service-deliverables">
+                <li><span class="check-icon">&#10003;</span> PostgreSQL Change Data Capture (CDC) streaming</li>
+                <li><span class="check-icon">&#10003;</span> Zero-fee UPI, Stripe &amp; custom payment gateway wiring
+                </li>
+                <li><span class="check-icon">&#10003;</span> Hardware integration (80mm ESC/POS thermal printing)</li>
+              </ul>
+              <div class="service-tech-chips">
+                <span class="service-tech-chip">WebSockets</span>
+                <span class="service-tech-chip">PostgreSQL CDC</span>
+                <span class="service-tech-chip">Stripe / UPI</span>
+                <span class="service-tech-chip">Webhooks</span>
+              </div>
+              <div class="service-card-actions">
+                <a href="#contact" data-service="Real-Time APIs &amp; Integrations" class="btn-service-inquire">
+                  <span>Inquire for Project</span> &rarr;
+                </a>
+                <a href="dineflow/" target="_blank" rel="noopener" class="service-proof-link">
+                  <span>Live Proof: KDS Sync</span> &#8599;
+                </a>
+              </div>
+            </div>
+
+            <!-- Service 6: Core Web Vitals & SEO Audits -->
+            <div class="service-card glass-card">
+              <div class="service-card-top">
+                <div class="service-num">06</div>
+                <span class="service-category-tag">Performance &amp; SEO</span>
+              </div>
+              <h3 class="service-title">Core Web Vitals &amp; SEO Audits</h3>
+              <p class="service-desc">
+                Comprehensive code-level performance audits, sub-second LCP optimization, asset minification, and Google
+                Rich Snippet schemas.
+              </p>
+              <ul class="service-deliverables">
+                <li><span class="check-icon">&#10003;</span> Guaranteed 95+ Google Lighthouse speed benchmarks</li>
+                <li><span class="check-icon">&#10003;</span> Sub-1.2s Largest Contentful Paint (LCP) page loads</li>
+                <li><span class="check-icon">&#10003;</span> JSON-LD Rich Snippet schema for maximum SERP click-through
+                </li>
+              </ul>
+              <div class="service-tech-chips">
+                <span class="service-tech-chip">Lighthouse 95+</span>
+                <span class="service-tech-chip">JSON-LD</span>
+                <span class="service-tech-chip">Service Worker</span>
+                <span class="service-tech-chip">Web Vitals</span>
+              </div>
+              <div class="service-card-actions">
+                <a href="#contact" data-service="Core Web Vitals &amp; SEO Audits" class="btn-service-inquire">
+                  <span>Inquire for Project</span> &rarr;
+                </a>
+                <a href="dineflow/?section=faq" target="_blank" rel="noopener" class="service-proof-link">
+                  <span>Live Proof: Rich Snippets</span> &#8599;
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Structured Execution Workflow Strip -->
+          <div class="services-process-strip">
+            <div class="process-strip-header">
+              <span class="process-eyebrow">Structured Execution Workflow</span>
+              <h3 class="process-title">How Every Project Moves From Blueprint to Production</h3>
+            </div>
+            <div class="process-steps-grid">
+              <div class="process-step-item">
+                <div class="process-step-num">Step 01</div>
+                <div class="process-step-name">Discovery &amp; Blueprint</div>
+                <p class="process-step-desc">Deep-dive into business goals, user personas, technical constraints, and
+                  deliverable milestones.</p>
+              </div>
+              <div class="process-step-item">
+                <div class="process-step-num">Step 02</div>
+                <div class="process-step-name">System Architecture</div>
+                <p class="process-step-desc">Database schema design, UX wireframing, component hierarchy, and API
+                  contract specification.</p>
+              </div>
+              <div class="process-step-item">
+                <div class="process-step-num">Step 03</div>
+                <div class="process-step-name">Agile Sprints &amp; CI/CD</div>
+                <p class="process-step-desc">Clean, type-safe engineering with continuous deployment, testing, and
+                  weekly progress previews.</p>
+              </div>
+              <div class="process-step-item">
+                <div class="process-step-num">Step 04</div>
+                <div class="process-step-name">Production &amp; Handover</div>
+                <p class="process-step-desc">Core Web Vitals optimization, zero-downtime deployment, analytics tracking,
+                  and documentation.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Engagement Pricing Tiers & Timelines (Point 11 + Geo Currency Switcher) -->
+          <div class="engagement-tiers-block" id="services-pricing">
+            <div class="tiers-header">
               <div class="badge-tag">
-                <span class="badge-dot"></span> Legal & Trust
+                <span class="badge-dot"></span> Transparent Investment &amp; Timelines
               </div>
-              <h3 id="modal-title" class="modal-title">Privacy Policy</h3>
+              <h3 class="tiers-title">Engagement Tiers for Websites, SaaS MVPs &amp; Enterprise Systems</h3>
+              <p class="tiers-subtitle">Fixed-scope milestones with weekly staging previews across US, UK, EU, UAE, and
+                India timezones.</p>
+              <div class="tiers-currency-switcher" role="group" aria-label="Pricing Currency Switcher">
+                <button type="button" class="tiers-curr-btn active" id="tiers-btn-usd" data-curr="USD">$ USD
+                  Global</button>
+                <button type="button" class="tiers-curr-btn" id="tiers-btn-inr" data-curr="INR">&#8377; INR
+                  India</button>
+              </div>
             </div>
-            <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close dialog">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <path d="M18 6L6 18M6 6l12 12" />
-              </svg>
-            </button>
+
+            <div class="tiers-grid">
+              <article class="tier-card glass-card" data-usd-title="Custom Business Website"
+                data-inr-title="5-Page Business Website" data-usd-price="$1,500 &ndash; $3,500"
+                data-inr-price="&#8377;4,999" data-usd-time="Timeline: 2 &ndash; 3 Weeks"
+                data-inr-time="Up to 5 Pages &bull; 3 &ndash; 5 Days"
+                data-usd-list="Custom responsive UI/UX tailored to your brand|Conversion funnel, lead capture &amp; calendar booking|Technical SEO, Schema.org JSON-LD &amp; 95+ Lighthouse|Mobile-first layout &amp; analytics tracking"
+                data-inr-list="Responsive on all devices (Mobile, Tablet &amp; Desktop)|WhatsApp Business chat &amp; inquiry integration|Google Map embed &amp; location pin|Lead form, SSL &amp; clean Google-ready SEO">
+                <div>
+                  <span class="tier-badge">Launch Tier</span>
+                  <h4 class="tier-name">Custom Business Website</h4>
+                  <div class="tier-price">$1,500 &ndash; $3,500</div>
+                  <div class="tier-timeline">Timeline: 2 &ndash; 3 Weeks</div>
+                  <ul class="tier-list">
+                    <li><span class="check-icon">&#10003;</span> Custom responsive UI/UX tailored to your brand</li>
+                    <li><span class="check-icon">&#10003;</span> Conversion funnel, lead capture &amp; calendar booking
+                    </li>
+                    <li><span class="check-icon">&#10003;</span> Technical SEO, Schema.org JSON-LD &amp; 95+ Lighthouse
+                    </li>
+                    <li><span class="check-icon">&#10003;</span> Mobile-first layout &amp; analytics tracking</li>
+                  </ul>
+                </div>
+                <button type="button" class="tier-cta-btn btn-service-inquire" data-service="New Website Development"
+                  data-usd-budget="$1,500 - $3,500 (Starter / MVP)"
+                  data-inr-budget="&#8377;4,999 (5-Page Business Starter)"
+                  data-budget="$1,500 - $3,500 (Starter / MVP)">
+                  Request Launch Scope &rarr;
+                </button>
+              </article>
+
+              <article class="tier-card tier-card-featured glass-card" data-usd-title="Full-Stack SaaS MVP / E-Commerce"
+                data-inr-title="Dynamic / Booking / E-Commerce" data-usd-price="$3,500 &ndash; $7,500"
+                data-inr-price="&#8377;14,999 &ndash; &#8377;29,999" data-usd-time="Timeline: 4 &ndash; 6 Weeks"
+                data-inr-time="6&ndash;12 Pages &bull; 7 &ndash; 14 Days">
+                <div>
+                  <span class="tier-badge tier-badge-featured">Most Popular</span>
+                  <h4 class="tier-name">Full-Stack SaaS MVP / E-Commerce</h4>
+                  <div class="tier-price">$3,500 &ndash; $7,500</div>
+                  <div class="tier-timeline">Timeline: 4 &ndash; 6 Weeks</div>
+                  <ul class="tier-list">
+                    <li><span class="check-icon">&#10003;</span> Multi-tenant auth, roles &amp; PostgreSQL/Supabase
+                      schema</li>
+                    <li><span class="check-icon">&#10003;</span> Real-time dashboards, WebSockets &amp; admin panels
+                    </li>
+                    <li><span class="check-icon">&#10003;</span> Stripe, Razorpay, or UPI payment gateway integration
+                    </li>
+                    <li><span class="check-icon">&#10003;</span> Weekly sprint previews &amp; zero-downtime launch</li>
+                  </ul>
+                </div>
+                <button type="button" class="tier-cta-btn tier-cta-featured btn-service-inquire"
+                  data-service="SaaS Product Architecture &amp; MVPs"
+                  data-usd-budget="$3,500 - $7,500 (Full-Stack / E-commerce)"
+                  data-inr-budget="&#8377;15,000&#8211;&#8377;30,000"
+                  data-budget="$3,500 - $7,500 (Full-Stack / E-commerce)">
+                  Scope Your SaaS MVP &rarr;
+                </button>
+              </article>
+
+              <article class="tier-card glass-card" data-usd-title="Enterprise &amp; ServiceNow Architecture"
+                data-inr-title="Custom SaaS / Enterprise Platform" data-usd-price="$7,500 &ndash; $15,000+"
+                data-inr-price="&#8377;30,000 &ndash; &#8377;50,000+" data-usd-time="Timeline: 6 &ndash; 10+ Weeks"
+                data-inr-time="Timeline: 3 &ndash; 6+ Weeks">
+                <div>
+                  <span class="tier-badge">Enterprise Scale</span>
+                  <h4 class="tier-name">Enterprise &amp; ServiceNow Architecture</h4>
+                  <div class="tier-price">$7,500 &ndash; $15,000+</div>
+                  <div class="tier-timeline">Timeline: 6 &ndash; 10+ Weeks</div>
+                  <ul class="tier-list">
+                    <li><span class="check-icon">&#10003;</span> ServiceNow ITSM/CSM/SPM &amp; Scripted REST APIs</li>
+                    <li><span class="check-icon">&#10003;</span> High-throughput workflows, AI agents &amp; audit logs
+                    </li>
+                    <li><span class="check-icon">&#10003;</span> CI/CD hardening, RBAC security &amp; Web Vitals SLA
+                    </li>
+                    <li><span class="check-icon">&#10003;</span> Dedicated senior engineering partner support</li>
+                  </ul>
+                </div>
+                <button type="button" class="tier-cta-btn btn-service-inquire"
+                  data-service="ServiceNow Platform Consultation"
+                  data-usd-budget="$7,500 - $15,000+ (Enterprise &amp; AI)"
+                  data-inr-budget="&#8377;30,000&#8211;&#8377;50,000"
+                  data-budget="$7,500 - $15,000+ (Enterprise &amp; AI)">
+                  Book Executive Call &rarr;
+                </button>
+              </article>
+            </div>
+
+            <div class="services-inr-note glass-card">
+              <span><strong>India &amp; Global Fast-Track:</strong> Want a quick estimate or async review of your
+                current site?</span>
+              <div class="tiers-quick-actions">
+                <a href="https://wa.me/919905608257?text=Hi%20Debashish%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20website%20or%20SaaS%20project."
+                  target="_blank" rel="noopener noreferrer" class="inr-quick-btn inr-whatsapp-btn">
+                  Chat on WhatsApp &#8599;
+                </a>
+                <button type="button" class="inr-quick-btn btn-service-inquire"
+                  data-service="Core Web Vitals &amp; SEO Audits" data-usd-budget="Flexible / Open for Discussion"
+                  data-inr-budget="Flexible / Open for Discussion">
+                  Free 5-Min Speed &amp; UX Audit &rarr;
+                </button>
+                <a href="/website-development-india" class="inr-quick-btn">India INR Plans &rarr;</a>
+                <a href="/servicenow-consultant" class="inr-quick-btn">ServiceNow Hub &rarr;</a>
+              </div>
+            </div>
           </div>
 
-          <div class="modal-body" id="modal-body">
-            <!-- Dynamic Content Injected via main.js -->
+          <!-- Web Development & ServiceNow FAQ (Point 11, Synced with FAQPage JSON-LD) -->
+          <div class="portfolio-faq-block" id="services-faq">
+            <div class="tiers-header">
+              <div class="badge-tag">
+                <span class="badge-dot"></span> Common Questions
+              </div>
+              <h3 class="tiers-title">Web Development &amp; ServiceNow FAQ</h3>
+            </div>
+
+            <div class="portfolio-faq-grid">
+              <details class="portfolio-faq-item glass-card" open>
+                <summary>How much does custom website development or a SaaS MVP cost with Debashish Paul?<span
+                    class="faq-plus">+</span></summary>
+                <p class="faq-body">Fixed-scope engagement pricing depends on your project complexity and region. Use
+                  the $ USD Global / &#8377; INR India currency toggle in the pricing tiers above for transparent
+                  packages, timelines, and deliverables, or explore regional INR packages on the <a
+                    href="website-development-india" style="color:#f59e0b;font-weight:600;text-decoration:none;">India
+                    Website Development</a> page.</p>
+              </details>
+
+              <details class="portfolio-faq-item glass-card">
+                <summary>What is the typical delivery timeline for a website or SaaS platform?<span
+                    class="faq-plus">+</span></summary>
+                <p class="faq-body">High-converting business websites typically launch in 2 to 3 weeks. Full-stack SaaS
+                  MVPs with multi-tenant authentication, database schemas, and real-time dashboards typically take 4 to
+                  6 weeks, with weekly sprint previews.</p>
+              </details>
+
+              <details class="portfolio-faq-item glass-card">
+                <summary>Do you build industry-specific platforms for restaurants, law firms, finance, marketing
+                  agencies, and engineering firms?<span class="faq-plus">+</span></summary>
+                <p class="faq-body">Yes. Proven live systems include DineFlow (zero-commission QR restaurant ordering
+                  &amp; Kitchen KDS), Meridian Finance &amp; Wealth Partners (wealth &amp; treasury advisory), Varnam
+                  Digital Pvt. Ltd. (Indian brand &amp; performance growth agency), Roberts Legal LLP (cross-border
+                  M&amp;A &amp; arbitration), Sterling &amp; Vance LLP, NEXUS Engineering &amp; Advisory, Leaf &amp;
+                  Life Caf&eacute;, and Across The Street Dining.</p>
+              </details>
+
+              <details class="portfolio-faq-item glass-card">
+                <summary>Can you integrate ServiceNow workflows or custom APIs into web applications?<span
+                    class="faq-plus">+</span></summary>
+                <p class="faq-body">Yes. With over 8 years of enterprise ServiceNow experience (ITSM, CSM, SPM, Scoped
+                  Apps, and Scripted REST APIs) at TCS and Wipro, Debashish Paul architects seamless integrations
+                  between custom web apps, Stripe/UPI gateways, Supabase/PostgreSQL, and ServiceNow.</p>
+              </details>
+
+              <details class="portfolio-faq-item glass-card">
+                <summary>Are your websites optimized for Google SEO, Core Web Vitals, and AI search?<span
+                    class="faq-plus">+</span></summary>
+                <p class="faq-body">Every build targets 95+ Google Lighthouse performance scores, sub-1.2s Largest
+                  Contentful Paint (LCP), semantic HTML5 structure, Schema.org JSON-LD rich snippets, and clean markup
+                  discoverable by both search engines and AI search platforms.</p>
+              </details>
+
+              <details class="portfolio-faq-item glass-card">
+                <summary>Do international clients in the US, UK, EU, UAE, and India work with you directly?<span
+                    class="faq-plus">+</span></summary>
+                <p class="faq-body">Yes. Clients across the US, UK, Canada, Europe, UAE, Singapore, and India
+                  collaborate directly with Debashish Paul with timezone overlap, async-first sprint visibility, and
+                  &lt;24h response times.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials Section -->
+      <section class="testimonials-section" id="testimonials">
+        <div class="section-container">
+          <div class="section-header-center">
+            <div class="badge-tag">
+              <span class="badge-dot"></span> Peer & Client Endorsements
+            </div>
+            <h2 class="section-title">Endorsements from Engineering Leaders & Clients</h2>
           </div>
 
-          <div class="modal-footer">
-            <button type="button" class="btn-primary modal-action-btn" id="modal-action-btn">
-              <span>Got it, close</span>
-            </button>
+          <!-- Horizontal Right-to-Left Slider Container -->
+          <div class="testimonials-slider-container">
+            <div class="testimonials-track" id="testimonials-track">
+
+              <!-- Card 1: Enterprise Architecture -->
+              <div class="testimonial-card glass-card">
+                <div class="card-top-meta">
+                  <div class="stars">★★★★★</div>
+                  <span class="tag-pill testimonial-tag">Enterprise Systems</span>
+                </div>
+                <p class="quote">"Debashish is an exceptional senior software engineer who bridges complex architectural
+                  requirements with clean, scalable frontend systems. His deep focus on web performance, zero technical
+                  debt, and enterprise-grade code quality makes him a tremendous asset to any mission-critical
+                  platform."</p>
+                <div class="client-info">
+                  <strong>Rajesh Sengupta</strong>
+                  <span>Principal Solutions Architect, TATA Consultancy Services</span>
+                </div>
+              </div>
+
+              <!-- Card 2: UI/UX & Motion -->
+              <div class="testimonial-card glass-card">
+                <div class="card-top-meta">
+                  <div class="stars">★★★★★</div>
+                  <span class="tag-pill testimonial-tag">UI/UX & 60fps Motion</span>
+                </div>
+                <p class="quote">"Working alongside Debashish on complex digital interfaces has been incredible. He
+                  possesses a rare talent for micro-interactions and translates high-fidelity Figma prototypes into
+                  buttery-smooth 60fps web experiences that run effortlessly across all mobile and desktop devices."</p>
+                <div class="client-info">
+                  <strong>Priya Nair</strong>
+                  <span>Senior Frontend Lead, Enterprise Digital Practice</span>
+                </div>
+              </div>
+
+              <!-- Card 3: Delivery Leadership -->
+              <div class="testimonial-card glass-card">
+                <div class="card-top-meta">
+                  <div class="stars">★★★★★</div>
+                  <span class="tag-pill testimonial-tag">Delivery Leadership</span>
+                </div>
+                <p class="quote">"Debashish consistently demonstrates exceptional ownership from sprint planning to
+                  production release. He anticipates edge cases before they surface, communicates transparently with
+                  global stakeholders, and delivers high-performance milestones ahead of schedule."</p>
+                <div class="client-info">
+                  <strong>Amitav Roy</strong>
+                  <span>Senior Delivery Manager, Global Technology Solutions</span>
+                </div>
+              </div>
+
+              <!-- Card 4: Client Consulting -->
+              <div class="testimonial-card glass-card">
+                <div class="card-top-meta">
+                  <div class="stars">★★★★★</div>
+                  <span class="tag-pill testimonial-tag">Client Acquisition</span>
+                </div>
+                <p class="quote">"Debashish transformed our digital presence into a genuine client acquisition engine.
+                  His engineering precision, aesthetic craft, and consultative speed doubled our inbound client
+                  consultation inquiries within the first month of going live."</p>
+                <div class="client-info">
+                  <strong>Siddharth Mehta</strong>
+                  <span>Founder & Managing Director, Apex Digital Consulting</span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Slider Controls -->
+            <div class="slider-controls">
+              <button class="slider-btn prev-btn" id="slider-prev" aria-label="Previous Testimonial">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <div class="slider-dots" id="slider-dots"></div>
+              <button class="slider-btn next-btn" id="slider-next" aria-label="Next Testimonial">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
           </div>
+
+        </div>
+      </section>
+
+      <!-- Contact & Lead Capture Form Section -->
+      <section class="contact-section" id="contact">
+        <div class="section-container">
+          <div class="contact-grid">
+
+            <!-- Left Column: Contact Intro & Direct Channels -->
+            <div class="contact-info-col">
+              <div class="badge-tag">
+                <span class="badge-dot"></span> Get In Touch
+              </div>
+              <h2 class="section-title">Let's Build Something Extraordinary Together</h2>
+              <p class="contact-subtitle">
+                Have an upcoming project, engineering challenge, or idea? Fill out the form and I'll get back to you
+                within 24 hours.
+              </p>
+
+              <div class="contact-channels">
+                <a href="https://calendly.com/pauldebashish522/15min" target="_blank" rel="noopener noreferrer"
+                  onclick="Calendly.initPopupWidget({url: 'https://calendly.com/pauldebashish522/15min'});return false;"
+                  class="channel-card channel-card-interactive glass-card" title="Book a 15-Min Discovery Call">
+                  <div class="channel-icon accent-gold-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
+                      <line x1="16" x2="16" y1="2" y2="6" />
+                      <line x1="8" x2="8" y1="2" y2="6" />
+                      <line x1="3" x2="21" y1="10" y2="10" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="channel-label">Schedule a Call</span>
+                    <span class="channel-val highlight-gold">Book 15-Min Discovery Call ↗</span>
+                  </div>
+                </a>
+
+                <div class="channel-card glass-card">
+                  <div class="channel-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect width="20" height="16" x="2" y="4" rx="2" />
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="channel-label">Email Directly</span>
+                    <a href="mailto:pauldebashish115@gmail.com" class="channel-val">pauldebashish115@gmail.com</a>
+                  </div>
+                </div>
+
+                <div class="channel-card glass-card">
+                  <div class="channel-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="channel-label">Availability & Timezone</span>
+                    <span class="channel-val">Global Remote • US / UK / Global Timezone Overlap</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Social Media Visual Connect Circles -->
+              <div class="contact-social-circles-wrapper">
+                <span class="social-circles-label">Find me on</span>
+                <div class="social-circles-row">
+                  <!-- LinkedIn -->
+                  <a href="https://www.linkedin.com/in/debashishpaul24/" target="_blank" rel="noopener noreferrer"
+                    class="social-circle-btn linkedin" aria-label="LinkedIn" title="Connect on LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.64 1.64 0 1 0 0-3.28 1.64 1.64 0 0 0 0 3.28m1.4 9.74v-8.37H5.06v8.37h2.8z" />
+                    </svg>
+                  </a>
+
+                  <!-- WhatsApp -->
+                  <a href="https://wa.me/919905608257" target="_blank" rel="noopener noreferrer"
+                    class="social-circle-btn whatsapp" aria-label="WhatsApp" title="Chat on WhatsApp (+91 99056 08257)">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.64c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.25-1.49-1.4-1.74-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.45 1.03 2.62.13.17 1.78 2.72 4.31 3.81.6.26 1.07.42 1.44.54.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.29z" />
+                    </svg>
+                  </a>
+
+                  <!-- Facebook -->
+                  <a href="https://www.facebook.com/debashish.paul24/" target="_blank" rel="noopener noreferrer"
+                    class="social-circle-btn facebook" aria-label="Facebook" title="Visit Facebook Profile">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95C18.05 21.45 22 17.19 22 12z" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <div class="response-pledge">
+                <span class="pulse-indicator"></span>
+                <span>Available globally · Async-first workflow · Rapid 24h inquiry response</span>
+              </div>
+            </div>
+
+            <!-- Right Column: Interactive Lead Generation Form -->
+            <div class="contact-form-col">
+              <div class="form-card glass-card">
+                <form id="contact-form" class="contact-form" action="/api/lead" method="POST">
+                  <input type="text" name="hp_website" tabindex="-1" autocomplete="off" aria-hidden="true"
+                    style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;padding:0;border:0;opacity:0;overflow:hidden;pointer-events:none;">
+
+                  <!-- Row 1: Name (Req) & Business Name -->
+                  <div class="form-row">
+                    <div class="form-group">
+                      <div class="form-label-row">
+                        <label for="lead-name" class="form-label">Name <span class="req">*</span></label>
+                      </div>
+                      <input type="text" id="lead-name" name="name" class="form-input" placeholder="e.g. Alex Morgan"
+                        required autocomplete="name">
+                    </div>
+                    <div class="form-group">
+                      <div class="form-label-row">
+                        <label for="lead-business" class="form-label">Business / Organization</label>
+                      </div>
+                      <input type="text" id="lead-business" name="business_name" class="form-input"
+                        placeholder="e.g. Enterprise IT / Startup" autocomplete="organization">
+                    </div>
+                  </div>
+
+                  <!-- Row 2: Work Email (Req) & Phone / WhatsApp -->
+                  <div class="form-row">
+                    <div class="form-group">
+                      <div class="form-label-row">
+                        <label for="lead-email" class="form-label">Email <span class="req">*</span></label>
+                      </div>
+                      <input type="email" id="lead-email" name="email" class="form-input"
+                        placeholder="e.g. alex@gmail.com" required autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                      <div class="form-label-row">
+                        <label for="lead-phone" class="form-label">Phone / WhatsApp</label>
+                      </div>
+                      <div class="phone-input-wrapper">
+                        <span class="phone-flag-prefix" id="phone-flag-icon" title="Country Flag">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                            <path d="M2 12h20" />
+                          </svg>
+                        </span>
+                        <input type="tel" id="lead-phone" name="phone" class="form-input phone-input-with-flag"
+                          placeholder="+1 (555) 000-0000" autocomplete="tel" inputmode="tel">
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Row 3: Service Required & Estimated Scope/Budget -->
+                  <div class="form-row">
+                    <div class="form-group">
+                      <div class="form-label-row">
+                        <label for="lead-service" class="form-label">Service Required <span class="req">*</span></label>
+                      </div>
+                      <select id="lead-service" name="service" class="form-select">
+                        <option value="New Website Development" selected>🌐 Website Development / Redesign</option>
+                        <option value="DineFlow QR Restaurant OS &amp; Pilot">🍽️ DineFlow QR Restaurant OS &amp; Free
+                          Pilot</option>
+                        <option value="ServiceNow Platform Consultation">⚡ ServiceNow Platform Consultation (ITSM,
+                          Portal, Scoped Apps)</option>
+                        <option value="SaaS Product Architecture &amp; MVPs">🚀 SaaS Product Architecture &amp; MVPs
+                        </option>
+                        <option value="High-Converting Business Platforms">💼 High-Converting Business Platforms
+                        </option>
+                        <option value="Core Web Vitals &amp; SEO Audits">🔍 Architecture, Performance &amp; Security
+                          Audit</option>
+                        <option value="Other / Custom Requirement">💬 Other Strategic Advisory / Custom Project</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <div class="form-label-row">
+                        <label for="lead-budget" class="form-label" id="budget-label">Estimated Budget</label>
+                        <div class="currency-switcher" id="currency-switcher" role="group"
+                          aria-label="Currency Switcher">
+                          <button type="button" class="curr-btn active" id="curr-btn-usd" data-curr="USD">$ USD</button>
+                          <button type="button" class="curr-btn" id="curr-btn-inr" data-curr="INR">₹ INR</button>
+                        </div>
+                      </div>
+                      <select id="lead-budget" name="budget" class="form-select">
+                        <option value="Flexible / Open for Discussion">Flexible / Open to Discuss on Call</option>
+                        <option value="$1,500 - $3,500 (Starter / MVP)">$1,500 – $3,500 (Starter / MVP Platform)
+                        </option>
+                        <option value="$3,500 - $7,500 (Full-Stack / E-commerce)">$3,500 – $7,500 (Full-Stack &amp;
+                          E-commerce)</option>
+                        <option value="$7,500 - $15,000+ (Enterprise & AI)">$7,500 – $15,000+ (Enterprise Architecture /
+                          Scoped Apps)</option>
+                        <option value="Flexible Hourly / Advisory">Flexible Hourly / Retainer Advisory</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <!-- Row 4: Tell us about your requirement (Req) with Adaptive Placeholder -->
+                  <div class="form-group">
+                    <div class="form-label-row">
+                      <label for="lead-message" class="form-label">Project Brief / Requirement <span
+                          class="req">*</span></label>
+                    </div>
+                    <textarea id="lead-message" name="message" class="form-textarea" rows="4"
+                      placeholder="Describe your vision, target deliverables, timeline, or current challenges..."
+                      required></textarea>
+                  </div>
+
+                  <!-- Row 5: Attach Reference Files or Wireframes (Compact Horizontal Pill) -->
+                  <div class="form-group">
+                    <div class="form-label-row">
+                      <label for="file-input" id="file-input-label" class="form-label">Attach Reference Files or
+                        Wireframes</label>
+                    </div>
+                    <div class="upload-zone upload-zone-compact" id="upload-zone">
+                      <input type="file" id="file-input" name="file" class="upload-input-file"
+                        accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp,.zip" multiple
+                        aria-label="Attach Reference Files or Wireframes">
+                      <div class="upload-compact-content">
+                        <div class="upload-compact-left">
+                          <svg class="upload-compact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                              d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+                          </svg>
+                          <span class="upload-compact-prompt">Drag &amp; drop or <span class="browse-link">Browse
+                              files</span></span>
+                        </div>
+                        <span class="upload-compact-badge">Up to 5 files · Max 3MB</span>
+                      </div>
+                    </div>
+
+                    <!-- Multi-File Preview Chip List -->
+                    <div class="file-preview-list" id="file-preview-list" aria-live="polite"></div>
+                  </div>
+
+                  <button type="submit" id="submit-btn" class="btn-primary form-submit-btn">
+                    <span class="btn-text">Get a Free Consultation</span>
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <path d="M7 17L17 7M17 7H7M17 7V17" />
+                    </svg>
+                    <span class="btn-spinner" aria-hidden="true"></span>
+                  </button>
+
+                  <!-- Instant Calendly Discovery Call Fast-Track -->
+                  <div class="form-calendly-fasttrack">
+                    <span>Prefer an instant discussion?</span>
+                    <a href="https://calendly.com/pauldebashish522/15min" target="_blank" rel="noopener noreferrer"
+                      class="calendly-link">
+                      <span>⚡ Book 15-Min Discovery Call ↗</span>
+                    </a>
+                  </div>
+
+                  <!-- Feedback status notice -->
+                  <div id="form-feedback" class="form-feedback" style="display: none;"></div>
+
+                </form>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer Section -->
+      <footer class="footer-section">
+        <div class="section-container">
+          <div class="footer-bottom">
+            <div class="footer-left">
+              <a href="/" class="logo" aria-label="Debashish Paul Homepage">DEBASHISH</a>
+              <p class="copyright">© 2026 Debashish Paul • Admirers Creation – AI & Digital Solutions. All Rights
+                Reserved.</p>
+              <div class="footer-legal-links">
+                <button type="button" class="legal-link-btn" id="open-privacy-btn">Privacy Policy</button>
+                <span class="legal-separator">•</span>
+                <button type="button" class="legal-link-btn" id="open-terms-btn">Terms of Service</button>
+                <span class="legal-separator">•</span>
+                <button type="button" class="legal-link-btn" id="open-cookies-btn">Cookie Settings</button>
+              </div>
+            </div>
+            <div class="footer-links">
+              <a href="/about">About</a>
+              <a href="/projects">Projects</a>
+              <a href="/services">Services</a>
+              <a href="/testimonials">Testimonials</a>
+              <a href="/contact">Contact</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+    </div> <!-- /.content-glass-flow -->
+
+  </div>
+
+  <!-- Reusable Frosted Glass Legal Modal (Privacy Policy & Terms of Service) -->
+  <div id="legal-modal" class="legal-modal" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="modal-title">
+    <div class="legal-modal-backdrop" id="modal-backdrop"></div>
+    <div class="legal-modal-container">
+      <div class="legal-modal-card glass-card">
+        <div class="modal-header">
+          <div class="modal-header-info">
+            <div class="badge-tag">
+              <span class="badge-dot"></span> Legal & Trust
+            </div>
+            <h3 id="modal-title" class="modal-title">Privacy Policy</h3>
+          </div>
+          <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close dialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body" id="modal-body">
+          <!-- Dynamic Content Injected via main.js -->
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-primary modal-action-btn" id="modal-action-btn">
+            <span>Got it, close</span>
+          </button>
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- Floating Back to Top Button -->
-    <button type="button" id="back-to-top" class="back-to-top-btn" aria-label="Scroll to top of page"
-      title="Back to Top">
-      <svg class="back-to-top-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-        stroke-linecap="round" stroke-linejoin="round">
-        <path d="M18 15l-6-6-6 6" />
-      </svg>
-    </button>
+  <!-- Floating Back to Top Button -->
+  <button type="button" id="back-to-top" class="back-to-top-btn" aria-label="Scroll to top of page" title="Back to Top">
+    <svg class="back-to-top-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 15l-6-6-6 6" />
+    </svg>
+  </button>
 
-    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
-    <script src="contact-attachments.js?v=1"></script>
-    <script src="cookie-consent.js?v=1" defer></script>
-    <script src="main.js?v=61"></script>
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+  <script src="contact-attachments.js?v=1"></script>
+  <script src="cookie-consent.js?v=1" defer></script>
+  <script src="main.js?v=61"></script>
 </body>
 
 </html>
