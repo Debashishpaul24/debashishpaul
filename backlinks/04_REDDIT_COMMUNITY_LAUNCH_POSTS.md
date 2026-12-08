@@ -16,7 +16,7 @@ Hey r/SideProject,
 
 I've been working on **DineFlow**, a zero-commission QR table ordering and real-time kitchen operations SaaS for restaurants: https://www.debashishpaul.in/dineflow/
 
-One of the biggest issues with pitching SaaS to restaurant owners or tech enthusiasts is the onboarding hurdle—nobody wants to sign up, configure a menu, or wait for an email link just to see how the system works.
+One of the biggest issues with pitching SaaS to restaurant owners or tech enthusiasts is the onboarding hurdle - nobody wants to sign up, configure a menu, or wait for an email link just to see how the system works.
 
 To solve this, I built an interactive **Dual-Device Sandbox**: https://www.debashishpaul.in/dineflow/?view=demo
 
@@ -29,7 +29,7 @@ Would love any thoughts on the UX, latency feel, or features that would make thi
 
 ---
 
-## 2. Subreddit: `r/webdev` (Post on "Showoff Saturday" — Strict Single-Link Compliant)
+## 2. Subreddit: `r/webdev` (Post on "Showoff Saturday" - Strict Single-Link Compliant)
 
 - **Post Title**: `[Showoff Saturday] Building a sub-50ms real-time Kitchen Display System (KDS) & thermal ESC/POS print engine in pure vanilla JS (no frameworks)`
 - **Body Text**:
@@ -39,7 +39,7 @@ Happy Saturday r/webdev!
 
 I wanted to share an architecture experiment I took to production: **DineFlow**, a browser-based digital dining and real-time kitchen operations platform.
 
-A lot of modern B2B SaaS defaults to heavy frontend frameworks with multi-megabyte bundles. But in restaurant dining rooms—where staff tablets and guest phones run on spotty café Wi-Fi—bundle weight, hydration lag, and layout shifts kill UX.
+A lot of modern B2B SaaS defaults to heavy frontend frameworks with multi-megabyte bundles. But in restaurant dining rooms - where staff tablets and guest phones run on spotty café Wi-Fi - bundle weight, hydration lag, and layout shifts kill UX.
 
 Here are the key architectural decisions:
 
@@ -69,7 +69,7 @@ Over the last few years, major delivery aggregators have aggressively expanded i
 
 I engineered **DineFlow** to provide a direct, zero-commission alternative:
 - **Zero App Download**: Diners scan a table tent QR code and the menu launches instantly as a lightweight PWA.
-- **Direct UPI Billing**: 100% of the customer's payment settles directly into the restaurant's merchant account—zero middleman percentage cuts.
+- **Direct UPI Billing**: 100% of the customer's payment settles directly into the restaurant's merchant account - zero middleman percentage cuts.
 - **Real-Time KDS**: Table orders route to the kitchen line in under 50ms with acoustic chimes and 5-stage cooking tracking.
 
 To make sales frictionless without requiring venue onboarding or sales calls, I built an interactive dual-device simulator where you can test both the guest phone and kitchen KDS side-by-side in real time:

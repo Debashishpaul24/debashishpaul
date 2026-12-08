@@ -118,14 +118,14 @@
 
   const BUDGET_TIERS = {
     INR: [
-      '₹75,000/mo — Launch Sprint',
-      '₹1,45,000/mo — Scale Pod',
-      '₹2,80,000+/mo — National Mandate'
+      '₹75,000/mo - Launch Sprint',
+      '₹1,45,000/mo - Scale Pod',
+      '₹2,80,000+/mo - National Mandate'
     ],
     USD: [
-      '$1,450/mo — Launch Sprint',
-      '$2,850/mo — Scale Pod',
-      '$5,500+/mo — National Mandate'
+      '$1,450/mo - Launch Sprint',
+      '$2,850/mo - Scale Pod',
+      '$5,500+/mo - National Mandate'
     ]
   };
 

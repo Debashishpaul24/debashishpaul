@@ -1,4 +1,4 @@
-# Debashish Paul — Enterprise Web Engineering & Flagship SaaS Portfolio
+# Debashish Paul - Enterprise Web Engineering & Flagship SaaS Portfolio
 
 [![Live Production](https://img.shields.io/badge/Live-debashishpaul.in-0ea5e9?style=for-the-badge&logo=googlechrome&logoColor=white)](https://www.debashishpaul.in/)
 [![Dual-Device Sandbox](https://img.shields.io/badge/DineFlow_Sandbox-Live_Demo-E5A93C?style=for-the-badge&logo=fastapi&logoColor=white)](https://www.debashishpaul.in/dineflow/?view=demo)
@@ -7,7 +7,7 @@
 
 A high-performance personal portfolio, client showcase, and commercial SaaS platform engineered by **Debashish Paul**, Senior Software Engineer at **TATA Consultancy Services (TCS)** (Ex-Software Engineer at **Wipro Technologies**).
 
-Built entirely with zero heavy frontend framework dependencies—delivering lightning-fast load times, 60 FPS hardware-accelerated animations, production-grade SaaS prototypes, and comprehensive enterprise SEO infrastructure.
+Built entirely with zero heavy frontend framework dependencies - delivering lightning-fast load times, 60 FPS hardware-accelerated animations, production-grade SaaS prototypes, and comprehensive enterprise SEO infrastructure.
 
 ---
 
@@ -103,7 +103,7 @@ Animated Portfolio website/
 ├── google_apps_script.js      # Production Google Apps Script backend for Google Sheets CRM & Gmail
 ├── site.webmanifest           # PWA web manifest specification
 │
-├── dineflow/                  # Flagship SaaS Platform — DineFlow
+├── dineflow/                  # Flagship SaaS Platform - DineFlow
 │   ├── index.html             # SaaS showcase landing page & interactive ROI calculator
 │   ├── demo.html              # Live Dual-Device Sandbox (iPhone 16 Pro + Kitchen KDS Kanban)
 │   ├── style.css              # Dedicated DineFlow styling & responsive layouts

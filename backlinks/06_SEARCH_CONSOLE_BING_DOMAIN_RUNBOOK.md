@@ -12,7 +12,7 @@ After pushing to `main` and waiting ~60–90 seconds for Vercel to finish deploy
 .\scripts\verify-live-production.ps1
 ```
 
-Confirm every URL—including `/llms.txt`, `/robots.txt`, `/sitemap.xml`, `/BingSiteAuth.xml`, and `/7a9f3e2c8b414d609a5c1f82e4d7093b.txt`—returns **`200`**.
+Confirm every URL - including `/llms.txt`, `/robots.txt`, `/sitemap.xml`, `/BingSiteAuth.xml`, and `/7a9f3e2c8b414d609a5c1f82e4d7093b.txt` - returns **`200`**.
 
 ---
 
@@ -52,7 +52,7 @@ Follow [`CHECKLIST.md`](CHECKLIST.md) using your updated copy-paste templates (v
 
 - **High-Authority Profiles**: GitHub Profile README (`github.com/Debashishpaul24/Debashishpaul24`), LinkedIn Featured Links, Google Business Profile (`Admirers Creation – AI & Digital Solutions`, Kolkata).
 - **SaaS Directories**: Product Hunt, AlternativeTo, SaaSHub, Peerlist, SoftwareSuggest, Indie Hackers, Contra.
-- **Technical Articles & Social**: Dev.to / Hashnode / Medium (`02_DEVTO_MEDIUM_TECHNICAL_ARTICLE.md`), X thread (`@debashishpaul24`), and Reddit (`r/SideProject`, `r/webdev`, `r/SaaS`, `r/restaurateur` — spaced 7–10 days apart).
+- **Technical Articles & Social**: Dev.to / Hashnode / Medium (`02_DEVTO_MEDIUM_TECHNICAL_ARTICLE.md`), X thread (`@debashishpaul24`), and Reddit (`r/SideProject`, `r/webdev`, `r/SaaS`, `r/restaurateur` - spaced 7–10 days apart).
 
 ---
 

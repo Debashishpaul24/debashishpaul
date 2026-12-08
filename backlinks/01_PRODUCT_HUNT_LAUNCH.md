@@ -40,7 +40,7 @@ Hey Product Hunt! 👋
 
 I'm Debashish Paul, Senior Full-Stack Engineer and creator of **DineFlow**.
 
-Over the past few years, restaurant owners have faced skyrocketing fees from delivery aggregators—often losing 15% to 25% on dine-in guests just for table ordering and digital payments. Meanwhile, traditional POS hardware is bulky, expensive, and slow to sync with the kitchen.
+Over the past few years, restaurant owners have faced skyrocketing fees from delivery aggregators - often losing 15% to 25% on dine-in guests just for table ordering and digital payments. Meanwhile, traditional POS hardware is bulky, expensive, and slow to sync with the kitchen.
 
 I built DineFlow to solve this with a lightweight, browser-native architecture:
 1. **Zero App Download**: Guests scan the table QR code with any phone camera and the menu opens instantly.

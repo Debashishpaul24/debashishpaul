@@ -73,25 +73,25 @@
       {
         "@type": "ItemList",
         "@id": "https://www.debashishpaul.in/services#catalog",
-        "name": "Specialized Web Engineering & Consulting Services",
-        "description": "Six specialized engineering capability pillars by Debashish Paul: SaaS Architecture & MVPs, High-Converting Business Platforms, Full-Stack Web Engineering, 60fps Motion UI/UX, Real-Time APIs & Integrations, and Core Web Vitals SEO Audits.",
+        "name": "Websites, SaaS Products & Business Systems",
+        "description": "Four plain-business service areas by Debashish Paul: SaaS Product & MVP Launch, High-Converting Websites, Payments Booking & Automations, and Speed, Google SEO & ServiceNow Consulting.",
         "url": "https://www.debashishpaul.in/services",
-        "numberOfItems": 6,
+        "numberOfItems": 4,
         "itemListElement": [
           {
             "@type": "ListItem",
             "position": 1,
             "item": {
               "@type": "Service",
-              "name": "SaaS Product Architecture & MVP Development",
-              "serviceType": "SaaS Architecture & Cloud Systems",
-              "description": "Production-ready SaaS foundations with multi-tenant database schemas, Row-Level Security, sub-50ms real-time event streaming, role-based auth, and operational telemetry.",
+              "name": "SaaS Product & MVP Launch",
+              "serviceType": "SaaS Product Development",
+              "description": "Go from idea to a live software product with customer logins, subscription billing, and your own admin dashboard.",
               "provider": {
                 "@type": "Person",
                 "name": "Debashish Paul",
                 "url": "https://www.debashishpaul.in/"
               },
-              "url": "https://www.debashishpaul.in/#services"
+              "url": "https://www.debashishpaul.in/services"
             }
           },
           {
@@ -99,15 +99,15 @@
             "position": 2,
             "item": {
               "@type": "Service",
-              "name": "High-Converting Business Platforms",
-              "serviceType": "Enterprise Web Development",
-              "description": "Bespoke corporate websites and client acquisition engines engineered for professional practices, legal firms, and consultancies with Google Rich Snippet compliance and WCAG AA accessibility.",
+              "name": "High-Converting Websites",
+              "serviceType": "Business Website Design & Development",
+              "description": "Turn website visitors into booked calls and client inquiries with a tailored site for law, finance, hospitality, or agencies.",
               "provider": {
                 "@type": "Person",
                 "name": "Debashish Paul",
                 "url": "https://www.debashishpaul.in/"
               },
-              "url": "https://www.debashishpaul.in/#services"
+              "url": "https://www.debashishpaul.in/services"
             }
           },
           {
@@ -115,15 +115,15 @@
             "position": 3,
             "item": {
               "@type": "Service",
-              "name": "Full-Stack Web Engineering",
-              "serviceType": "Full-Stack Development",
-              "description": "Modular, type-safe Next.js, React, and TypeScript web applications engineered with serverless microservices, REST APIs, and zero technical debt.",
+              "name": "Payments, Booking & Automations",
+              "serviceType": "Online Checkout & Workflow Automation",
+              "description": "Accept direct UPI or Stripe payments, online table bookings, and WhatsApp alerts so manual busywork runs automatically.",
               "provider": {
                 "@type": "Person",
                 "name": "Debashish Paul",
                 "url": "https://www.debashishpaul.in/"
               },
-              "url": "https://www.debashishpaul.in/#services"
+              "url": "https://www.debashishpaul.in/services"
             }
           },
           {
@@ -131,47 +131,15 @@
             "position": 4,
             "item": {
               "@type": "Service",
-              "name": "60fps Motion & Interactive UI/UX",
-              "serviceType": "Interactive Creative Development",
-              "description": "Hardware-accelerated GSAP motion choreographies, canvas frame scrubbing, WebGL shaders, interactive device simulators, and accessible reduced-motion fallbacks.",
+              "name": "Speed, Google SEO & ServiceNow",
+              "serviceType": "Web Performance, SEO & ServiceNow Advisory",
+              "description": "Speed up slow websites to win higher Google traffic, or simplify corporate IT and team workflows with ServiceNow consulting.",
               "provider": {
                 "@type": "Person",
                 "name": "Debashish Paul",
                 "url": "https://www.debashishpaul.in/"
               },
-              "url": "https://www.debashishpaul.in/#services"
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 5,
-            "item": {
-              "@type": "Service",
-              "name": "Real-Time APIs & System Integrations",
-              "serviceType": "Cloud & API Engineering",
-              "description": "Event-driven microservices, PostgreSQL Change Data Capture (CDC) streaming, WebSockets, payment gateways (Stripe, UPI), webhook pipelines, and hardware integrations.",
-              "provider": {
-                "@type": "Person",
-                "name": "Debashish Paul",
-                "url": "https://www.debashishpaul.in/"
-              },
-              "url": "https://www.debashishpaul.in/#services"
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 6,
-            "item": {
-              "@type": "Service",
-              "name": "Core Web Vitals & SEO Audits",
-              "serviceType": "Web Performance & Technical SEO",
-              "description": "Comprehensive code-level performance audits, guaranteed 95+ Google Lighthouse speed scores, sub-1.2s LCP, 0 CLS, and JSON-LD schema engineering for maximum SERP ranking.",
-              "provider": {
-                "@type": "Person",
-                "name": "Debashish Paul",
-                "url": "https://www.debashishpaul.in/"
-              },
-              "url": "https://www.debashishpaul.in/#services"
+              "url": "https://www.debashishpaul.in/services"
             }
           }
         ]
@@ -309,7 +277,7 @@
       padding: 2.5rem 1.5rem 4rem;
     }
     .container {
-      max-width: 1180px;
+      max-width: 1320px;
       margin: 0 auto;
     }
     .breadcrumb {
@@ -352,20 +320,26 @@
     }
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 3.5rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.05rem;
+      margin-bottom: 3rem;
+      align-items: stretch;
     }
     .service-card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 16px;
-      padding: 2rem;
+      padding: 1.25rem 1.15rem 1.1rem;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      min-width: 0;
       backdrop-filter: blur(12px);
       transition: border-color 0.2s, transform 0.2s;
+    }
+    .service-card > div:first-child {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
     }
     .service-card:hover {
       border-color: rgba(229, 169, 60, 0.35);
@@ -375,44 +349,51 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1rem;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
     }
     .num {
-      font-size: 1.4rem;
+      font-size: 1.15rem;
       font-weight: 800;
       color: var(--accent);
-      opacity: 0.8;
+      opacity: 0.9;
     }
     .category-tag {
-      font-size: 0.7rem;
+      font-size: 0.62rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       font-weight: 700;
-      padding: 0.2rem 0.6rem;
-      border-radius: 6px;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
       background: rgba(255, 255, 255, 0.05);
-      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     h2 {
-      font-size: 1.25rem;
+      font-size: 1.05rem;
       font-weight: 700;
-      margin-bottom: 0.75rem;
+      line-height: 1.26;
+      margin-bottom: 0.5rem;
       color: #fff;
     }
     .desc {
-      font-size: 0.9rem;
+      font-size: 0.82rem;
+      line-height: 1.48;
       color: var(--text-muted);
-      margin-bottom: 1.25rem;
+      margin-bottom: 0.85rem;
     }
     .deliverables {
       list-style: none;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
+      gap: 0.42rem;
     }
     .deliverables li {
-      font-size: 0.85rem;
+      font-size: 0.78rem;
+      line-height: 1.38;
       color: #cbd5e1;
       display: flex;
       align-items: flex-start;
@@ -421,41 +402,29 @@
     .check {
       color: #10B981;
       font-weight: bold;
-    }
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 1.5rem;
-    }
-    .chip {
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: #94a3b8;
+      flex-shrink: 0;
     }
     .actions {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      padding-top: 1rem;
+      flex-wrap: nowrap;
+      gap: 0.5rem;
+      margin-top: auto;
+      padding-top: 0.75rem;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
     .btn-inquire {
-      color: #fff;
-      background: rgba(229, 169, 60, 0.15);
-      border: 1px solid rgba(229, 169, 60, 0.35);
-      padding: 0.52rem 0.95rem;
+      color: var(--accent);
+      background: rgba(229, 169, 60, 0.11);
+      border: 1px solid rgba(229, 169, 60, 0.3);
+      padding: 0.38rem 0.7rem;
       border-radius: 8px;
       text-decoration: none;
-      font-size: 0.82rem;
+      font-size: 0.75rem;
       font-weight: 700;
       white-space: nowrap;
+      flex-shrink: 0;
       transition: background 0.2s, transform 0.2s;
     }
     .btn-inquire:hover { background: rgba(229, 169, 60, 0.3); transform: translateY(-1px); }
@@ -919,14 +888,17 @@
       font-size: 0.84rem;
       color: var(--text-muted);
     }
+    @media (max-width: 1180px) {
+      .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
+    }
     @media (max-width: 960px) {
       .tiers-grid { grid-template-columns: 1fr; }
       .faq-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       body { padding: 1.5rem 1rem 3rem; }
-      .services-grid { grid-template-columns: 1fr; }
-      .service-card, .tier-card { padding: 1.5rem 1.25rem; }
+      .services-grid { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+      .service-card, .tier-card { padding: 1.1rem 1rem; }
       .cta-banner { padding: 2rem 1.25rem; }
       .btn-cta { width: 100%; font-size: 0.9rem; padding: 0.8rem 1.1rem; }
     }
@@ -971,12 +943,12 @@
     </nav>
 
     <div class="badge-tag">
-      <span>⚡</span> Specialized Capabilities &amp; Digital Consulting
+      <span>⚡</span> Services &amp; Advisory
     </div>
 
-    <h1>Engineering Solutions Built for Scale, Speed &amp; Conversion</h1>
+    <h1>Websites, SaaS Products &amp; Business Systems Built for Growth</h1>
     <p class="lead-desc">
-      From production-grade multi-tenant SaaS platforms to bespoke high-converting business portals - engineering clean, scalable code that drives measurable business revenue.
+      Practical web and software solutions tailored for founders, service businesses, and enterprise teams - built to help you launch faster, convert more inquiries, and streamline daily operations.
     </p>
 
     <div class="services-grid">
@@ -985,25 +957,18 @@
         <div>
           <div class="card-top">
             <span class="num">01</span>
-            <span class="category-tag">SaaS &amp; Cloud Systems</span>
+            <span class="category-tag">For Founders</span>
           </div>
-          <h2>SaaS Product Architecture &amp; MVPs</h2>
-          <p class="desc">Production-ready SaaS foundations with multi-tenant database schemas, robust authentication, and intuitive operational dashboards.</p>
+          <h2>SaaS Product &amp; MVP Launch</h2>
+          <p class="desc">Go from idea to a live software product with customer logins, subscription billing, and your own admin dashboard.</p>
           <ul class="deliverables">
-            <li><span class="check">&#10003;</span> Multi-tenant database schemas &amp; Row-Level Security</li>
-            <li><span class="check">&#10003;</span> Sub-100ms real-time event streaming &amp; WebSockets</li>
-            <li><span class="check">&#10003;</span> Production-ready from day one with zero vendor lock-in</li>
+            <li><span class="check">&#10003;</span> Ready for paying customers on day one</li>
+            <li><span class="check">&#10003;</span> Clean dashboard to run daily operations</li>
           </ul>
-          <div class="chips">
-            <span class="chip">PostgreSQL</span>
-            <span class="chip">Supabase</span>
-            <span class="chip">TypeScript</span>
-            <span class="chip">Node.js</span>
-          </div>
         </div>
         <div class="actions">
-          <a href="../#contact" class="btn-inquire">Inquire for Project &rarr;</a>
-          <a href="../dineflow/" class="proof-link">Live Proof: DineFlow &#8599;</a>
+          <a href="../contact?service=SaaS+Product+Architecture+%26+MVPs" class="btn-inquire">Inquire &rarr;</a>
+          <a href="../dineflow/" class="proof-link">See DineFlow &#8599;</a>
         </div>
       </article>
 
@@ -1012,25 +977,18 @@
         <div>
           <div class="card-top">
             <span class="num">02</span>
-            <span class="category-tag">Enterprise &amp; Growth</span>
+            <span class="category-tag">For Businesses</span>
           </div>
-          <h2>High-Converting Business Platforms</h2>
-          <p class="desc">Bespoke corporate websites and client acquisition engines engineered for professional practices, legal firms, and consultancies.</p>
+          <h2>High-Converting Websites</h2>
+          <p class="desc">Turn website visitors into booked calls and client inquiries with a tailored site for law, finance, hospitality, or agencies.</p>
           <ul class="deliverables">
-            <li><span class="check">&#10003;</span> High-converting visitor funnels &amp; lead capture systems</li>
-            <li><span class="check">&#10003;</span> Luxury aesthetic craft with bespoke typography &amp; layout</li>
-            <li><span class="check">&#10003;</span> SEO structured data &amp; Google Rich Snippet compliance</li>
+            <li><span class="check">&#10003;</span> Designed to win trust &amp; book leads 24/7</li>
+            <li><span class="check">&#10003;</span> Mobile-first layout &amp; easy content updates</li>
           </ul>
-          <div class="chips">
-            <span class="chip">Next.js / React</span>
-            <span class="chip">Modern CSS</span>
-            <span class="chip">Analytics</span>
-            <span class="chip">CMS Handoff</span>
-          </div>
         </div>
         <div class="actions">
-          <a href="../#contact" class="btn-inquire">Inquire for Project &rarr;</a>
-          <a href="../#projects" class="proof-link">Live Proof: NEXUS &amp; S&amp;V &#8599;</a>
+          <a href="../contact?service=High-Converting+Business+Platforms" class="btn-inquire">Inquire &rarr;</a>
+          <a href="../projects" class="proof-link">See Client Sites &#8599;</a>
         </div>
       </article>
 
@@ -1039,25 +997,18 @@
         <div>
           <div class="card-top">
             <span class="num">03</span>
-            <span class="category-tag">Full-Stack Engineering</span>
+            <span class="category-tag">Sales &amp; Flows</span>
           </div>
-          <h2>Full-Stack Web Engineering</h2>
-          <p class="desc">Scalable, secure, and accessible web applications engineered with modern component architectures and clean API integration.</p>
+          <h2>Payments, Booking &amp; Automations</h2>
+          <p class="desc">Accept direct UPI or Stripe payments, online table bookings, and WhatsApp alerts so manual busywork runs automatically.</p>
           <ul class="deliverables">
-            <li><span class="check">&#10003;</span> Modular, type-safe frontend &amp; backend codebases</li>
-            <li><span class="check">&#10003;</span> WCAG AA accessibility &amp; resilient cross-device UX</li>
-            <li><span class="check">&#10003;</span> Zero technical debt with maintainable architectures</li>
+            <li><span class="check">&#10003;</span> Direct customer payouts with zero extra fees</li>
+            <li><span class="check">&#10003;</span> Connect forms, billing &amp; instant alerts</li>
           </ul>
-          <div class="chips">
-            <span class="chip">React</span>
-            <span class="chip">TypeScript</span>
-            <span class="chip">REST APIs</span>
-            <span class="chip">State Engines</span>
-          </div>
         </div>
         <div class="actions">
-          <a href="../#contact" class="btn-inquire">Inquire for Project &rarr;</a>
-          <a href="../#projects" class="proof-link">View Case Studies &#8599;</a>
+          <a href="../contact?service=Payments%2C+Booking+%26+Automations" class="btn-inquire">Inquire &rarr;</a>
+          <a href="../dineflow/demo.html" class="proof-link">Live Sandbox &#8599;</a>
         </div>
       </article>
 
@@ -1066,79 +1017,18 @@
         <div>
           <div class="card-top">
             <span class="num">04</span>
-            <span class="category-tag">Creative Tech &amp; UI</span>
+            <span class="category-tag">Growth &amp; Enterprise</span>
           </div>
-          <h2>60fps Motion &amp; Interactive UI/UX</h2>
-          <p class="desc">Immersive web experiences featuring smooth scroll physics, WebGL Canvas rendering, and micro-interactions that captivate users.</p>
+          <h2>Speed, Google SEO &amp; ServiceNow</h2>
+          <p class="desc">Speed up slow websites to win higher Google traffic, or simplify corporate IT and team workflows with ServiceNow consulting.</p>
           <ul class="deliverables">
-            <li><span class="check">&#10003;</span> Buttery-smooth 60fps hardware-accelerated animations</li>
-            <li><span class="check">&#10003;</span> Interactive device simulators &amp; animated visual pipelines</li>
-            <li><span class="check">&#10003;</span> High-fidelity Figma-to-code pixel-accurate implementation</li>
+            <li><span class="check">&#10003;</span> Faster loading pages built to rank higher</li>
+            <li><span class="check">&#10003;</span> Reliable enterprise workflow consulting</li>
           </ul>
-          <div class="chips">
-            <span class="chip">Canvas / WebGL</span>
-            <span class="chip">GSAP Physics</span>
-            <span class="chip">CSS Motion</span>
-            <span class="chip">Figma</span>
-          </div>
         </div>
         <div class="actions">
-          <a href="../#contact" class="btn-inquire">Inquire for Project &rarr;</a>
-          <a href="../dineflow/demo.html" class="proof-link">Live Proof: Simulator &#8599;</a>
-        </div>
-      </article>
-
-      <!-- 05 -->
-      <article class="service-card">
-        <div>
-          <div class="card-top">
-            <span class="num">05</span>
-            <span class="category-tag">Cloud &amp; Integrations</span>
-          </div>
-          <h2>Real-Time APIs &amp; Integrations</h2>
-          <p class="desc">Event-driven microservices, real-time sync engines, third-party payment gateways, and automated webhook pipelines.</p>
-          <ul class="deliverables">
-            <li><span class="check">&#10003;</span> PostgreSQL Change Data Capture (CDC) streaming</li>
-            <li><span class="check">&#10003;</span> Zero-fee UPI, Stripe &amp; custom payment gateway wiring</li>
-            <li><span class="check">&#10003;</span> Hardware integration (80mm ESC/POS thermal printing)</li>
-          </ul>
-          <div class="chips">
-            <span class="chip">WebSockets</span>
-            <span class="chip">PostgreSQL CDC</span>
-            <span class="chip">Stripe / UPI</span>
-            <span class="chip">Webhooks</span>
-          </div>
-        </div>
-        <div class="actions">
-          <a href="../#contact" class="btn-inquire">Inquire for Project &rarr;</a>
-          <a href="../dineflow/" class="proof-link">Live Proof: KDS Sync &#8599;</a>
-        </div>
-      </article>
-
-      <!-- 06 -->
-      <article class="service-card">
-        <div>
-          <div class="card-top">
-            <span class="num">06</span>
-            <span class="category-tag">Performance &amp; SEO</span>
-          </div>
-          <h2>Core Web Vitals &amp; SEO Audits</h2>
-          <p class="desc">Comprehensive code-level performance audits, sub-second LCP optimization, asset minification, and Google Rich Snippet schemas.</p>
-          <ul class="deliverables">
-            <li><span class="check">&#10003;</span> Guaranteed 95+ Google Lighthouse speed benchmarks</li>
-            <li><span class="check">&#10003;</span> Sub-1.2s Largest Contentful Paint (LCP) page loads</li>
-            <li><span class="check">&#10003;</span> JSON-LD Rich Snippet schema for maximum SERP click-through</li>
-          </ul>
-          <div class="chips">
-            <span class="chip">Lighthouse 95+</span>
-            <span class="chip">JSON-LD</span>
-            <span class="chip">Service Worker</span>
-            <span class="chip">Web Vitals</span>
-          </div>
-        </div>
-        <div class="actions">
-          <a href="../#contact" class="btn-inquire">Inquire for Project &rarr;</a>
-          <a href="../dineflow/?section=faq" class="proof-link">Live Proof: Rich Snippets &#8599;</a>
+          <a href="../contact?service=ServiceNow+Platform+Consultation" class="btn-inquire">Inquire &rarr;</a>
+          <a href="../projects" class="proof-link">Case Studies &#8599;</a>
         </div>
       </article>
     </div>
@@ -1320,13 +1210,13 @@
             </tr>
             <tr>
               <td>Checkout / Payments (Stripe, Razorpay, UPI)</td>
-              <td><span class="svc-dash">&mdash;</span></td>
+              <td><span class="svc-dash">-</span></td>
               <td><span class="svc-ok">&#10003; Included</span></td>
               <td><span class="svc-ok">&#10003; Multi-Currency</span></td>
             </tr>
             <tr>
               <td>Database, Auth Roles &amp; Admin Portal</td>
-              <td><span class="svc-dash">&mdash;</span></td>
+              <td><span class="svc-dash">-</span></td>
               <td>CMS / Booking DB</td>
               <td>PostgreSQL + RBAC</td>
             </tr>

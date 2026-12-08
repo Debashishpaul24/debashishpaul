@@ -80,7 +80,7 @@ Use the pre-formatted fields below to copy and paste directly into each director
 ## 6. Contra Portfolio Project ([https://contra.com/](https://contra.com/))
 *Authoritative freelance/consulting platform that ranks prominently in Google for developer portfolios.*
 
-- **Project Title**: `DineFlow — Multi-Tenant QR Dining & Kitchen KDS Platform`
+- **Project Title**: `DineFlow - Multi-Tenant QR Dining & Kitchen KDS Platform`
 - **Live URL**: `https://www.debashishpaul.in/dineflow/`
 - **Services Tagged**: `SaaS Architecture, Full-Stack Web Development, Frontend Engineering`
 - **Client / Studio**: `Admirers Creation`
