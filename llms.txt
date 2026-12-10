@@ -10,8 +10,8 @@
 
 ## Official Portfolio & Consulting Pages
 
-- [Portfolio Homepage](https://www.debashishpaul.in/): Interactive 3D web engineering showcase, client reviews (5.0 / 5.0), engagement pricing tiers, and FAQ.
-- [Web Development & SaaS Services](https://www.debashishpaul.in/services): 6 core engineering services, geo-localized USD/INR pricing tiers, delivery timelines, and ServiceNow integration FAQ.
+- [Portfolio Homepage](https://www.debashishpaul.in/): Interactive 3D web showcase, DineFlow flagship product, bespoke client websites (NEXUS, Roberts Legal, Varnam Digital, Meridian Finance, Sterling & Vance, Leaf & Life, Across The Street), client reviews (5.0 / 5.0), and pricing.
+- [Web Development, SaaS & ServiceNow Services](https://www.debashishpaul.in/services): 4 core buyer-focused pillars (SaaS Product & MVP Launch, High-Converting Websites, Payments/Booking & Automations, and Speed/Google SEO & ServiceNow Consulting) across global USD & India INR tiers.
 - [ServiceNow Consultant & Portal Architect](https://www.debashishpaul.in/servicenow-consultant): Enterprise ServiceNow ITSM, CSM, SPM, Service Portal UX, UI Builder, Scoped Apps, and Scripted REST/SOAP integrations.
 - [Website Development India & Kolkata](https://www.debashishpaul.in/website-development-india): India INR packages from ₹4,999 (5-page responsive website with WhatsApp & Google Maps integration), Razorpay/UPI e-commerce, DineFlow restaurant ordering, and direct WhatsApp fast-track.
 - [Curated Production Projects](https://www.debashishpaul.in/projects): Flagship DineFlow SaaS case study plus enterprise & hospitality client platforms.

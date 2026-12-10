@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.debashishpaul.in/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -112,23 +112,23 @@
   </url>
   <url>
     <loc>https://www.debashishpaul.in/dineflow/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://www.debashishpaul.in/assets/dineflow-showcase.jpg</image:loc>
-      <image:title>DineFlow - Zero-Commission QR Restaurant Ordering &amp; Real-Time Kitchen KDS</image:title>
-      <image:caption>Zero-commission QR restaurant ordering system with real-time Web Kitchen KDS Kanban, 80mm ESC/POS thermal printing, dynamic UPI table-side billing, transparent monthly pricing, and operator FAQ</image:caption>
+      <image:loc>https://www.debashishpaul.in/assets/dineflow-product-preview.jpg</image:loc>
+      <image:title>DineFlow - Zero-Commission QR Menu &amp; Real-Time Kitchen System</image:title>
+      <image:caption>Zero-commission QR restaurant ordering system with real-time kitchen alerts, direct UPI billing, thermal KOT printing, flat monthly plans, and live dual-device simulator</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://www.debashishpaul.in/dineflow/demo.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.debashishpaul.in/assets/dineflow-showcase.jpg</image:loc>
-      <image:title>DineFlow Live Dual-Device Sandbox Operations Demo</image:title>
+      <image:loc>https://www.debashishpaul.in/assets/dineflow-product-preview.jpg</image:loc>
+      <image:title>DineFlow Live Demo - Phone QR Menu &amp; Kitchen Screen Simulator</image:title>
     </image:image>
   </url>
   <url>
@@ -143,58 +143,58 @@
   </url>
   <url>
     <loc>https://www.debashishpaul.in/dineflow/pricing.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://www.debashishpaul.in/assets/dineflow-showcase.jpg</image:loc>
-      <image:title>DineFlow Pricing - Zero-Commission QR Restaurant Ordering &amp; Kitchen KDS</image:title>
+      <image:title>DineFlow Pricing - Flat Plans From Free 14-Day Pilot</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://www.debashishpaul.in/projects</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.debashishpaul.in/about</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.debashishpaul.in/services</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://www.debashishpaul.in/assets/og-preview.png</image:loc>
-      <image:title>Specialized Web Engineering, SaaS Architecture &amp; Consulting Services - Debashish Paul</image:title>
-      <image:caption>SaaS Product Architecture &amp; MVPs, High-Converting Business Platforms, Full-Stack Web Engineering, 60fps Motion, Real-Time APIs, and Core Web Vitals Audits</image:caption>
+      <image:title>Websites, SaaS Products &amp; Business Systems - Debashish Paul</image:title>
+      <image:caption>SaaS Product &amp; MVP Launch, High-Converting Websites, Payments, Booking &amp; Automations, and Speed, Google SEO &amp; ServiceNow Consulting</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://www.debashishpaul.in/servicenow-consultant</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.debashishpaul.in/website-development-india</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.debashishpaul.in/testimonials</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.debashishpaul.in/contact</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
