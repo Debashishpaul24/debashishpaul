@@ -106,7 +106,7 @@
       ]
     },
     {
-      "source": "/(robots\\.txt|sitemap\\.xml|BingSiteAuth\\.xml)",
+      "source": "/(ads\\.txt|robots\\.txt|sitemap\\.xml|BingSiteAuth\\.xml)",
       "headers": [
         {
           "key": "Cache-Control",
