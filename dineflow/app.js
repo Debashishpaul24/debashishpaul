@@ -19,6 +19,8 @@
   let vegOnlyFilter = false;
   let activeModal = null;
   let cart = []; // Array of cart items
+  let pillThumbOrder = []; // Preserves unique item display order for floating View Cart pill
+  let activeCustomerContext = null;
   let activeDetailItem = null;
   let activeTableTentData = null;
   let currentAdminTab = 'orders';
@@ -2612,6 +2614,170 @@
     return items;
   }
 
+  function getItemCartQty(itemId) {
+    return cart.reduce((sum, entry) => (entry.id === itemId ? sum + entry.quantity : sum), 0);
+  }
+
+  function getTotalCartCount() {
+    return cart.reduce((sum, entry) => sum + entry.quantity, 0);
+  }
+
+  // Smooth directional vertical number roll shared by card steppers and floating cart count
+  function animateRollingValue(slotEl, newText, direction = 'none') {
+    if (!slotEl) return;
+    const text = String(newText);
+    let currentEl = slotEl.querySelector('.df-digit-current');
+
+    if (!currentEl) {
+      slotEl.innerHTML = `<span class="df-digit-current">${text}</span>`;
+      return;
+    }
+
+    if (currentEl.textContent === text) return;
+
+    if (direction !== 'up' && direction !== 'down') {
+      slotEl.querySelectorAll('.df-digit-leaving').forEach(node => node.remove());
+      currentEl.className = 'df-digit-current';
+      currentEl.textContent = text;
+      return;
+    }
+
+    // Clear any in-flight exit ghosts on rapid taps so digits never stack visually
+    slotEl.querySelectorAll('.df-digit-leaving').forEach(node => node.remove());
+
+    currentEl.className = `df-digit-leaving ${direction === 'up' ? 'is-leaving-up' : 'is-leaving-down'}`;
+    const prevEl = currentEl;
+
+    const nextEl = document.createElement('span');
+    nextEl.className = `df-digit-current ${direction === 'up' ? 'is-entering-up' : 'is-entering-down'}`;
+    nextEl.textContent = text;
+    slotEl.appendChild(nextEl);
+
+    setTimeout(() => {
+      if (prevEl.parentNode === slotEl) prevEl.remove();
+    }, 190);
+  }
+
+  function updateNavCartBadge(tenant) {
+    const activeTenant = tenant || (activeCustomerContext && activeCustomerContext.tenant) || getCurrentTenant(state.currentTenantId);
+    const cCount = getTotalCartCount();
+    const cTotal = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+    const navCart = document.getElementById('nav-tab-cart');
+    if (navCart) {
+      navCart.innerHTML = `
+        <div class="df-nav-icon">
+          🛒
+          ${cCount > 0 ? `<span class="df-cart-pill-count">${cCount}</span>` : ''}
+        </div>
+        <span class="df-nav-label">Cart ${cCount > 0 ? `(${activeTenant.currency}${cTotal})` : ''}</span>
+      `;
+    }
+  }
+
+  function syncCustomerMenuCards(changedItemIds = 'all', direction = 'none') {
+    const listContainer = document.getElementById('df-food-list');
+    if (!listContainer) return;
+
+    const morphs = listContainer.querySelectorAll('.df-cart-morph[data-item-id]');
+    morphs.forEach(morphEl => {
+      const itemId = morphEl.getAttribute('data-item-id');
+      if (Array.isArray(changedItemIds) && !changedItemIds.includes(itemId)) return;
+
+      const qty = getItemCartQty(itemId);
+      const wasActive = morphEl.classList.contains('is-active');
+      const slotEl = morphEl.querySelector('.df-morph-qty-slot');
+      const isNowActive = qty > 0;
+
+      morphEl.classList.toggle('is-active', isNowActive);
+
+      if (isNowActive && slotEl) {
+        // Keep stepper fade-in crisp on 0->1 morph; roll numbers vertically when already active
+        animateRollingValue(slotEl, String(qty), wasActive ? direction : 'none');
+      }
+    });
+  }
+
+  function syncFloatingCartPill(direction = 'none') {
+    const dockEl = document.getElementById('df-floating-cart-pill');
+    const thumbsEl = document.getElementById('df-vcart-thumbs');
+    const countSlotEl = document.getElementById('df-vcart-count-slot');
+    const unitEl = document.getElementById('df-vcart-unit');
+    const pillBtn = document.getElementById('btn-floating-view-cart');
+    if (!dockEl || !thumbsEl || !countSlotEl || !unitEl || !pillBtn) return;
+
+    const totalCount = getTotalCartCount();
+
+    // Keep thumbnail order aligned with live cart items, max 3 newest distinct dishes visible
+    pillThumbOrder = pillThumbOrder.filter(id => cart.some(c => c.id === id));
+    cart.forEach(c => {
+      if (!pillThumbOrder.includes(c.id)) pillThumbOrder.push(c.id);
+    });
+    const visibleIds = pillThumbOrder.slice(-3);
+
+    const existingSlots = Array.from(thumbsEl.querySelectorAll('.df-vcart-thumb-slot[data-thumb-id]'));
+    existingSlots.forEach(slot => {
+      const id = slot.getAttribute('data-thumb-id');
+      if (!visibleIds.includes(id)) {
+        // Mark exiting separately so re-adding the same dish within 220ms creates a fresh drop-in node
+        slot.setAttribute('data-thumb-exiting', 'true');
+        slot.removeAttribute('data-thumb-id');
+        slot.classList.add('is-exiting');
+        setTimeout(() => {
+          if (slot.parentNode) slot.remove();
+        }, 220);
+      }
+    });
+
+    visibleIds.forEach((id, idx) => {
+      let slot = thumbsEl.querySelector(`.df-vcart-thumb-slot[data-thumb-id="${CSS.escape(id)}"]`);
+      if (!slot) {
+        const cartMatch = cart.find(c => c.id === id);
+        const menuMatch = state.menuItems ? state.menuItems.find(m => m.id === id) : null;
+        const imgSrc = (cartMatch && cartMatch.image) || (menuMatch && menuMatch.image) || '';
+        const catId = (menuMatch && menuMatch.categoryId) || 'cat-specials';
+        const safeTitle = ((cartMatch && cartMatch.name) || (menuMatch && menuMatch.name) || 'Dish').replace(/"/g, '&quot;');
+
+        slot = document.createElement('span');
+        slot.className = direction === 'none' ? 'df-vcart-thumb-slot' : 'df-vcart-thumb-slot is-entering';
+        slot.setAttribute('data-thumb-id', id);
+
+        const badge = document.createElement('span');
+        badge.className = 'df-vcart-thumb-badge';
+        if (direction === 'none') badge.style.animation = 'none';
+
+        const img = document.createElement('img');
+        img.className = 'df-vcart-thumb-img';
+        img.src = imgSrc;
+        img.alt = safeTitle;
+        img.onerror = function () {
+          if (window.dfHandleImageError) window.dfHandleImageError(this, catId, id);
+        };
+
+        badge.appendChild(img);
+        slot.appendChild(badge);
+        thumbsEl.appendChild(slot);
+
+        if (direction !== 'none') {
+          void slot.offsetWidth;
+          slot.classList.remove('is-entering');
+        }
+      }
+      slot.style.zIndex = String(idx + 1);
+    });
+
+    animateRollingValue(countSlotEl, String(totalCount), totalCount > 0 ? direction : 'none');
+    unitEl.textContent = totalCount === 1 ? 'Item' : 'Items';
+    pillBtn.setAttribute('aria-label', `View cart, ${totalCount} ${totalCount === 1 ? 'item' : 'items'}`);
+
+    dockEl.classList.toggle('is-visible', totalCount > 0);
+  }
+
+  function syncCustomerCartUI({ direction = 'none', changedItemIds = 'all', tenant = null } = {}) {
+    updateNavCartBadge(tenant);
+    syncCustomerMenuCards(changedItemIds, direction);
+    syncFloatingCartPill(direction);
+  }
+
   function renderFoodListHtml(items, tenant) {
     if (!items || !items.length) {
       return `
@@ -2624,7 +2790,8 @@
     }
 
     return items.map(item => {
-      const inCart = cart.find(c => c.id === item.id);
+      const itemQty = getItemCartQty(item.id);
+      const safeName = item.name.replace(/"/g, '&quot;');
       return `
         <article class="df-food-card" data-item-id="${item.id}">
           <div class="df-food-info">
@@ -2641,18 +2808,19 @@
           </div>
 
           <div class="df-food-media">
-            <img src="${item.image}" alt="${item.name.replace(/"/g, '&quot;')}" class="df-food-img" loading="lazy" onerror="window.dfHandleImageError(this, '${item.categoryId}', '${item.id}')">
-            ${inCart ? `
-              <div class="df-qty-stepper" style="position: absolute; bottom: 6px; right: 6px;" onclick="event.stopPropagation()">
-                <button class="df-qty-btn btn-cart-dec" data-id="${item.id}">−</button>
-                <span class="df-qty-value">${inCart.quantity}</span>
-                <button class="df-qty-btn btn-cart-inc" data-id="${item.id}">+</button>
-              </div>
-            ` : `
-              <button class="df-card-add-btn btn-quick-add" data-id="${item.id}">
-                <span>+</span> ADD
+            <img src="${item.image}" alt="${safeName}" class="df-food-img" loading="lazy" onerror="window.dfHandleImageError(this, '${item.categoryId}', '${item.id}')">
+            <div class="df-cart-morph ${itemQty > 0 ? 'is-active' : ''}" data-item-id="${item.id}" onclick="event.stopPropagation()">
+              <button type="button" class="df-morph-add-layer btn-quick-add" data-id="${item.id}" aria-label="Add ${safeName} to cart">
+                <span>+ Add</span>
               </button>
-            `}
+              <div class="df-morph-stepper-layer df-qty-stepper" aria-label="Quantity controls for ${safeName}">
+                <button type="button" class="df-morph-step-btn df-qty-btn btn-cart-dec" data-id="${item.id}" aria-label="Decrease quantity of ${safeName}">−</button>
+                <span class="df-morph-qty-slot" aria-live="polite">
+                  <span class="df-digit-current">${itemQty > 0 ? itemQty : 1}</span>
+                </span>
+                <button type="button" class="df-morph-step-btn df-qty-btn btn-cart-inc" data-id="${item.id}" aria-label="Increase quantity of ${safeName}">+</button>
+              </div>
+            </div>
           </div>
         </article>
       `;
@@ -2662,6 +2830,7 @@
   function renderCustomerView(container, tenantSlug, tableId) {
     const tenant = getCurrentTenant(tenantSlug);
     const table = state.tables.find(t => t.id === tableId) || { id: tableId, name: `Table ${tableId}`, section: 'Indoor' };
+    activeCustomerContext = { tenant, table };
     const allOffers = (state.offers && state.offers.length)
       ? state.offers
       : (typeof DineFlowStore !== 'undefined' ? DineFlowStore.get().offers : []);
@@ -2886,6 +3055,27 @@
         </div>
       </main>
 
+      <!-- Floating Green View Cart Pill (Above Bottom Nav) -->
+      <div id="df-floating-cart-pill" class="df-vcart-dock" aria-live="polite">
+        <button type="button" class="df-vcart-pill" id="btn-floating-view-cart" aria-label="View cart">
+          <span class="df-vcart-thumbs" id="df-vcart-thumbs"></span>
+          <span class="df-vcart-copy">
+            <span class="df-vcart-title">View cart</span>
+            <span class="df-vcart-subtitle">
+              <span class="df-vcart-count-slot" id="df-vcart-count-slot">
+                <span class="df-digit-current">${cartCount}</span>
+              </span>
+              <span class="df-vcart-unit" id="df-vcart-unit">${cartCount === 1 ? 'Item' : 'Items'}</span>
+            </span>
+          </span>
+          <span class="df-vcart-chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 6 15 12 9 18"></polyline>
+            </svg>
+          </span>
+        </button>
+      </div>
+
       <!-- Sticky Floating Bottom Navigation -->
       <nav class="df-bottom-nav">
         <button class="df-nav-tab active" id="nav-tab-home">
@@ -2956,26 +3146,11 @@
       });
     }
 
-    function updateNavCartBadge() {
-      const cCount = cart.reduce((acc, item) => acc + item.quantity, 0);
-      const cTotal = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
-      const navCart = document.getElementById('nav-tab-cart');
-      if (navCart) {
-        navCart.innerHTML = `
-          <div class="df-nav-icon">
-            🛒
-            ${cCount > 0 ? `<span class="df-cart-pill-count">${cCount}</span>` : ''}
-          </div>
-          <span class="df-nav-label">Cart ${cCount > 0 ? `(${tenant.currency}${cTotal})` : ''}</span>
-        `;
-      }
-    }
-
     function bindFoodCardEvents() {
       // Food Card Click -> Open Detail Modal
       document.querySelectorAll('.df-food-card').forEach(card => {
         card.addEventListener('click', (e) => {
-          if (e.target.closest('.btn-quick-add') || e.target.closest('.df-qty-stepper')) return;
+          if (e.target.closest('.btn-quick-add') || e.target.closest('.df-qty-stepper') || e.target.closest('.df-cart-morph')) return;
           const itemId = card.getAttribute('data-item-id');
           const item = state.menuItems.find(m => m.id === itemId);
           if (item) openFoodDetailModal(item, tenant);
@@ -2995,8 +3170,7 @@
               addToCart(item, 1, {}, '');
               SoundFX.chime('success');
               showToast(`Added ${item.name} to cart`);
-              updateNavCartBadge();
-              refreshCustomerMenuCatalog();
+              syncCustomerCartUI({ direction: 'up', changedItemIds: [item.id], tenant });
             }
           }
         });
@@ -3007,12 +3181,12 @@
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           const itemId = btn.getAttribute('data-id');
-          const cartItem = cart.find(c => c.id === itemId);
+          const matches = cart.filter(c => c.id === itemId);
+          const cartItem = matches[matches.length - 1];
           if (cartItem) {
             cartItem.quantity++;
             SoundFX.chime('success');
-            updateNavCartBadge();
-            refreshCustomerMenuCatalog();
+            syncCustomerCartUI({ direction: 'up', changedItemIds: [itemId], tenant });
           }
         });
       });
@@ -3021,15 +3195,20 @@
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           const itemId = btn.getAttribute('data-id');
-          const index = cart.findIndex(c => c.id === itemId);
-          if (index > -1) {
-            if (cart[index].quantity > 1) {
-              cart[index].quantity--;
-            } else {
-              cart.splice(index, 1);
+          let targetIndex = -1;
+          for (let i = cart.length - 1; i >= 0; i--) {
+            if (cart[i].id === itemId) {
+              targetIndex = i;
+              break;
             }
-            updateNavCartBadge();
-            refreshCustomerMenuCatalog();
+          }
+          if (targetIndex > -1) {
+            if (cart[targetIndex].quantity > 1) {
+              cart[targetIndex].quantity--;
+            } else {
+              cart.splice(targetIndex, 1);
+            }
+            syncCustomerCartUI({ direction: 'down', changedItemIds: [itemId], tenant });
           }
         });
       });
@@ -3115,7 +3294,9 @@
       });
     });
 
-    // Navigation Tabs
+    // Navigation Tabs & Floating View Cart Pill
+    syncFloatingCartPill('none');
+    document.getElementById('btn-floating-view-cart')?.addEventListener('click', () => openCartModal(tenant, table));
     document.getElementById('nav-tab-cart')?.addEventListener('click', () => openCartModal(tenant, table));
     document.getElementById('nav-tab-orders')?.addEventListener('click', () => openOrdersModal(tenant, table));
     document.getElementById('act-track-orders')?.addEventListener('click', () => openOrdersModal(tenant, table));
@@ -3294,7 +3475,8 @@
       SoundFX.chime('success');
       showToast(`Added ${qty} × ${item.name} to cart`);
       modalContainer.innerHTML = '';
-      renderApp();
+      // Sync cards & floating green View Cart pill in place so the thumbnail drops in without rebuilding DOM
+      syncCustomerCartUI({ direction: 'up', changedItemIds: [item.id], tenant });
     });
   }
 
@@ -3302,6 +3484,9 @@
   // CART OPERATIONS & CHECKOUT MODAL
   // ------------------------------------------------------------------------------
   function addToCart(item, quantity = 1, customizations = {}, specialInstructions = '') {
+    if (!pillThumbOrder.includes(item.id)) {
+      pillThumbOrder.push(item.id);
+    }
     const existing = cart.find(c => c.id === item.id && JSON.stringify(c.customizations) === JSON.stringify(customizations));
     if (existing) {
       existing.quantity += quantity;
@@ -3452,21 +3637,25 @@
       document.querySelectorAll('.cart-inc').forEach(btn => {
         btn.addEventListener('click', () => {
           const idx = parseInt(btn.getAttribute('data-index'));
+          const incId = cart[idx]?.id;
           cart[idx].quantity++;
+          SoundFX.chime('success');
           renderCartContents();
+          syncCustomerCartUI({ direction: 'up', changedItemIds: incId ? [incId] : 'all', tenant });
         });
       });
 
       document.querySelectorAll('.cart-dec').forEach(btn => {
         btn.addEventListener('click', () => {
           const idx = parseInt(btn.getAttribute('data-index'));
+          const decId = cart[idx]?.id;
           if (cart[idx].quantity > 1) {
             cart[idx].quantity--;
           } else {
             cart.splice(idx, 1);
           }
           renderCartContents();
-          renderApp();
+          syncCustomerCartUI({ direction: 'down', changedItemIds: decId ? [decId] : 'all', tenant });
         });
       });
 
@@ -3588,6 +3777,7 @@
 
         // Clear cart
         cart = [];
+        pillThumbOrder = [];
         SoundFX.chime('success');
         modalContainer.innerHTML = '';
         renderApp();
