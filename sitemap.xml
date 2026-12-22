@@ -217,6 +217,30 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.debashishpaul.in/blog/multi-tenant-postgresql-row-level-security-saas</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.debashishpaul.in/blog/servicenow-ui-builder-workspace-performance</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.debashishpaul.in/blog/small-business-website-seo-checklist-india</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.debashishpaul.in/blog/schema-org-json-ld-graphs-structured-data</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.debashishpaul.in/testimonials</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -227,5 +251,11 @@
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.debashishpaul.in/privacy-policy</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
 </urlset>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RQEHBYXQBG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RQEHBYXQBG');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7262942360995761"
+     crossorigin="anonymous"></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Tenant PostgreSQL RLS for B2B SaaS | Debashish Paul</title>
+  <meta name="description" content="Build leak-proof B2B SaaS apps with PostgreSQL Row-Level Security (RLS), JWT tenant claims, composite indexing, and Supabase Realtime CDC filters.">
+  <meta name="keywords" content="PostgreSQL Row Level Security SaaS, Multi-Tenant RLS Supabase, Tenant Isolation SQL Policies, B2B SaaS Database Architecture, Postgres JWT Claims RLS">
+  <meta name="author" content="Debashish Paul">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#07090e">
+
+  <link rel="canonical" href="https://www.debashishpaul.in/blog/multi-tenant-postgresql-row-level-security-saas">
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Debashish Paul | Full-Stack Web Developer &amp; SaaS Architect">
+  <meta property="article:published_time" content="2026-12-23T00:00:00+05:30">
+  <meta property="article:modified_time" content="2026-12-23T00:00:00+05:30">
+  <meta property="article:author" content="Debashish Paul">
+  <meta property="article:section" content="SaaS Architecture">
+  <meta property="og:url" content="https://www.debashishpaul.in/blog/multi-tenant-postgresql-row-level-security-saas">
+  <meta property="og:title" content="Multi-Tenant PostgreSQL RLS for B2B SaaS | Debashish Paul">
+  <meta property="og:description" content="Build leak-proof B2B SaaS apps with PostgreSQL Row-Level Security (RLS), JWT tenant claims, composite indexing, and Supabase Realtime CDC filters.">
+  <meta property="og:image" content="https://www.debashishpaul.in/assets/dineflow-showcase.jpg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@debashishpaul24">
+  <meta name="twitter:creator" content="@debashishpaul24">
+  <meta name="twitter:title" content="Multi-Tenant PostgreSQL RLS for B2B SaaS | Debashish Paul">
+  <meta name="twitter:description" content="Enforce tenant isolation directly in PostgreSQL with Row-Level Security, JWT claims, and composite indexes.">
+  <meta name="twitter:image" content="https://www.debashishpaul.in/assets/dineflow-showcase.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.debashishpaul.in/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.debashishpaul.in/blog" },
+          { "@type": "ListItem", "position": 3, "name": "Multi-Tenant PostgreSQL RLS", "item": "https://www.debashishpaul.in/blog/multi-tenant-postgresql-row-level-security-saas" }
+        ]
+      },
+      {
+        "@type": "BlogPosting",
+        "@id": "https://www.debashishpaul.in/blog/multi-tenant-postgresql-row-level-security-saas#post",
+        "mainEntityOfPage": "https://www.debashishpaul.in/blog/multi-tenant-postgresql-row-level-security-saas",
+        "isPartOf": { "@id": "https://www.debashishpaul.in/blog#blog" },
+        "inLanguage": "en",
+        "articleSection": "SaaS Architecture",
+        "timeRequired": "PT6M",
+        "wordCount": 510,
+        "keywords": ["PostgreSQL", "Row-Level Security", "Multi-Tenant SaaS", "Supabase", "Database Security"],
+        "headline": "Multi-Tenant PostgreSQL Row-Level Security (RLS) for B2B SaaS MVPs",
+        "description": "Build leak-proof B2B SaaS apps with PostgreSQL Row-Level Security (RLS), JWT tenant claims, composite indexing, and Supabase Realtime CDC filters.",
+        "image": "https://www.debashishpaul.in/assets/dineflow-showcase.jpg",
+        "datePublished": "2026-12-23",
+        "dateModified": "2026-12-23",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.debashishpaul.in/#person",
+          "name": "Debashish Paul",
+          "url": "https://www.debashishpaul.in/",
+          "sameAs": [
+            "https://www.linkedin.com/in/debashishpaul24/",
+            "https://github.com/Debashishpaul24",
+            "https://x.com/debashishpaul24"
+          ]
+        },
+        "publisher": {
+          "@type": "Person",
+          "@id": "https://www.debashishpaul.in/#person",
+          "name": "Debashish Paul",
+          "url": "https://www.debashishpaul.in/"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/subpage-chrome.css?v=6">
+  <link rel="stylesheet" href="/blog/blog.css?v=1">
+</head>
+<body>
+  <div class="blog-progress-track" aria-hidden="true">
+    <div class="blog-progress-bar" id="blog-read-progress"></div>
+  </div>
+
+  <header class="sp-header" id="sp-header">
+    <div class="sp-header-inner">
+      <a href="/" class="sp-logo-top" aria-label="Debashish Paul Homepage">DEBASHISH</a>
+      <nav class="sp-nav-pill" aria-label="Primary Navigation">
+        <a href="/about" class="sp-nav-link">About</a>
+        <a href="/projects" class="sp-nav-link">Projects</a>
+        <a href="/services" class="sp-nav-link">Services</a>
+        <a href="/testimonials" class="sp-nav-link">Testimonials</a>
+        <a href="/contact" class="sp-nav-link">Contact</a>
+      </nav>
+      <div class="sp-header-actions">
+        <a href="/contact" class="sp-header-cta">
+          <span>Start a Project</span>
+          <svg class="sp-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg>
+        </a>
+        <button type="button" class="sp-menu-toggle" id="sp-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="sp-mobile-drawer">
+          <span class="sp-hamburger-bar bar-1"></span>
+          <span class="sp-hamburger-bar bar-2"></span>
+          <span class="sp-hamburger-bar bar-3"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container article-shell">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span>/</span>
+      <a href="/blog">Blog</a>
+      <span>/</span>
+      <span>Multi-Tenant PostgreSQL RLS</span>
+    </nav>
+
+    <header class="article-header">
+      <div class="badge-tag">SaaS Architecture</div>
+      <h1 class="blog-hero-title">Multi-Tenant PostgreSQL Row-Level Security (RLS) for B2B SaaS MVPs</h1>
+      <p class="blog-hero-desc">
+        Relying solely on application-layer WHERE clauses leaves multi-tenant SaaS products one forgotten query parameter away from a cross-customer data leak. Here is how database-enforced PostgreSQL RLS isolates tenants cleanly.
+      </p>
+      <div class="article-meta-row">
+        <span>By <strong>Debashish Paul</strong></span>
+        <span>-</span>
+        <time datetime="2026-12-23">December 23, 2026</time>
+        <span>-</span>
+        <span>6 min read</span>
+      </div>
+    </header>
+
+    <article class="article-card">
+      <div class="article-prose">
+        <p>
+          In multi-tenant SaaS platforms like <a href="/dineflow/">DineFlow</a>, multiple independent restaurants share one unified cloud database while expecting strict privacy between their menus, staff records, floor layouts, and daily revenue reports.
+        </p>
+
+        <h2>1. Why Application-Only Tenant Filters Break Down</h2>
+        <p>
+          When tenant isolation only lives inside JavaScript controllers (for example remembering to write <code>WHERE tenant_id = req.tenantId</code> on every query), new analytics views, CSV exports, or real-time listeners eventually miss a filter condition under sprint pressure.
+        </p>
+        <p>
+          PostgreSQL <strong>Row-Level Security (RLS)</strong> pushes access enforcement directly into the database query planner so unauthorized rows are invisible even if an endpoint omits a filter.
+        </p>
+
+        <div class="blog-code-block">
+          <div class="blog-code-head">
+            <span>multi-tenant-rls.sql</span>
+            <button type="button" class="blog-copy-btn">Copy</button>
+          </div>
+          <pre><code>ALTER TABLE public.orders ENABLE ROW LEVEL SECURITY;
+
+-- Restrict reads to matching JWT tenant claim
+CREATE POLICY "tenant_select_orders"
+  ON public.orders
+  FOR SELECT
+  USING (
+    tenant_id = (auth.jwt() -&gt;&gt; 'tenant_id')
+  );
+
+-- Composite index prevents full-table policy scans at scale
+CREATE INDEX idx_orders_tenant_created
+  ON public.orders (tenant_id, created_at DESC);</code></pre>
+        </div>
+
+        <h2>2. Separating Public Guest Reads from Authenticated Staff Writes</h2>
+        <p>
+          Restaurant QR menus and public portals often have two distinct access levels on the same database tables:
+        </p>
+        <ul>
+          <li><strong>Public / Anonymous Read Scopes:</strong> Guests viewing a menu only read active items scoped cleanly to the requested restaurant slug.</li>
+          <li><strong>Staff / Owner Scoped Mutations:</strong> Updating ticket status, issuing refunds, or modifying prices checks both the authenticated session role and tenant claim.</li>
+          <li><strong>Audit-Ready Admin Overrides:</strong> Back-office service operations run exclusively through dedicated server contexts and never ship service keys in browser code.</li>
+        </ul>
+
+        <h2>3. Three Production RLS Pitfalls to Avoid</h2>
+        <div class="blog-table-wrap">
+          <table class="blog-table">
+            <thead>
+              <tr>
+                <th>Common Mistake</th>
+                <th>Impact</th>
+                <th>Clean Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Missing composite index</strong></td>
+                <td>Slow sequential scans as row counts grow</td>
+                <td>Put <code>tenant_id</code> first in key indexes</td>
+              </tr>
+              <tr>
+                <td><strong>Checking mutable user claims</strong></td>
+                <td>Privilege tampering if stored in user-editable profile metadata</td>
+                <td>Read immutable server-signed <code>app_metadata</code> claims</td>
+              </tr>
+              <tr>
+                <td><strong>Broad SELECT without WITH CHECK</strong></td>
+                <td>Users inserting rows referencing another tenant's ID</td>
+                <td>Always define matching <code>WITH CHECK</code> clauses on writes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="article-callout">
+          <strong>Architecture Takeaway:</strong> Paired with <a href="/blog/realtime-kitchen-display-kds-architecture">real-time KDS WebSocket subscriptions</a>, PostgreSQL RLS ensures live broadcast channels only emit rows matching authorized tenant policies.
+        </div>
+      </div>
+    </article>
+
+    <div class="cta-banner">
+      <h2>Building a Multi-Tenant SaaS MVP?</h2>
+      <p>From Supabase PostgreSQL RLS schema design to Stripe/UPI billing and real-time dashboards in 4 to 6 weeks.</p>
+      <div class="btn-row">
+        <a href="/dineflow/" class="btn-secondary">Explore DineFlow SaaS</a>
+        <a href="/services" class="btn-secondary">SaaS MVP Packages</a>
+        <a href="/contact" class="btn-primary">Discuss Your MVP &rarr;</a>
+      </div>
+    </div>
+
+    <h2 class="related-heading">More Engineering Guides</h2>
+    <div class="blog-grid">
+      <a href="/blog/realtime-kitchen-display-kds-architecture" class="blog-card">
+        <div>
+          <div class="blog-card-meta">
+            <span class="blog-cat-tag">SaaS Architecture</span>
+            <span class="blog-read-time">7 min read</span>
+          </div>
+          <h3>How I Built a Real-Time Kitchen Display System (KDS) With &lt;50ms Sync</h3>
+          <p>Zero-framework mobile ordering, Supabase CDC channels, and native 80mm thermal KOT printing.</p>
+        </div>
+        <span class="blog-read-cta">Read Guide &rarr;</span>
+      </a>
+      <a href="/blog/schema-org-json-ld-graphs-structured-data" class="blog-card">
+        <div>
+          <div class="blog-card-meta">
+            <span class="blog-cat-tag">Speed &amp; SEO</span>
+            <span class="blog-read-time">6 min read</span>
+          </div>
+          <h3>Schema.org JSON-LD Graphs &amp; /llms.txt for Google &amp; AI Search</h3>
+          <p>Connect Person, SoftwareApplication, and BlogPosting entities cleanly using shared @id nodes.</p>
+        </div>
+        <span class="blog-read-cta">Read Guide &rarr;</span>
+      </a>
+    </div>
+  </main>
+
+  <script src="/cookie-consent.js?v=1" defer></script>
+  <script src="/subpage-chrome.js?v=9" defer></script>
+  <script src="/blog/blog.js?v=1" defer></script>
+</body>
+</html>

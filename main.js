@@ -1466,8 +1466,8 @@
         <p>Your privacy is absolute. Your contact information and project concepts are strictly confidential and are <strong>never sold, rented, monetized, or shared</strong> with third-party marketing companies, advertisers, or data brokers.</p>
       </div>
       <div>
-        <h4>⚡ 4. Storage, Security & Cookies</h4>
-        <p>Form submissions are securely routed via industry-standard <strong>TLS/SSL encryption</strong> to private, restricted-access Google Workspace workflows. We store your first-party consent preference in the <strong>dp_cookie_consent</strong> cookie (180 days), remember lightweight UI and currency preferences (USD/INR), and only activate optional Google Analytics 4 (<strong>G-RQEHBYXQBG</strong>) measurement via Consent Mode v2 when permitted. We never use ad-tech trackers or sell user data. <button type="button" class="legal-link-btn" data-open-cookie-settings style="color: #fbbf24; text-decoration: underline; font-size: inherit;">Manage Cookie Preferences</button></p>
+        <h4>⚡ 4. Storage, Security, Analytics &amp; Advertising</h4>
+        <p>Form submissions route securely via <strong>TLS/SSL encryption</strong> to private Google Workspace workflows. We store your first-party consent preference in the <strong>dp_cookie_consent</strong> cookie (180 days), remember UI currency preferences (USD/INR), activate Google Analytics 4 (<strong>G-RQEHBYXQBG</strong>) via Consent Mode v2 when permitted, and may display <strong>Google AdSense</strong> (<strong>ca-pub-7262942360995761</strong>) ads whose partners use cookies subject to your consent and <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" style="color: #fbbf24; text-decoration: underline;">Google Ads Settings</a>. Submitted inquiry details are never sold to data brokers. <a href="/privacy-policy" style="color: #fbbf24; text-decoration: underline;">Full Privacy Policy</a> • <button type="button" class="legal-link-btn" data-open-cookie-settings style="color: #fbbf24; text-decoration: underline; font-size: inherit;">Manage Cookie Preferences</button></p>
       </div>
       <div>
         <h4>📬 5. Global Privacy Rights (GDPR & CCPA)</h4>
@@ -1515,8 +1515,10 @@
 
     if (openPrivacyBtn) {
       openPrivacyBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        openModal('privacy');
+        if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+          e.preventDefault();
+          openModal('privacy');
+        }
       });
     }
 

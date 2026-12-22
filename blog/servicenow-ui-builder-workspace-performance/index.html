@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RQEHBYXQBG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RQEHBYXQBG');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7262942360995761"
+     crossorigin="anonymous"></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ServiceNow Portal &amp; UI Builder Speed Guide | Debashish</title>
+  <meta name="description" content="Fix slow ServiceNow Service Portal widgets and UI Builder workspaces using GlideAggregate, async client resources, lean GlideAjax, and scoped hygiene.">
+  <meta name="keywords" content="ServiceNow Service Portal Performance, ServiceNow UI Builder Optimization, GlideAggregate vs GlideRecord, ServiceNow Slow Widget Audit, ITSM CSM Portal Developer">
+  <meta name="author" content="Debashish Paul">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#07090e">
+
+  <link rel="canonical" href="https://www.debashishpaul.in/blog/servicenow-ui-builder-workspace-performance">
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Debashish Paul | Full-Stack Web Developer &amp; SaaS Architect">
+  <meta property="article:published_time" content="2026-12-23T00:00:00+05:30">
+  <meta property="article:modified_time" content="2026-12-23T00:00:00+05:30">
+  <meta property="article:author" content="Debashish Paul">
+  <meta property="article:section" content="ServiceNow Architecture">
+  <meta property="og:url" content="https://www.debashishpaul.in/blog/servicenow-ui-builder-workspace-performance">
+  <meta property="og:title" content="ServiceNow Portal &amp; UI Builder Speed Guide | Debashish">
+  <meta property="og:description" content="Fix slow ServiceNow Service Portal widgets and UI Builder workspaces using GlideAggregate, async client resources, lean GlideAjax, and scoped hygiene.">
+  <meta property="og:image" content="https://www.debashishpaul.in/assets/og-preview.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@debashishpaul24">
+  <meta name="twitter:creator" content="@debashishpaul24">
+  <meta name="twitter:title" content="ServiceNow Portal &amp; UI Builder Speed Guide | Debashish">
+  <meta name="twitter:description" content="Practical latency fixes for slow ServiceNow Service Portal widgets, GlideAjax calls, and UI Builder Workspaces.">
+  <meta name="twitter:image" content="https://www.debashishpaul.in/assets/og-preview.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.debashishpaul.in/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.debashishpaul.in/blog" },
+          { "@type": "ListItem", "position": 3, "name": "ServiceNow Portal & UI Builder Performance", "item": "https://www.debashishpaul.in/blog/servicenow-ui-builder-workspace-performance" }
+        ]
+      },
+      {
+        "@type": "BlogPosting",
+        "@id": "https://www.debashishpaul.in/blog/servicenow-ui-builder-workspace-performance#post",
+        "mainEntityOfPage": "https://www.debashishpaul.in/blog/servicenow-ui-builder-workspace-performance",
+        "isPartOf": { "@id": "https://www.debashishpaul.in/blog#blog" },
+        "inLanguage": "en",
+        "articleSection": "ServiceNow Architecture",
+        "timeRequired": "PT6M",
+        "wordCount": 495,
+        "keywords": ["ServiceNow UI Builder", "Service Portal Optimization", "GlideAggregate", "GlideAjax", "ITSM Performance"],
+        "headline": "Optimizing ServiceNow Service Portal & UI Builder Workspaces for Fast Load Times",
+        "description": "Fix slow ServiceNow Service Portal widgets and UI Builder workspaces using GlideAggregate, async client resources, lean GlideAjax, and scoped hygiene.",
+        "image": "https://www.debashishpaul.in/assets/og-preview.png",
+        "datePublished": "2026-12-23",
+        "dateModified": "2026-12-23",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.debashishpaul.in/#person",
+          "name": "Debashish Paul",
+          "url": "https://www.debashishpaul.in/",
+          "sameAs": [
+            "https://www.linkedin.com/in/debashishpaul24/",
+            "https://github.com/Debashishpaul24",
+            "https://x.com/debashishpaul24"
+          ]
+        },
+        "publisher": {
+          "@type": "Person",
+          "@id": "https://www.debashishpaul.in/#person",
+          "name": "Debashish Paul",
+          "url": "https://www.debashishpaul.in/"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/subpage-chrome.css?v=6">
+  <link rel="stylesheet" href="/blog/blog.css?v=1">
+</head>
+<body>
+  <div class="blog-progress-track" aria-hidden="true">
+    <div class="blog-progress-bar" id="blog-read-progress"></div>
+  </div>
+
+  <header class="sp-header" id="sp-header">
+    <div class="sp-header-inner">
+      <a href="/" class="sp-logo-top" aria-label="Debashish Paul Homepage">DEBASHISH</a>
+      <nav class="sp-nav-pill" aria-label="Primary Navigation">
+        <a href="/about" class="sp-nav-link">About</a>
+        <a href="/projects" class="sp-nav-link">Projects</a>
+        <a href="/services" class="sp-nav-link">Services</a>
+        <a href="/testimonials" class="sp-nav-link">Testimonials</a>
+        <a href="/contact" class="sp-nav-link">Contact</a>
+      </nav>
+      <div class="sp-header-actions">
+        <a href="/contact" class="sp-header-cta">
+          <span>Start a Project</span>
+          <svg class="sp-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg>
+        </a>
+        <button type="button" class="sp-menu-toggle" id="sp-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="sp-mobile-drawer">
+          <span class="sp-hamburger-bar bar-1"></span>
+          <span class="sp-hamburger-bar bar-2"></span>
+          <span class="sp-hamburger-bar bar-3"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container article-shell">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span>/</span>
+      <a href="/blog">Blog</a>
+      <span>/</span>
+      <span>ServiceNow Portal &amp; UI Builder Performance</span>
+    </nav>
+
+    <header class="article-header">
+      <div class="badge-tag">ServiceNow Architecture</div>
+      <h1 class="blog-hero-title">Optimizing ServiceNow Service Portal &amp; UI Builder Workspaces for Fast Load Times</h1>
+      <p class="blog-hero-desc">
+        Slow internal portals hurt employee adoption even when workflows underneath are solid. Here are the high-impact fixes we apply across Service Portal widgets, GlideAjax client scripts, and UI Builder data brokers.
+      </p>
+      <div class="article-meta-row">
+        <span>By <strong>Debashish Paul</strong></span>
+        <span>-</span>
+        <time datetime="2026-12-23">December 23, 2026</time>
+        <span>-</span>
+        <span>6 min read</span>
+      </div>
+    </header>
+
+    <article class="article-card">
+      <div class="article-prose">
+        <p>
+          Across enterprise <a href="/servicenow-consultant">ITSM, CSM, and SPM implementations</a>, sluggish portals almost always stem from blocking server scripts running during initial page load rather than platform capacity itself.
+        </p>
+
+        <h2>1. Replace Heavy getRowCount() Calls With GlideAggregate</h2>
+        <p>
+          Dashboard widgets frequently compute KPI badge counts by querying full <code>GlideRecord</code> tables and calling <code>getRowCount()</code> across tens of thousands of closed tasks. Switching strictly to <code>GlideAggregate</code> computes counts directly inside SQL without instantiating row objects in memory.
+        </p>
+
+        <div class="blog-code-block">
+          <div class="blog-code-head">
+            <span>sn-glide-aggregate.js</span>
+            <button type="button" class="blog-copy-btn">Copy</button>
+          </div>
+          <pre><code>// Fast KPI aggregation instead of iterating GlideRecord rows
+function getOpenCaseCount(accountId) {
+  var ga = new GlideAggregate('sn_customerservice_case');
+  ga.addActiveQuery();
+  ga.addQuery('account', accountId);
+  ga.addAggregate('COUNT');
+  ga.query();
+  if (ga.next()) {
+    return parseInt(ga.getAggregate('COUNT'), 10) || 0;
+  }
+  return 0;
+}</code></pre>
+        </div>
+
+        <h2>2. Move Secondary Lookups Off Blocking Page Init</h2>
+        <p>
+          In classic Service Portal widgets, everything executed inside the synchronous server script delays initial HTML delivery until the slowest query completes. Load the shell and top 5 priority tasks synchronously, then fetch secondary tabs, knowledge suggestions, or historical timelines asynchronously via slim REST/GlideAjax endpoints or UI Builder's deferred Data Resources.
+        </p>
+
+        <h2>3. Audit Checklist for Slow Workspaces &amp; Client Scripts</h2>
+        <ul>
+          <li><strong>Eliminate synchronous GlideAjax &amp; <code>getReference()</code> calls:</strong> Never block browser main threads on catalog variable <code>onChange</code> scripts.</li>
+          <li><strong>Minimize <code>g_form.getReference</code> nesting:</strong> Return only the exact 2 to 3 fields required from a Script Include returning a tiny JSON object.</li>
+          <li><strong>Scope upgrades cleanly:</strong> Avoid cloning base out-of-the-box widgets unless business logic genuinely cannot live inside configurable options or extension points.</li>
+        </ul>
+
+        <div class="article-callout">
+          <strong>Related Reading:</strong> When internal teams or external B2B customers require consumer-grade speed, review our guide on <a href="/blog/servicenow-scripted-rest-api-custom-portals">Scripted REST APIs &amp; Custom ServiceNow Web Portals</a>.
+        </div>
+      </div>
+    </article>
+
+    <div class="cta-banner">
+      <h2>Need a ServiceNow Speed &amp; Upgrade Readiness Audit?</h2>
+      <p>Work with an enterprise-tested ServiceNow specialist across ITSM, CSM, UI Builder, Scoped Apps, and Scripted REST integrations.</p>
+      <div class="btn-row">
+        <a href="/servicenow-consultant" class="btn-secondary">ServiceNow Consulting</a>
+        <a href="/blog/servicenow-scripted-rest-api-custom-portals" class="btn-secondary">REST Portal Guide</a>
+        <a href="/contact" class="btn-primary">Book Review Call &rarr;</a>
+      </div>
+    </div>
+
+    <h2 class="related-heading">More Engineering Guides</h2>
+    <div class="blog-grid">
+      <a href="/blog/servicenow-scripted-rest-api-custom-portals" class="blog-card">
+        <div>
+          <div class="blog-card-meta">
+            <span class="blog-cat-tag">ServiceNow Architecture</span>
+            <span class="blog-read-time">6 min read</span>
+          </div>
+          <h3>ServiceNow Scripted REST APIs &amp; Custom Web Portals</h3>
+          <p>Clean ACL-enforced API patterns for fast customer and partner portals connected to live ServiceNow instances.</p>
+        </div>
+        <span class="blog-read-cta">Read Guide &rarr;</span>
+      </a>
+      <a href="/blog/multi-tenant-postgresql-row-level-security-saas" class="blog-card">
+        <div>
+          <div class="blog-card-meta">
+            <span class="blog-cat-tag">SaaS Architecture</span>
+            <span class="blog-read-time">6 min read</span>
+          </div>
+          <h3>Multi-Tenant PostgreSQL Row-Level Security (RLS) for B2B SaaS</h3>
+          <p>Enforcing database-level tenant privacy using JWT claims and indexed PostgreSQL policies.</p>
+        </div>
+        <span class="blog-read-cta">Read Guide &rarr;</span>
+      </a>
+    </div>
+  </main>
+
+  <script src="/cookie-consent.js?v=1" defer></script>
+  <script src="/subpage-chrome.js?v=9" defer></script>
+  <script src="/blog/blog.js?v=1" defer></script>
+</body>
+</html>

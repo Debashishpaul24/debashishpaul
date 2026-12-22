@@ -24,8 +24,9 @@ Follow these standards across all pages, components, and edits in this portfolio
 - Whenever any element, component, or section is added, modified, or updated, explicitly verify and fix its responsiveness across **desktop (`1440px`)**, **tablet (`768px`)**, and **mobile (`360px`–`375px`)** viewports before finishing.
 - Confirm zero horizontal overflow (`document.documentElement.scrollWidth <= window.innerWidth`), no clipped or overlapping text, crisp button/pill sizing (single-line or cleanly stacked full-width on narrow screens), balanced grid/card heights, and inspect updated screenshots directly.
 
-## 6. Autonomy Threshold & Git Push Policy
-- **Proceed automatically (including commit & `git push` once verified)** for small, low-risk changes—unless the user says not to push: typo fixes, spacing/alignment/responsive adjustments, broken-link fixes, JSON-LD/DOM sync, unused CSS/code cleanup, SEO meta polish, rule updates, and small bug fixes.
-- **Ask permission first (both before applying and before pushing)** for serious, destructive, or high-impact changes: changing prices/tiers/offers, deleting primary sections/pages or core functionality, changing brand/service positioning, or building major new features.
+## 6. Autonomy Threshold, Recommended Options & Git Push Policy
+- **Auto-Approve Recommended Options:** Whenever multiple safe technical, UI/UX, SEO, or content approaches exist and a recommended option is clear, **automatically select and execute the recommended option immediately** without waiting for user confirmation.
+- **Proceed Automatically & Push to Git:** Without waiting for approvals on routine or constructive updates—including publishing new `/blog` guides, SEO/Schema/sitemap/IndexNow updates, AdSense/privacy compliance syncs, responsive fixes, spacing/alignment polish, and verified enhancements—implement end-to-end, verify across `1440px`, `768px`, and `360px`, commit clean changes (excluding unrelated pre-existing local work unless requested), push to `origin/main`, verify live production, and ping IndexNow automatically.
+- **Pause Only on True High-Risk / Destructive Actions:** Confirm first only before irreversible destructive actions (force-pushing, wiping customer/database records, or removing primary product/conversion pages without replacement).
 
 
