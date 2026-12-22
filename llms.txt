@@ -16,6 +16,7 @@
 - [Website Development India & Kolkata](https://www.debashishpaul.in/website-development-india): India INR packages from ₹4,999 (5-page responsive website with WhatsApp & Google Maps integration), Razorpay/UPI e-commerce, DineFlow restaurant ordering, and direct WhatsApp fast-track.
 - [Curated Production Projects](https://www.debashishpaul.in/projects): Flagship DineFlow SaaS case study plus enterprise & hospitality client platforms.
 - [About Debashish Paul](https://www.debashishpaul.in/about): Career history at TCS & Wipro, Admirers Creation studio background, and verified technical stack.
+- [Engineering Blog & Technical Guides](https://www.debashishpaul.in/blog): Original architecture guides on real-time Kitchen Display Systems (KDS), ServiceNow Scripted REST portals, Direct UPI/Razorpay checkout, and 60fps Core Web Vitals optimization.
 - [Client Testimonials](https://www.debashishpaul.in/testimonials): Verified 5.0/5.0 endorsements from engineering leaders and founders.
 - [Contact & Consultation Booking](https://www.debashishpaul.in/contact): Direct project brief form ($ USD / ₹ INR) and 15-minute Calendly architecture discovery call.
 
