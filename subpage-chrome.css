@@ -1097,31 +1097,42 @@ body:not([data-sp-mode="footer-only"]) .nav-pill:not(.active) {
 
   .sp-footer-bottom {
     flex-direction: column;
-    gap: 18px;
+    align-items: center;
+    gap: 16px;
     text-align: center;
   }
 
   .sp-footer-left {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    width: 100%;
+    display: contents;
   }
 
   .sp-brand-row {
+    order: 1;
     flex-direction: column;
-    gap: 10px;
-  }
-
-  .sp-footer-legal-links {
+    align-items: center;
     justify-content: center;
+    gap: 10px;
     width: 100%;
   }
 
   .sp-footer-right {
+    order: 2;
     align-items: center;
     width: 100%;
+  }
+
+  .sp-copyright {
+    order: 3;
+    width: 100%;
+    margin-top: 2px;
+    text-align: center;
+  }
+
+  .sp-footer-legal-links {
+    order: 4;
+    justify-content: center;
+    width: 100%;
+    margin-top: -8px;
   }
 
   .sp-footer-links,
