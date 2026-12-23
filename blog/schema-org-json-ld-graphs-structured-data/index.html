@@ -66,8 +66,8 @@
         "isPartOf": { "@id": "https://www.debashishpaul.in/blog#blog" },
         "inLanguage": "en",
         "articleSection": "Speed & SEO",
-        "timeRequired": "PT6M",
-        "wordCount": 475,
+        "timeRequired": "PT7M",
+        "wordCount": 750,
         "keywords": ["Schema.org", "JSON-LD @graph", "llms.txt", "AI Search Optimization", "Structured Data"],
         "headline": "Building Connected Schema.org JSON-LD Graphs & /llms.txt for AI Search",
         "description": "Connect Person, ProfessionalService, SoftwareApplication, and BlogPosting entities cleanly using JSON-LD @graph IDs plus /llms.txt for AI search engines.",
@@ -100,7 +100,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/subpage-chrome.css?v=7">
-  <link rel="stylesheet" href="/blog/blog.css?v=1">
+  <link rel="stylesheet" href="/blog/blog.css?v=2">
 </head>
 <body>
   <div class="blog-progress-track" aria-hidden="true">
@@ -151,19 +151,72 @@
         <span>-</span>
         <time datetime="2026-12-23">December 23, 2026</time>
         <span>-</span>
-        <span>6 min read</span>
+        <span>7 min read</span>
       </div>
     </header>
 
     <article class="article-card">
+      <div class="article-tldr">
+        <div class="tldr-top">
+          <span class="tldr-label">Key Takeaways</span>
+          <span class="tldr-audience">SEO Engineers &amp; SaaS Founders</span>
+        </div>
+        <ul class="tldr-list">
+          <li><strong>Protect visible UX:</strong> Put machine-readable authority context inside connected JSON-LD <code>@graph</code> blocks instead of repeating bio boxes in visible DOM sections.</li>
+          <li><strong>Connect entities via <code>@id</code>:</strong> Reuse <code>#person</code>, <code>#business</code>, and product anchors across every subpage and blog post.</li>
+          <li><strong>Pair with <code>/llms.txt</code> + IndexNow:</strong> Give AI crawlers clean markdown structure and trigger immediate crawl updates when new guides go live.</li>
+        </ul>
+        <nav class="tldr-jumps" aria-label="In This Guide">
+          <span class="tldr-jump-label">In this guide:</span>
+          <a href="#schema-ids" class="tldr-jump">@id Connections</a>
+          <a href="#schema-diagram" class="tldr-jump">Entity Hub Graph</a>
+          <a href="#schema-llms" class="tldr-jump">/llms.txt &amp; IndexNow</a>
+        </nav>
+      </div>
+
       <div class="article-prose">
         <p>
-          Many websites add redundant "Quick Summary" boxes onto clean landing pages trying to appease crawlers. On <a href="/">debashishpaul.in</a>, we keep visible layouts conversion-focused while encoding authoritative relationships into one connected <code>@graph</code> JSON-LD block.
+          Walk through hundreds of service websites today and you will spot a distracting pattern: ugly, repetitive "Entity Definition" cards pasted awkwardly right below hero sections purely to appease AI crawlers. Not only do duplicate summary boxes clutter human reading flow, they are completely unnecessary when structured data is connected properly.
         </p>
 
-        <h2>1. Link Entities via Stable @id References</h2>
+        <div class="before-after-grid">
+          <div class="ba-card ba-before">
+            <span class="ba-badge">Cluttered DOM + Fragmented JSON</span>
+            <p>Duplicate bio cards competing with CTAs plus disconnected schema snippets repeating conflicting fields on every page.</p>
+          </div>
+          <div class="ba-card ba-after">
+            <span class="ba-badge">Connected @graph + /llms.txt</span>
+            <p>Clean conversion UI for human buyers backed by one authoritative JSON-LD identity graph and an instant plain-text AI routing map.</p>
+          </div>
+        </div>
+
+        <figure class="article-diagram" id="schema-diagram">
+          <svg viewBox="0 0 760 118" role="img" aria-label="Schema.org @id hub connecting #person to #business, #dineflow SoftwareApplication, and #blog BlogPosting graph">
+            <rect x="6" y="20" width="166" height="74" rx="10" fill="#0d1019" stroke="#e5a93c" stroke-opacity="0.6" />
+            <text x="89" y="48" fill="#e5a93c" font-size="11" font-weight="700" text-anchor="middle">#person</text>
+            <text x="89" y="68" fill="#cbd5e1" font-size="11" text-anchor="middle">Debashish Paul</text>
+            <path d="M176 57 H212" stroke="#38bdf8" stroke-width="2" />
+            <polygon points="212,52 222,57 212,62" fill="#38bdf8" />
+            <rect x="224" y="20" width="168" height="74" rx="10" fill="#0d1019" stroke="#38bdf8" stroke-opacity="0.55" />
+            <text x="308" y="48" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">#business</text>
+            <text x="308" y="68" fill="#cbd5e1" font-size="11" text-anchor="middle">Admirers Creation</text>
+            <path d="M396 57 H432" stroke="#10b981" stroke-width="2" />
+            <polygon points="432,52 442,57 432,62" fill="#10b981" />
+            <rect x="444" y="20" width="150" height="74" rx="10" fill="#0d1019" stroke="#10b981" stroke-opacity="0.55" />
+            <text x="519" y="48" fill="#34d399" font-size="11" font-weight="700" text-anchor="middle">#dineflow</text>
+            <text x="519" y="68" fill="#cbd5e1" font-size="11" text-anchor="middle">SoftwareApplication</text>
+            <path d="M598 57 H632" stroke="#ff6b35" stroke-width="2" />
+            <polygon points="632,52 642,57 632,62" fill="#ff6b35" />
+            <rect x="644" y="20" width="110" height="74" rx="10" fill="#0d1019" stroke="#ff6b35" stroke-opacity="0.55" />
+            <text x="699" y="48" fill="#ff6b35" font-size="11" font-weight="700" text-anchor="middle">#blog</text>
+            <text x="699" y="68" fill="#cbd5e1" font-size="11" text-anchor="middle">BlogPosting</text>
+          </svg>
+          <figcaption>Linking Author, Studio, SaaS Product, and Blog Articles together inside Schema.org via canonical @id anchors.</figcaption>
+        </figure>
+
+        <h2 id="schema-ids">1. Link Entities via Stable @id References</h2>
         <p>
-          Rather than copying duplicate bio objects on every page, assign stable fragment identifiers such as <code>https://www.debashishpaul.in/#person</code> and reference them across <code>BlogPosting</code>, <code>ProfessionalService</code>, and <code>SoftwareApplication</code> schemas:
+          Instead of repeating nested author and publisher blocks across dozens of URLs, define stable canonical <code>@id</code> URIs such as <code>https://www.debashishpaul.in/#person</code> and reference them across every <code>BlogPosting</code>, <code>ProfessionalService</code>, and <code>SoftwareApplication</code> graph:
         </p>
 
         <div class="blog-code-block">
@@ -172,30 +225,33 @@
             <button type="button" class="blog-copy-btn">Copy</button>
           </div>
           <pre><code>{
-  "@context": "https://schema.org",
-  "@graph": [
+  <span class="tok-str">"@context"</span>: <span class="tok-str">"https://schema.org"</span>,
+  <span class="tok-str">"@graph"</span>: [
     {
-      "@type": "Person",
-      "@id": "https://www.debashishpaul.in/#person",
-      "name": "Debashish Paul",
-      "url": "https://www.debashishpaul.in/"
+      <span class="tok-str">"@type"</span>: <span class="tok-str">"Person"</span>,
+      <span class="tok-str">"@id"</span>: <span class="tok-str">"https://www.debashishpaul.in/#person"</span>,
+      <span class="tok-str">"name"</span>: <span class="tok-str">"Debashish Paul"</span>,
+      <span class="tok-str">"url"</span>: <span class="tok-str">"https://www.debashishpaul.in/"</span>
     },
     {
-      "@type": "BlogPosting",
-      "headline": "Building Connected JSON-LD Graphs",
-      "author": { "@id": "https://www.debashishpaul.in/#person" }
+      <span class="tok-str">"@type"</span>: <span class="tok-str">"BlogPosting"</span>,
+      <span class="tok-str">"headline"</span>: <span class="tok-str">"Building Connected JSON-LD Graphs"</span>,
+      <span class="tok-str">"author"</span>: { <span class="tok-str">"@id"</span>: <span class="tok-str">"https://www.debashishpaul.in/#person"</span> }
     }
   ]
 }</code></pre>
+          <div class="blog-code-caption">
+            <strong>Why Google &amp; LLMs prefer this:</strong> Shared <code>@id</code> anchors tell Knowledge Graphs and search crawlers cleanly which entity authored which software product or technical article.
+          </div>
         </div>
 
-        <h2>2. Pair Structured Data With /llms.txt &amp; IndexNow</h2>
+        <h2 id="schema-llms">2. Pair Structured Data With /llms.txt &amp; IndexNow</h2>
         <p>
-          Modern AI answer engines such as ChatGPT Search, Perplexity, and Gemini evaluate explicit crawler rules in <code>robots.txt</code> alongside crisp Markdown overviews at <a href="/llms.txt">/llms.txt</a>. Always ensure claims inside JSON-LD (prices, specs, titles) match visible DOM text word-for-word, and queue fresh URLs through <a href="/sitemap.xml">sitemap.xml</a> + IndexNow after deploys.
+          Modern AI answer engines including ChatGPT Search, Perplexity, and Gemini evaluate explicit bot rules inside <code>robots.txt</code> alongside clean plain-text maps served at <a href="/llms.txt">/llms.txt</a>. Always keep claims inside structured data 100% consistent with visible page pricing and capabilities, and queue new pages through <a href="/sitemap.xml">sitemap.xml</a> + IndexNow immediately after every release.
         </p>
 
         <div class="article-callout">
-          <strong>Validation Rule:</strong> Run an automated JSON parser against every <code>&lt;script type="application/ld+json"&gt;</code> block before committing - one stray trailing comma invalidates an entire rich-result graph silently.
+          <strong>Pre-Push Validation Gate:</strong> Run an automated JSON parser over every <code>&lt;script type="application/ld+json"&gt;</code> tag before pushing to Git - one unescaped quote or trailing comma quietly voids an entire graph.
         </div>
       </div>
     </article>
@@ -226,8 +282,8 @@
       <a href="/blog/60fps-scroll-animations-core-web-vitals" class="blog-card">
         <div>
           <div class="blog-card-meta">
-            <span class="blog-cat-tag">Speed &amp; Motion</span>
-            <span class="blog-read-time">6 min read</span>
+            <span class="blog-cat-tag">Speed &amp; SEO</span>
+            <span class="blog-read-time">7 min read</span>
           </div>
           <h3>Shipping 60fps Interactive Animations Without Hurting Core Web Vitals</h3>
           <p>GPU compositor motion, persistent button morphing, and instant base-frame hero preloading.</p>
@@ -239,6 +295,6 @@
 
   <script src="/cookie-consent.js?v=1" defer></script>
   <script src="/subpage-chrome.js?v=9" defer></script>
-  <script src="/blog/blog.js?v=1" defer></script>
+  <script src="/blog/blog.js?v=2" defer></script>
 </body>
 </html>

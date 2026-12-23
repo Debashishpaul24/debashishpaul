@@ -66,8 +66,8 @@
         "isPartOf": { "@id": "https://www.debashishpaul.in/blog#blog" },
         "inLanguage": "en",
         "articleSection": "SaaS Architecture",
-        "timeRequired": "PT6M",
-        "wordCount": 510,
+        "timeRequired": "PT7M",
+        "wordCount": 780,
         "keywords": ["PostgreSQL", "Row-Level Security", "Multi-Tenant SaaS", "Supabase", "Database Security"],
         "headline": "Multi-Tenant PostgreSQL Row-Level Security (RLS) for B2B SaaS MVPs",
         "description": "Build leak-proof B2B SaaS apps with PostgreSQL Row-Level Security (RLS), JWT tenant claims, composite indexing, and Supabase Realtime CDC filters.",
@@ -100,7 +100,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/subpage-chrome.css?v=7">
-  <link rel="stylesheet" href="/blog/blog.css?v=1">
+  <link rel="stylesheet" href="/blog/blog.css?v=2">
 </head>
 <body>
   <div class="blog-progress-track" aria-hidden="true">
@@ -151,55 +151,109 @@
         <span>-</span>
         <time datetime="2026-12-23">December 23, 2026</time>
         <span>-</span>
-        <span>6 min read</span>
+        <span>7 min read</span>
       </div>
     </header>
 
     <article class="article-card">
+      <div class="article-tldr">
+        <div class="tldr-top">
+          <span class="tldr-label">Key Takeaways</span>
+          <span class="tldr-audience">Backend &amp; SaaS Founders</span>
+        </div>
+        <ul class="tldr-list">
+          <li><strong>Defense at the planner level:</strong> PostgreSQL RLS stops cross-tenant reads even when an API controller forgets a <code>WHERE</code> clause.</li>
+          <li><strong>Read immutable claims only:</strong> Store <code>tenant_id</code> in signed server <code>app_metadata</code>, never user-editable profile metadata.</li>
+          <li><strong>Index tenant keys first:</strong> Composite <code>(tenant_id, created_at DESC)</code> indexes keep RLS queries sub-5ms at scale.</li>
+        </ul>
+        <nav class="tldr-jumps" aria-label="In This Guide">
+          <span class="tldr-jump-label">In this guide:</span>
+          <a href="#rls-why" class="tldr-jump">Why App Filters Leak</a>
+          <a href="#rls-diagram" class="tldr-jump">Query Planner Flow</a>
+          <a href="#rls-scopes" class="tldr-jump">Guest vs Staff Policies</a>
+          <a href="#rls-pitfalls" class="tldr-jump">3 Production Traps</a>
+        </nav>
+      </div>
+
       <div class="article-prose">
         <p>
-          In multi-tenant SaaS platforms like <a href="/dineflow/">DineFlow</a>, multiple independent restaurants share one unified cloud database while expecting strict privacy between their menus, staff records, floor layouts, and daily revenue reports.
+          Imagine shipping a new Friday evening CSV export endpoint for your SaaS dashboard, only to realize Monday morning that a developer forgot <code>.eq('tenant_id', orgId)</code> - allowing Restaurant A to download Restaurant B's daily cash receipts. Relying purely on human memory inside application controllers guarantees an eventual leak under sprint pressure.
+        </p>
+        <p>
+          In multi-tenant SaaS products like <a href="/dineflow/">DineFlow</a>, independent businesses share unified cloud tables. PostgreSQL <strong>Row-Level Security (RLS)</strong> eliminates single-point human error by enforcing tenant isolation inside the database engine itself.
         </p>
 
-        <h2>1. Why Application-Only Tenant Filters Break Down</h2>
-        <p>
-          When tenant isolation only lives inside JavaScript controllers (for example remembering to write <code>WHERE tenant_id = req.tenantId</code> on every query), new analytics views, CSV exports, or real-time listeners eventually miss a filter condition under sprint pressure.
-        </p>
-        <p>
-          PostgreSQL <strong>Row-Level Security (RLS)</strong> pushes access enforcement directly into the database query planner so unauthorized rows are invisible even if an endpoint omits a filter.
-        </p>
+        <h2 id="rls-why">Why Application-Only Tenant Filters Break Down</h2>
+        <div class="before-after-grid">
+          <div class="ba-card ba-before">
+            <span class="ba-badge">App-Layer WHERE Clauses</span>
+            <p>Every endpoint, cron job, CSV export, and real-time subscription must remember to repeat <code>tenant_id</code> manually.</p>
+          </div>
+          <div class="ba-card ba-after">
+            <span class="ba-badge">Database-Enforced RLS</span>
+            <p>PostgreSQL rewrites every <code>SELECT</code>, <code>INSERT</code>, and CDC event automatically against signed JWT claims.</p>
+          </div>
+        </div>
+
+        <figure class="article-diagram" id="rls-diagram">
+          <svg viewBox="0 0 760 116" role="img" aria-label="Signed JWT tenant_id passes through PostgreSQL RLS Policy Evaluator before returning isolated tenant rows">
+            <rect x="6" y="20" width="166" height="72" rx="10" fill="#0d1019" stroke="#e5a93c" stroke-opacity="0.55" />
+            <text x="89" y="48" fill="#e5a93c" font-size="11" font-weight="700" text-anchor="middle">1. SIGNED JWT TOKEN</text>
+            <text x="89" y="68" fill="#cbd5e1" font-size="11" text-anchor="middle">app_metadata.tenant_id</text>
+            <path d="M176 56 H214" stroke="#38bdf8" stroke-width="2" />
+            <polygon points="214,51 224,56 214,61" fill="#38bdf8" />
+            <rect x="226" y="20" width="248" height="72" rx="10" fill="#0d1019" stroke="#38bdf8" stroke-opacity="0.55" />
+            <text x="350" y="48" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">2. POSTGRES PLANNER POLICY</text>
+            <text x="350" y="68" fill="#cbd5e1" font-size="11" text-anchor="middle">USING + WITH CHECK Index Scan</text>
+            <path d="M478 56 H516" stroke="#10b981" stroke-width="2" />
+            <polygon points="516,51 526,56 516,61" fill="#10b981" />
+            <rect x="528" y="20" width="224" height="72" rx="10" fill="#0d1019" stroke="#10b981" stroke-opacity="0.55" />
+            <text x="640" y="48" fill="#34d399" font-size="11" font-weight="700" text-anchor="middle">3. ISOLATED OUTLET ROWS</text>
+            <text x="640" y="68" fill="#cbd5e1" font-size="11" text-anchor="middle">Zero Cross-Tenant Visibility</text>
+          </svg>
+          <figcaption>Tenant policies are evaluated automatically by PostgreSQL across API reads, background jobs, and real-time subscriptions.</figcaption>
+        </figure>
 
         <div class="blog-code-block">
           <div class="blog-code-head">
             <span>multi-tenant-rls.sql</span>
             <button type="button" class="blog-copy-btn">Copy</button>
           </div>
-          <pre><code>ALTER TABLE public.orders ENABLE ROW LEVEL SECURITY;
+          <pre><code><span class="tok-kw">ALTER TABLE</span> public.orders <span class="tok-kw">ENABLE ROW LEVEL SECURITY</span>;
 
--- Restrict reads to matching JWT tenant claim
-CREATE POLICY "tenant_select_orders"
-  ON public.orders
-  FOR SELECT
-  USING (
-    tenant_id = (auth.jwt() -&gt;&gt; 'tenant_id')
+<span class="tok-cm">-- Restrict reads to signed server app_metadata tenant claim</span>
+<span class="tok-kw">CREATE POLICY</span> <span class="tok-str">"tenant_select_orders"</span>
+  <span class="tok-kw">ON</span> public.orders <span class="tok-kw">FOR SELECT</span>
+  <span class="tok-kw">USING</span> (
+    tenant_id = (<span class="tok-fn">auth.jwt</span>() -&gt; <span class="tok-str">'app_metadata'</span> -&gt;&gt; <span class="tok-str">'tenant_id'</span>)
   );
 
--- Composite index prevents full-table policy scans at scale
-CREATE INDEX idx_orders_tenant_created
-  ON public.orders (tenant_id, created_at DESC);</code></pre>
+<span class="tok-cm">-- Prevent authenticated users from inserting under another tenant</span>
+<span class="tok-kw">CREATE POLICY</span> <span class="tok-str">"tenant_insert_orders"</span>
+  <span class="tok-kw">ON</span> public.orders <span class="tok-kw">FOR INSERT</span>
+  <span class="tok-kw">WITH CHECK</span> (
+    tenant_id = (<span class="tok-fn">auth.jwt</span>() -&gt; <span class="tok-str">'app_metadata'</span> -&gt;&gt; <span class="tok-str">'tenant_id'</span>)
+  );
+
+<span class="tok-cm">-- Lead every composite index with tenant_id</span>
+<span class="tok-kw">CREATE INDEX</span> idx_orders_tenant_created
+  <span class="tok-kw">ON</span> public.orders (tenant_id, created_at <span class="tok-kw">DESC</span>);</code></pre>
+          <div class="blog-code-caption">
+            <strong>Security rule:</strong> Always read immutable <code>app_metadata</code> rather than editable <code>user_metadata</code>, and pair <code>SELECT</code> policies with strict <code>WITH CHECK</code> write guards.
+          </div>
         </div>
 
-        <h2>2. Separating Public Guest Reads from Authenticated Staff Writes</h2>
+        <h2 id="rls-scopes">2. Separating Public Guest Reads from Staff Writes</h2>
         <p>
-          Restaurant QR menus and public portals often have two distinct access levels on the same database tables:
+          QR menus, booking pages, and customer portals rarely need full authentication just to browse public availability, yet modifying tickets requires strict staff privileges. Splitting policies cleanly by role prevents accidental exposure:
         </p>
         <ul>
-          <li><strong>Public / Anonymous Read Scopes:</strong> Guests viewing a menu only read active items scoped cleanly to the requested restaurant slug.</li>
-          <li><strong>Staff / Owner Scoped Mutations:</strong> Updating ticket status, issuing refunds, or modifying prices checks both the authenticated session role and tenant claim.</li>
-          <li><strong>Audit-Ready Admin Overrides:</strong> Back-office service operations run exclusively through dedicated server contexts and never ship service keys in browser code.</li>
+          <li><strong>Public / Anonymous Read Scopes:</strong> Unauthenticated diners only read published active menu dishes filtered strictly to an active outlet slug (never staff PINs, margins, or customer phone logs).</li>
+          <li><strong>Staff / Owner Scoped Mutations:</strong> Advancing Kitchen Kanban status, issuing refunds, or toggling outlet hours validates both an authenticated session role and matching <code>tenant_id</code>.</li>
+          <li><strong>Server-Only Admin Bypass:</strong> Multi-outlet reporting and webhook reconciliation run exclusively inside server routes and never expose elevated keys inside frontend bundles.</li>
         </ul>
 
-        <h2>3. Three Production RLS Pitfalls to Avoid</h2>
+        <h2 id="rls-pitfalls">3. Three Production RLS Mistakes That Hurt Scale</h2>
         <div class="blog-table-wrap">
           <table class="blog-table">
             <thead>
@@ -274,6 +328,6 @@ CREATE INDEX idx_orders_tenant_created
 
   <script src="/cookie-consent.js?v=1" defer></script>
   <script src="/subpage-chrome.js?v=9" defer></script>
-  <script src="/blog/blog.js?v=1" defer></script>
+  <script src="/blog/blog.js?v=2" defer></script>
 </body>
 </html>

@@ -65,9 +65,9 @@
         "mainEntityOfPage": "https://www.debashishpaul.in/blog/60fps-scroll-animations-core-web-vitals",
         "isPartOf": { "@id": "https://www.debashishpaul.in/blog#blog" },
         "inLanguage": "en",
-        "articleSection": "Speed & Motion",
-        "timeRequired": "PT6M",
-        "wordCount": 420,
+        "articleSection": "Speed & SEO",
+        "timeRequired": "PT7M",
+        "wordCount": 810,
         "keywords": ["60fps Animations", "Core Web Vitals", "LCP", "Zero CLS", "GPU Transforms"],
         "headline": "Shipping 60fps Interactive Animations Without Hurting LCP or Google Core Web Vitals",
         "description": "How to build 60fps scroll animations, button-to-stepper morph transitions, and expanding floating cart pills while keeping LCP fast and CLS near zero.",
@@ -100,7 +100,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/subpage-chrome.css?v=7">
-  <link rel="stylesheet" href="/blog/blog.css?v=1">
+  <link rel="stylesheet" href="/blog/blog.css?v=2">
 </head>
 <body>
   <div class="blog-progress-track" aria-hidden="true">
@@ -141,7 +141,7 @@
     </nav>
 
     <header class="article-header">
-      <div class="badge-tag">Speed &amp; Motion</div>
+      <div class="badge-tag">Speed &amp; SEO</div>
       <h1 class="blog-hero-title">Shipping 60fps Interactive Animations Without Hurting LCP or Google Core Web Vitals</h1>
       <p class="blog-hero-desc">
         Tactile interfaces feel fast and trustworthy, yet poorly engineered animations tank Largest Contentful Paint (LCP) and cause layout shifts. Here are the patterns behind our portfolio motion and DineFlow's cart physics.
@@ -151,32 +151,100 @@
         <span>-</span>
         <time datetime="2026-12-23">December 23, 2026</time>
         <span>-</span>
-        <span>6 min read</span>
+        <span>7 min read</span>
       </div>
     </header>
 
     <article class="article-card">
+      <div class="article-tldr">
+        <div class="tldr-top">
+          <span class="tldr-label">Key Takeaways</span>
+          <span class="tldr-audience">Frontend &amp; Product Engineers</span>
+        </div>
+        <ul class="tldr-list">
+          <li><strong>Protect frame zero:</strong> Paint hero frame 0 and primary navigation before loading secondary animation sequences so LCP stays green.</li>
+          <li><strong>Never wipe interactive DOM nodes:</strong> Mount both idle "+ Add" and active "- qty +" layers inside a fixed slot so CSS springs transition cleanly without layout shifts.</li>
+          <li><strong>Composite-only motion:</strong> Stick to GPU <code>transform</code> and <code>opacity</code> curves and include <code>prefers-reduced-motion</code> overrides.</li>
+        </ul>
+        <nav class="tldr-jumps" aria-label="In This Guide">
+          <span class="tldr-jump-label">In this guide:</span>
+          <a href="#perf-hero" class="tldr-jump">Frame-Zero LCP</a>
+          <a href="#widget-cart-morph" class="tldr-jump">Live Morph Sandbox</a>
+          <a href="#perf-morph" class="tldr-jump">Persistent DOM CSS</a>
+          <a href="#perf-motion" class="tldr-jump">Digit Rolling &amp; A11y</a>
+        </nav>
+      </div>
+
       <div class="article-prose">
         <p>
-          Clients often assume rich visual craft forces a tradeoff against Google search speed. In reality, high Core Web Vitals scores and fluid UI transitions share the exact same engineering foundation: never block first paint, never rebuild untouched DOM subtrees, and animate on GPU-composited layers.
+          Ever tapped an "+ Add" button on a mobile delivery app and watched the entire list flicker, lose tap focus, or jump scroll position? That stutter almost always happens because a developer called <code>listEl.innerHTML = render()</code> after every state change - destroying the very DOM button currently mid-animation.
         </p>
 
-        <h2>1. Never Block Frame Zero for Hero Animation Sequences</h2>
+        <div class="before-after-grid">
+          <div class="ba-card ba-before">
+            <span class="ba-badge">Destructive innerHTML Re-Render</span>
+            <p>Teardown + recreation wipes CSS transition history, causes layout recalculation, and drops frames on budget Android GPUs.</p>
+          </div>
+          <div class="ba-card ba-after">
+            <span class="ba-badge">Persistent Fixed-Slot GPU Morph</span>
+            <p>Toggles classes inside fixed coordinates (<code>width: 96px; height: 36px</code>), holding 60fps transitions and ~0 CLS.</p>
+          </div>
+        </div>
+
+        <h2 id="perf-hero">1. Never Block Frame Zero for Hero Animation Sequences</h2>
         <p>
-          On scroll-scrubbed canvases like <a href="/">debashishpaul.in</a>, loading 200+ high-resolution frames sequentially before showing the homepage destroys Time to First Contentful Paint. Instead:
+          On scroll-scrubbed canvases like <a href="/">debashishpaul.in</a>, waiting to decode 200+ WebP hero frames sequentially before showing page headlines destroys Largest Contentful Paint (LCP). Instead:
         </p>
         <ul>
-          <li>Preload and draw <code>frame_000000.webp</code> first so LCP fires cleanly.</li>
-          <li>Keep headline typography, navigation pills, and primary CTA buttons visible immediately over the crisp backdrop rather than gated behind an artificial JavaScript preloader.</li>
-          <li>Batch secondary WebP frame fetches during idle frames after initial interaction readiness.</li>
+          <li>Load and paint <code>frame_000000.webp</code> first so hero imagery resolves immediately.</li>
+          <li>Keep display typography, header pills, and CTA buttons interactive on paint zero rather than hidden behind a blocking preloader curtain.</li>
+          <li>Fetch secondary animation frames progressively during idle browser periods.</li>
         </ul>
 
-        <h2>2. Persistent DOM Containers for Seamless Morph Transitions</h2>
+        <section class="blog-widget" id="widget-cart-morph" aria-label="Interactive Add-to-Cart Morph Sandbox">
+          <div class="widget-head">
+            <span class="widget-title">Try It Live: DineFlow Fixed-Slot Stepper &amp; Pill Morph</span>
+            <span class="widget-pill">Live 60fps Demo</span>
+          </div>
+          <div class="demo-menu-list">
+            <div class="demo-dish-row">
+              <div>
+                <div class="demo-dish-name">Truffle Paneer Tikka</div>
+                <div class="demo-dish-meta">Charcoal grill starter - Instant spring morph</div>
+              </div>
+              <div class="demo-morph-slot" data-dish="paneer">
+                <button type="button" class="demo-layer-add">+ Add</button>
+                <div class="demo-layer-stepper">
+                  <button type="button" class="demo-step-btn" data-action="dec" aria-label="Decrease quantity">-</button>
+                  <span class="demo-qty-digit">0</span>
+                  <button type="button" class="demo-step-btn" data-action="inc" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+            </div>
+            <div class="demo-dish-row">
+              <div>
+                <div class="demo-dish-name">Smoked Cold Brew</div>
+                <div class="demo-dish-meta">Single origin carafe - Zero innerHTML rebuild</div>
+              </div>
+              <div class="demo-morph-slot" data-dish="brew">
+                <button type="button" class="demo-layer-add">+ Add</button>
+                <div class="demo-layer-stepper">
+                  <button type="button" class="demo-step-btn" data-action="dec" aria-label="Decrease quantity">-</button>
+                  <span class="demo-qty-digit">0</span>
+                  <button type="button" class="demo-step-btn" data-action="inc" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="demo-cart-bar">
+            <div id="demo-cart-pill" class="demo-cart-pill">Cart Empty - Tap + Add</div>
+            <div id="demo-cart-telemetry" class="demo-telemetry">innerHTML Rebuilds: 0 | Active Items: 0</div>
+          </div>
+        </section>
+
+        <h2 id="perf-morph">2. Persistent DOM Containers for Seamless Morph Transitions</h2>
         <p>
-          In list views such as <a href="/dineflow/demo.html">DineFlow's QR customer menu</a>, calling <code>innerHTML</code> on the entire dish list after every "+ Add" tap destroys the DOM node you just clicked - killing CSS transition state and resetting browser scroll/focus context.
-        </p>
-        <p>
-          Keeping both the idle label and active <code>- qty +</code> stepper mounted inside a fixed-dimension morph container lets the GPU cross-fade scale and opacity cleanly in place:
+          Notice above how tapping "+ Add" in the sandbox (powered by the same architecture used in <a href="/dineflow/demo.html">DineFlow's QR menu</a>) never shifts neighboring dish rows or drops focus. Because both idle and active layers stay mounted inside a fixed bounding box, Chromium animates strictly on the compositor thread:
         </p>
 
         <div class="blog-code-block">
@@ -184,29 +252,31 @@
             <span>morph-stepper.css</span>
             <button type="button" class="blog-copy-btn">Copy</button>
           </div>
-          <pre><code>.cart-morph-layer {
-  transition:
-    opacity 165ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 195ms cubic-bezier(0.34, 1.32, 0.64, 1),
-    filter 150ms ease;
+          <pre><code><span class="tok-fn">.cart-morph-layer</span> {
+  <span class="tok-kw">transition</span>:
+    opacity <span class="tok-num">165ms</span> cubic-bezier(<span class="tok-num">0.22</span>, <span class="tok-num">1</span>, <span class="tok-num">0.36</span>, <span class="tok-num">1</span>),
+    transform <span class="tok-num">195ms</span> cubic-bezier(<span class="tok-num">0.34</span>, <span class="tok-num">1.32</span>, <span class="tok-num">0.64</span>, <span class="tok-num">1</span>);
 }
 
-.cart-morph.is-active .layer-add {
-  opacity: 0;
-  transform: scale(0.82);
-  pointer-events: none;
+<span class="tok-fn">.cart-morph.is-active .layer-add</span> {
+  <span class="tok-kw">opacity</span>: <span class="tok-num">0</span>;
+  <span class="tok-kw">transform</span>: <span class="tok-fn">scale</span>(<span class="tok-num">0.82</span>);
+  <span class="tok-kw">pointer-events</span>: none;
 }
 
-.cart-morph.is-active .layer-stepper {
-  opacity: 1;
-  transform: scale(1);
-  pointer-events: auto;
+<span class="tok-fn">.cart-morph.is-active .layer-stepper</span> {
+  <span class="tok-kw">opacity</span>: <span class="tok-num">1</span>;
+  <span class="tok-kw">transform</span>: <span class="tok-fn">scale</span>(<span class="tok-num">1</span>);
+  <span class="tok-kw">pointer-events</span>: auto;
 }</code></pre>
+          <div class="blog-code-caption">
+            <strong>Visual detail:</strong> Pairing overshoot cubic-bezier <code>0.34, 1.32, 0.64, 1</code> on <code>transform</code> gives tactile spring bounce at 60fps without heavy physics JS loops.
+          </div>
         </div>
 
-        <h2>3. Directional Digit Rolling &amp; Safe Reduced Motion</h2>
+        <h2 id="perf-motion">3. Directional Digit Rolling &amp; Reduced Motion Safety</h2>
         <p>
-          Incrementing from <code>1 -&gt; 2</code> reads fastest when the previous digit slides upward and the new digit rises from below with <code>font-variant-numeric: tabular-nums</code> locking horizontal width. Decrements reverse vertically downward. Always wrap spring keyframes behind a clean accessibility safeguard:
+          Quantity increments (<code>1 -&gt; 2</code>) read naturally when the previous digit exits upward while the new digit rises with <code>font-variant-numeric: tabular-nums</code> locking horizontal digit width. Decrements reverse downward cleanly, wrapped behind standard accessibility protection:
         </p>
 
         <div class="blog-code-block">
@@ -214,17 +284,20 @@
             <span>reduced-motion.css</span>
             <button type="button" class="blog-copy-btn">Copy</button>
           </div>
-          <pre><code>@media (prefers-reduced-motion: reduce) {
-  .cart-morph-layer,
-  .floating-pill-dock {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+          <pre><code><span class="tok-kw">@media</span> (prefers-reduced-motion: reduce) {
+  <span class="tok-fn">.cart-morph-layer</span>,
+  <span class="tok-fn">.floating-pill-dock</span> {
+    <span class="tok-kw">transition-duration</span>: <span class="tok-num">0.01ms</span> !important;
+    <span class="tok-kw">animation-duration</span>: <span class="tok-num">0.01ms</span> !important;
   }
 }</code></pre>
+          <div class="blog-code-caption">
+            <strong>CLS safeguard:</strong> Keep transition state changes independent of box geometry (<code>width</code>/<code>height</code>) whenever possible so Core Web Vitals Cumulative Layout Shift stays near <code>0</code>.
+          </div>
         </div>
 
         <div class="article-callout">
-          <strong>Performance Rule of Thumb:</strong> Use <code>transform</code> and <code>opacity</code> for 95% of transitions, set explicit dimensions on cards and floating docks so <strong>CLS remains ~0</strong>, and inspect mobile <code>360px</code> overflow after every UI tweak.
+          <strong>Performance Rule of Thumb:</strong> Use <code>transform</code> and <code>opacity</code> for 95% of transitions, reserve fixed heights on interactive slots, and verify mobile <code>360px</code> width overflow after every UI polish.
         </div>
       </div>
     </article>
@@ -290,6 +363,6 @@
 
   <script src="/cookie-consent.js?v=1" defer></script>
   <script src="/subpage-chrome.js?v=9" defer></script>
-  <script src="/blog/blog.js?v=1" defer></script>
+  <script src="/blog/blog.js?v=2" defer></script>
 </body>
 </html>

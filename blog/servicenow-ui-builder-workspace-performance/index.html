@@ -66,8 +66,8 @@
         "isPartOf": { "@id": "https://www.debashishpaul.in/blog#blog" },
         "inLanguage": "en",
         "articleSection": "ServiceNow Architecture",
-        "timeRequired": "PT6M",
-        "wordCount": 495,
+        "timeRequired": "PT7M",
+        "wordCount": 760,
         "keywords": ["ServiceNow UI Builder", "Service Portal Optimization", "GlideAggregate", "GlideAjax", "ITSM Performance"],
         "headline": "Optimizing ServiceNow Service Portal & UI Builder Workspaces for Fast Load Times",
         "description": "Fix slow ServiceNow Service Portal widgets and UI Builder workspaces using GlideAggregate, async client resources, lean GlideAjax, and scoped hygiene.",
@@ -100,7 +100,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/subpage-chrome.css?v=7">
-  <link rel="stylesheet" href="/blog/blog.css?v=1">
+  <link rel="stylesheet" href="/blog/blog.css?v=2">
 </head>
 <body>
   <div class="blog-progress-track" aria-hidden="true">
@@ -151,54 +151,97 @@
         <span>-</span>
         <time datetime="2026-12-23">December 23, 2026</time>
         <span>-</span>
-        <span>6 min read</span>
+        <span>7 min read</span>
       </div>
     </header>
 
     <article class="article-card">
+      <div class="article-tldr">
+        <div class="tldr-top">
+          <span class="tldr-label">Key Takeaways</span>
+          <span class="tldr-audience">ServiceNow Admins &amp; Devs</span>
+        </div>
+        <ul class="tldr-list">
+          <li><strong>Kill <code>getRowCount()</code> loops:</strong> Use <code>GlideAggregate</code> for counters so ServiceNow never instantiates full rows in memory.</li>
+          <li><strong>Defer non-critical panels:</strong> Load the first 5 open tasks on page init and hydrate history/KM panels asynchronously.</li>
+          <li><strong>Zero synchronous browser calls:</strong> Eliminate blocking <code>getReference()</code> calls from catalog <code>onChange</code> scripts.</li>
+        </ul>
+        <nav class="tldr-jumps" aria-label="In This Guide">
+          <span class="tldr-jump-label">In this guide:</span>
+          <a href="#uib-rowcount" class="tldr-jump">GlideAggregate Fix</a>
+          <a href="#uib-diagram" class="tldr-jump">Init Waterfall</a>
+          <a href="#uib-async" class="tldr-jump">Deferred Hydration</a>
+          <a href="#uib-audit" class="tldr-jump">Slow-Widget Audit</a>
+        </nav>
+      </div>
+
       <div class="article-prose">
         <p>
-          Across enterprise <a href="/servicenow-consultant">ITSM, CSM, and SPM implementations</a>, sluggish portals almost always stem from blocking server scripts running during initial page load rather than platform capacity itself.
+          An ITSM workspace taking 6 seconds to paint every time an agent refreshes the queue costs hundreds of wasted operator hours per week - and almost every time I audit one across <a href="/servicenow-consultant">ServiceNow implementations</a>, the database itself isn't slow. One widget server script is simply pulling thousands of closed records just to print a number like <code>14</code>.
         </p>
 
-        <h2>1. Replace Heavy getRowCount() Calls With GlideAggregate</h2>
-        <p>
-          Dashboard widgets frequently compute KPI badge counts by querying full <code>GlideRecord</code> tables and calling <code>getRowCount()</code> across tens of thousands of closed tasks. Switching strictly to <code>GlideAggregate</code> computes counts directly inside SQL without instantiating row objects in memory.
-        </p>
+        <h2 id="uib-rowcount">1. Replace Heavy getRowCount() Calls With GlideAggregate</h2>
+        <div class="before-after-grid">
+          <div class="ba-card ba-before">
+            <span class="ba-badge">Blocking getRowCount()</span>
+            <p>Queries full rows across large tables before counting results, freezing Service Portal SSR response times under load.</p>
+          </div>
+          <div class="ba-card ba-after">
+            <span class="ba-badge">SQL GlideAggregate</span>
+            <p>Computes KPI badge counts directly inside SQL and returns a single lightweight integer without allocating row objects.</p>
+          </div>
+        </div>
+
+        <figure class="article-diagram" id="uib-diagram">
+          <svg viewBox="0 0 760 116" role="img" aria-label="Comparison between blocking synchronous portal init and progressive above-the-fold UI Builder hydration">
+            <rect x="6" y="18" width="356" height="78" rx="10" fill="#0d1019" stroke="#f43f5e" stroke-opacity="0.45" />
+            <text x="184" y="45" fill="#fda4af" font-size="11" font-weight="700" text-anchor="middle">BLOCKING INIT: 4.5s FIRST PAINT</text>
+            <text x="184" y="67" fill="#cbd5e1" font-size="11" text-anchor="middle">Hero + KPI + History + KM all waited synchronously</text>
+            <path d="M368 57 H394" stroke="#38bdf8" stroke-width="2" />
+            <polygon points="394,52 404,57 394,62" fill="#38bdf8" />
+            <rect x="406" y="18" width="348" height="78" rx="10" fill="#0d1019" stroke="#10b981" stroke-opacity="0.55" />
+            <text x="580" y="45" fill="#6ee7b7" font-size="11" font-weight="700" text-anchor="middle">DEFERRED HYDRATION: &lt;1.0s SHELL</text>
+            <text x="580" y="67" fill="#cbd5e1" font-size="11" text-anchor="middle">Top 5 Tickets First -&gt; Async Data Brokers Later</text>
+          </svg>
+          <figcaption>Moving secondary lists off initial page render slashes workspace Time to Interactive immediately.</figcaption>
+        </figure>
 
         <div class="blog-code-block">
           <div class="blog-code-head">
             <span>sn-glide-aggregate.js</span>
             <button type="button" class="blog-copy-btn">Copy</button>
           </div>
-          <pre><code>// Fast KPI aggregation instead of iterating GlideRecord rows
-function getOpenCaseCount(accountId) {
-  var ga = new GlideAggregate('sn_customerservice_case');
-  ga.addActiveQuery();
-  ga.addQuery('account', accountId);
-  ga.addAggregate('COUNT');
-  ga.query();
-  if (ga.next()) {
-    return parseInt(ga.getAggregate('COUNT'), 10) || 0;
+          <pre><code><span class="tok-cm">// Fast KPI aggregation instead of iterating GlideRecord rows</span>
+<span class="tok-kw">function</span> <span class="tok-fn">getOpenCaseCount</span>(accountId) {
+  <span class="tok-kw">var</span> ga = <span class="tok-kw">new</span> <span class="tok-fn">GlideAggregate</span>(<span class="tok-str">'sn_customerservice_case'</span>);
+  ga.<span class="tok-fn">addActiveQuery</span>();
+  ga.<span class="tok-fn">addQuery</span>(<span class="tok-str">'account'</span>, accountId);
+  ga.<span class="tok-fn">addAggregate</span>(<span class="tok-str">'COUNT'</span>);
+  ga.<span class="tok-fn">query</span>();
+  <span class="tok-kw">if</span> (ga.<span class="tok-fn">next</span>()) {
+    <span class="tok-kw">return</span> <span class="tok-fn">parseInt</span>(ga.<span class="tok-fn">getAggregate</span>(<span class="tok-str">'COUNT'</span>), <span class="tok-num">10</span>) || <span class="tok-num">0</span>;
   }
-  return 0;
+  <span class="tok-kw">return</span> <span class="tok-num">0</span>;
 }</code></pre>
+          <div class="blog-code-caption">
+            <strong>Upgrade tip:</strong> Pair active index conditions on <code>account</code> and <code>state</code> so the database returns aggregated counts in milliseconds.
+          </div>
         </div>
 
-        <h2>2. Move Secondary Lookups Off Blocking Page Init</h2>
+        <h2 id="uib-async">2. Move Secondary Lookups Off Blocking Page Init</h2>
         <p>
-          In classic Service Portal widgets, everything executed inside the synchronous server script delays initial HTML delivery until the slowest query completes. Load the shell and top 5 priority tasks synchronously, then fetch secondary tabs, knowledge suggestions, or historical timelines asynchronously via slim REST/GlideAjax endpoints or UI Builder's deferred Data Resources.
+          In classic Service Portal widgets, everything executed inside the synchronous server script delays initial HTML delivery until the slowest database call finishes. Render the navigation shell and top 5 active assignments immediately, then fetch closed ticket history, knowledge cards, and SLA timers through UI Builder deferred Data Resources or asynchronous client calls.
         </p>
 
-        <h2>3. Audit Checklist for Slow Workspaces &amp; Client Scripts</h2>
+        <h2 id="uib-audit">3. Five-Minute Audit for Slow Workspaces &amp; Client Scripts</h2>
         <ul>
-          <li><strong>Eliminate synchronous GlideAjax &amp; <code>getReference()</code> calls:</strong> Never block browser main threads on catalog variable <code>onChange</code> scripts.</li>
-          <li><strong>Minimize <code>g_form.getReference</code> nesting:</strong> Return only the exact 2 to 3 fields required from a Script Include returning a tiny JSON object.</li>
-          <li><strong>Scope upgrades cleanly:</strong> Avoid cloning base out-of-the-box widgets unless business logic genuinely cannot live inside configurable options or extension points.</li>
+          <li><strong>Eliminate synchronous GlideAjax &amp; <code>getReference()</code> calls:</strong> Never block UI main threads inside catalog <code>onChange</code> scripts.</li>
+          <li><strong>Replace nested client lookups with scoped JSON payloads:</strong> Return only the exact 2 or 3 fields needed from one Script Include instead of chaining three callbacks.</li>
+          <li><strong>Avoid cloning base widgets unnecessarily:</strong> Cloning locks out ServiceNow release patches; isolate tweaks inside widget options or clean extension points.</li>
         </ul>
 
         <div class="article-callout">
-          <strong>Related Reading:</strong> When internal teams or external B2B customers require consumer-grade speed, review our guide on <a href="/blog/servicenow-scripted-rest-api-custom-portals">Scripted REST APIs &amp; Custom ServiceNow Web Portals</a>.
+          <strong>Related Reading:</strong> When external B2B customers require sub-second speed beyond internal portals, review <a href="/blog/servicenow-scripted-rest-api-custom-portals">Scripted REST APIs &amp; Custom ServiceNow Web Portals</a>.
         </div>
       </div>
     </article>
@@ -242,6 +285,6 @@ function getOpenCaseCount(accountId) {
 
   <script src="/cookie-consent.js?v=1" defer></script>
   <script src="/subpage-chrome.js?v=9" defer></script>
-  <script src="/blog/blog.js?v=1" defer></script>
+  <script src="/blog/blog.js?v=2" defer></script>
 </body>
 </html>

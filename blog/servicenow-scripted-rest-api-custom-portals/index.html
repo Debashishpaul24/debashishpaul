@@ -66,8 +66,8 @@
         "isPartOf": { "@id": "https://www.debashishpaul.in/blog#blog" },
         "inLanguage": "en",
         "articleSection": "ServiceNow Architecture",
-        "timeRequired": "PT6M",
-        "wordCount": 520,
+        "timeRequired": "PT7M",
+        "wordCount": 790,
         "keywords": ["ServiceNow Scripted REST API", "GlideRecordSecure", "UI Builder", "ITSM", "CSM"],
         "headline": "ServiceNow Scripted REST APIs & Custom Web Portals: Cutting Enterprise Ticket Friction",
         "description": "Enterprise ServiceNow ITSM and CSM integration patterns using Scripted REST APIs, GlideRecordSecure ACL guards, slimmed payloads, and webhook updates.",
@@ -100,7 +100,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/subpage-chrome.css?v=7">
-  <link rel="stylesheet" href="/blog/blog.css?v=1">
+  <link rel="stylesheet" href="/blog/blog.css?v=2">
 </head>
 <body>
   <div class="blog-progress-track" aria-hidden="true">
@@ -151,67 +151,117 @@
         <span>-</span>
         <time datetime="2026-12-23">December 23, 2026</time>
         <span>-</span>
-        <span>6 min read</span>
+        <span>7 min read</span>
       </div>
     </header>
 
     <article class="article-card">
+      <div class="article-tldr">
+        <div class="tldr-top">
+          <span class="tldr-label">Key Takeaways</span>
+          <span class="tldr-audience">ServiceNow &amp; Enterprise Architects</span>
+        </div>
+        <ul class="tldr-list">
+          <li><strong>Stop raw Table API overfetching:</strong> Versioned Scripted REST Resources shrink customer portal payloads by up to 80% and hide internal schema names.</li>
+          <li><strong>Never bypass ACLs:</strong> Always instantiate <code>GlideRecordSecure</code> inside custom portal APIs so role security stays intact.</li>
+          <li><strong>Push status changes outbound:</strong> Trigger Flow/Business Rule webhooks on state changes instead of hammering ServiceNow with browser polling.</li>
+        </ul>
+        <nav class="tldr-jumps" aria-label="In This Guide">
+          <span class="tldr-jump-label">In this guide:</span>
+          <a href="#sn-api" class="tldr-jump">Table API vs REST</a>
+          <a href="#sn-diagram" class="tldr-jump">Portal Architecture</a>
+          <a href="#sn-guardrails" class="tldr-jump">ACL Guardrails</a>
+          <a href="#sn-decision" class="tldr-jump">UI Builder vs Custom</a>
+        </nav>
+      </div>
+
       <div class="article-prose">
         <p>
-          Many organizations rely on ServiceNow for CMDB integrity, SLA escalation, and approval auditing, yet end-users abandon internal and customer-facing service portals because legacy widget pages load slowly or force confusing multi-step forms.
+          Walk into any large enterprise IT environment and you will hear the same complaint: ServiceNow enforces strict SLAs and audit trails cleanly under the hood, yet external customers and regional staff avoid the portal - opting instead to email support directly because legacy catalog forms feel sluggish and confusing.
         </p>
         <p>
-          On client engagements showcased in our <a href="/servicenow-consultant">ServiceNow Consulting practice</a>, combining ServiceNow's governance engine with a clean API boundary cuts intake drop-off while preserving every server-side audit guarantee.
+          Across 8+ years of enterprise implementations highlighted in our <a href="/servicenow-consultant">ServiceNow Consulting practice</a>, decoupling the customer UX from heavy internal table widgets via clean Scripted REST APIs transforms adoption without sacrificing compliance.
         </p>
 
-        <h2>1. Native Table API vs. Scripted REST Resources</h2>
-        <p>
-          Pointing an external React or vanilla JS portal directly at generic <code>/api/now/table/sc_req_item</code> endpoints rarely scales cleanly. Clients end up pulling bloated reference payloads, issuing N+1 follow-up lookups for display labels, and leaking internal schema column names into frontend code.
-        </p>
-        <p>
-          Versioned <strong>Scripted REST APIs</strong> resolve both problems by returning tightly projected JSON structures shaped specifically for your portal screens.
-        </p>
+        <h2 id="sn-api">1. Why Raw Table APIs Hurt Custom Portals</h2>
+        <div class="before-after-grid">
+          <div class="ba-card ba-before">
+            <span class="ba-badge">Raw /api/now/table Calls</span>
+            <p>Exposes raw column names to browsers, pulls heavy untouched reference links, and triggers N+1 label queries across screens.</p>
+          </div>
+          <div class="ba-card ba-after">
+            <span class="ba-badge">Versioned Scripted REST</span>
+            <p>Returns tight UI-shaped JSON with display labels included, strict pagination caps, and enforced <code>GlideRecordSecure</code> checks.</p>
+          </div>
+        </div>
+
+        <figure class="article-diagram" id="sn-diagram">
+          <svg viewBox="0 0 760 116" role="img" aria-label="External Web Portal sends auth token to Edge Proxy and Versioned Scripted REST API with GlideRecordSecure">
+            <rect x="6" y="20" width="166" height="72" rx="10" fill="#0d1019" stroke="#e5a93c" stroke-opacity="0.55" />
+            <text x="89" y="48" fill="#e5a93c" font-size="11" font-weight="700" text-anchor="middle">1. CUSTOM WEB UI</text>
+            <text x="89" y="68" fill="#cbd5e1" font-size="11" text-anchor="middle">Fast SSR / Edge Portal</text>
+            <path d="M176 56 H212" stroke="#38bdf8" stroke-width="2" />
+            <polygon points="212,51 222,56 212,61" fill="#38bdf8" />
+            <rect x="224" y="20" width="176" height="72" rx="10" fill="#0d1019" stroke="#38bdf8" stroke-opacity="0.55" />
+            <text x="312" y="48" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">2. SCRIPTED REST v1</text>
+            <text x="312" y="68" fill="#cbd5e1" font-size="11" text-anchor="middle">Whitelist + JSON Shape</text>
+            <path d="M404 56 H440" stroke="#10b981" stroke-width="2" />
+            <polygon points="440,51 450,56 440,61" fill="#10b981" />
+            <rect x="452" y="20" width="150" height="72" rx="10" fill="#0d1019" stroke="#10b981" stroke-opacity="0.55" />
+            <text x="527" y="48" fill="#34d399" font-size="11" font-weight="700" text-anchor="middle">3. GLIDERECORDSECURE</text>
+            <text x="527" y="68" fill="#cbd5e1" font-size="11" text-anchor="middle">Row ACL + CMDB Rules</text>
+            <path d="M606 56 H640" stroke="#ff6b35" stroke-width="2" />
+            <polygon points="640,51 650,56 640,61" fill="#ff6b35" />
+            <rect x="652" y="20" width="102" height="72" rx="10" fill="#0d1019" stroke="#ff6b35" stroke-opacity="0.55" />
+            <text x="703" y="48" fill="#ff6b35" font-size="11" font-weight="700" text-anchor="middle">4. WEBHOOK</text>
+            <text x="703" y="68" fill="#cbd5e1" font-size="11" text-anchor="middle">State Sync</text>
+          </svg>
+          <figcaption>Clean API contract boundary separating modern customer frontends from enterprise ITSM/CSM tables.</figcaption>
+        </figure>
 
         <div class="blog-code-block">
           <div class="blog-code-head">
             <span>servicenow-scripted-rest.js</span>
             <button type="button" class="blog-copy-btn">Copy</button>
           </div>
-          <pre><code>// Versioned Scripted REST Resource (Respects User ACLs via GlideRecordSecure)
-(function process(/*RESTAPIRequest*/ request, /*RESTAPIResponse*/ response) {
-  var limit = Math.min(parseInt(request.queryParams.limit || '20', 10), 50);
-  var items = [];
+          <pre><code><span class="tok-cm">// Versioned Scripted REST Resource (Respects User ACLs via GlideRecordSecure)</span>
+(<span class="tok-kw">function</span> <span class="tok-fn">process</span>(request, response) {
+  <span class="tok-kw">var</span> limit = Math.<span class="tok-fn">min</span>(<span class="tok-fn">parseInt</span>(request.queryParams.limit || <span class="tok-str">'20'</span>, <span class="tok-num">10</span>), <span class="tok-num">50</span>);
+  <span class="tok-kw">var</span> items = [];
 
-  var gr = new GlideRecordSecure('sn_customerservice_case');
-  gr.addActiveQuery();
-  gr.orderByDesc('sys_updated_on');
-  gr.setLimit(limit);
-  gr.query();
+  <span class="tok-kw">var</span> gr = <span class="tok-kw">new</span> <span class="tok-fn">GlideRecordSecure</span>(<span class="tok-str">'sn_customerservice_case'</span>);
+  gr.<span class="tok-fn">addActiveQuery</span>();
+  gr.<span class="tok-fn">orderByDesc</span>(<span class="tok-str">'sys_updated_on'</span>);
+  gr.<span class="tok-fn">setLimit</span>(limit);
+  gr.<span class="tok-fn">query</span>();
 
-  while (gr.next()) {
-    items.push({
-      id: gr.getUniqueValue(),
-      number: gr.getValue('number'),
-      shortDescription: gr.getValue('short_description'),
-      stateLabel: gr.getDisplayValue('state'),
-      priorityLabel: gr.getDisplayValue('priority'),
-      updatedAt: gr.getValue('sys_updated_on')
+  <span class="tok-kw">while</span> (gr.<span class="tok-fn">next</span>()) {
+    items.<span class="tok-fn">push</span>({
+      id: gr.<span class="tok-fn">getUniqueValue</span>(),
+      number: gr.<span class="tok-fn">getValue</span>(<span class="tok-str">'number'</span>),
+      shortDescription: gr.<span class="tok-fn">getValue</span>(<span class="tok-str">'short_description'</span>),
+      stateLabel: gr.<span class="tok-fn">getDisplayValue</span>(<span class="tok-str">'state'</span>),
+      priorityLabel: gr.<span class="tok-fn">getDisplayValue</span>(<span class="tok-str">'priority'</span>),
+      updatedAt: gr.<span class="tok-fn">getValue</span>(<span class="tok-str">'sys_updated_on'</span>)
     });
   }
 
-  response.setStatus(200);
-  response.setBody({ count: items.length, records: items });
+  response.<span class="tok-fn">setStatus</span>(<span class="tok-num">200</span>);
+  response.<span class="tok-fn">setBody</span>({ count: items.length, records: items });
 })(request, response);</code></pre>
+          <div class="blog-code-caption">
+            <strong>Security note:</strong> Bounding <code>limit</code> at 50 prevents accidental unbounded table dumps, while <code>GlideRecordSecure</code> honors existing ServiceNow read ACLs automatically.
+          </div>
         </div>
 
-        <h2>2. Three Guardrails Every External Portal Needs</h2>
+        <h2 id="sn-guardrails">2. Three Guardrails Every External Portal Needs</h2>
         <ul>
-          <li><strong>Always enforce ACLs in custom endpoints:</strong> Using <code>GlideRecordSecure</code> instead of raw <code>GlideRecord</code> prevents privilege escalation when scoped REST endpoints accept query filters.</li>
-          <li><strong>Never pass unfiltered client payloads into records:</strong> Whitelist accepted fields explicitly inside a Script Include validator and map choices to valid ServiceNow sys_ids or enums server-side.</li>
-          <li><strong>Handle attachment limits &amp; retries cleanly:</strong> Stream attachments through ServiceNow's dedicated Attachment API after the parent ticket returns a verified <code>sys_id</code>, giving users immediate confirmation feedback.</li>
+          <li><strong>Always enforce ACLs inside custom endpoints:</strong> Using <code>GlideRecordSecure</code> instead of raw <code>GlideRecord</code> stops horizontal privilege leaks when filters arrive from browsers.</li>
+          <li><strong>Never write unfiltered JSON keys into records:</strong> Validate fields explicitly inside a Script Include mapper before updating records or triggering subflows.</li>
+          <li><strong>Split file uploads into step two:</strong> Confirm ticket creation first to receive a valid <code>sys_id</code>, then post files to the Attachment API with clear upload progress states.</li>
         </ul>
 
-        <h2>3. UI Builder vs. Custom Standalone Web Frontend</h2>
+        <h2 id="sn-decision">3. UI Builder vs. Custom Standalone Web Frontend</h2>
         <div class="blog-table-wrap">
           <table class="blog-table">
             <thead>
@@ -308,6 +358,6 @@
 
   <script src="/cookie-consent.js?v=1" defer></script>
   <script src="/subpage-chrome.js?v=9" defer></script>
-  <script src="/blog/blog.js?v=1" defer></script>
+  <script src="/blog/blog.js?v=2" defer></script>
 </body>
 </html>

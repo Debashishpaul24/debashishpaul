@@ -66,8 +66,8 @@
         "isPartOf": { "@id": "https://www.debashishpaul.in/blog#blog" },
         "inLanguage": "en",
         "articleSection": "Payments & UPI",
-        "timeRequired": "PT5M",
-        "wordCount": 470,
+        "timeRequired": "PT7M",
+        "wordCount": 770,
         "keywords": ["UPI Integration", "Razorpay Checkout", "HMAC SHA-256", "Static Web Checkout"],
         "headline": "Direct UPI & Razorpay Checkout on Static Websites Without Full Backend Overhead",
         "description": "Integrate dynamic upi://pay QR checkout and Razorpay HMAC SHA-256 webhook verification on static websites without full server overhead for businesses.",
@@ -100,7 +100,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/subpage-chrome.css?v=7">
-  <link rel="stylesheet" href="/blog/blog.css?v=1">
+  <link rel="stylesheet" href="/blog/blog.css?v=2">
 </head>
 <body>
   <div class="blog-progress-track" aria-hidden="true">
@@ -151,19 +151,61 @@
         <span>-</span>
         <time datetime="2026-12-23">December 23, 2026</time>
         <span>-</span>
-        <span>5 min read</span>
+        <span>7 min read</span>
       </div>
     </header>
 
     <article class="article-card">
+      <div class="article-tldr">
+        <div class="tldr-top">
+          <span class="tldr-label">Key Takeaways</span>
+          <span class="tldr-audience">Founders &amp; Storefront Builders</span>
+        </div>
+        <ul class="tldr-list">
+          <li><strong>Skip server bloat:</strong> Dynamic <code>upi://pay</code> intents let in-person counters collect zero-fee direct UPI payments from static HTML.</li>
+          <li><strong>Protect online orders:</strong> Verify Razorpay callbacks cryptographically inside a small serverless HMAC SHA-256 route - never in client JavaScript alone.</li>
+          <li><strong>Match gate to risk:</strong> Use floor verification for table UPI scans and automated webhooks for digital downloads or bookings.</li>
+        </ul>
+        <nav class="tldr-jumps" aria-label="In This Guide">
+          <span class="tldr-jump-label">In this guide:</span>
+          <a href="#upi-intent" class="tldr-jump">Dynamic UPI Intent</a>
+          <a href="#upi-savings" class="tldr-jump">Fee Calculator</a>
+          <a href="#upi-webhook" class="tldr-jump">HMAC Verification</a>
+          <a href="#upi-compare" class="tldr-jump">Compare Flows</a>
+        </nav>
+      </div>
+
       <div class="article-prose">
         <p>
-          For many Indian SMB storefronts and hospitality venues using <a href="/website-development-india">custom business websites</a> or <a href="/dineflow/">DineFlow table ordering</a>, bloated WooCommerce or custom Node backends introduce server maintenance costs that exceed the checkout complexity itself.
+          Too many neighborhood cafes, clinics, and boutique brands end up paying thousands each month maintaining heavyweight WordPress or custom e-commerce stacks when 90% of their goal is fast mobile discovery plus clean digital payments. Across <a href="/website-development-india">Indian business websites</a> and <a href="/dineflow/">DineFlow QR venues</a>, static frontends paired with lean edge routes outperform bloated servers in both Core Web Vitals and reliability.
         </p>
 
-        <h2>1. Option A: Dynamic UPI Intent URIs for In-Person Counters</h2>
+        <div class="before-after-grid">
+          <div class="ba-card ba-before">
+            <span class="ba-badge">Heavy Monolith Cart</span>
+            <p>Plugin updates breaking checkout, 3-second database cold boots, and mandatory server upkeep for simple fixed-price bookings.</p>
+          </div>
+          <div class="ba-card ba-after">
+            <span class="ba-badge">Static + Targeted Checkout</span>
+            <p>Sub-second CDN delivery, exact-amount QR UPI URIs for counters, and stateless HMAC SHA-256 serverless verification for webhooks.</p>
+          </div>
+        </div>
+
+        <figure class="article-diagram">
+          <svg viewBox="0 0 760 116" role="img" aria-label="Payment split: Counter table QR uses Direct upi://pay with staff confirmation; Remote online checkout uses Serverless Order plus HMAC SHA-256 verification">
+            <rect x="6" y="18" width="356" height="78" rx="10" fill="#0d1019" stroke="#10b981" stroke-opacity="0.55" />
+            <text x="184" y="45" fill="#6ee7b7" font-size="11" font-weight="700" text-anchor="middle">COUNTER / TABLE: DIRECT UPI INTENT</text>
+            <text x="184" y="67" fill="#cbd5e1" font-size="11" text-anchor="middle">upi://pay QR -&gt; Bank Credit -&gt; Staff Floor Check</text>
+            <rect x="398" y="18" width="356" height="78" rx="10" fill="#0d1019" stroke="#e5a93c" stroke-opacity="0.55" />
+            <text x="576" y="45" fill="#e5a93c" font-size="11" font-weight="700" text-anchor="middle">REMOTE ONLINE: RAZORPAY + WEBHOOK</text>
+            <text x="576" y="67" fill="#cbd5e1" font-size="11" text-anchor="middle">Edge Order API -&gt; Modal -&gt; TimingSafe HMAC Verify</text>
+          </svg>
+          <figcaption>Choosing between direct-to-bank table UPI intents and serverless webhook verification based on fulfillment context.</figcaption>
+        </figure>
+
+        <h2 id="upi-intent">1. Dynamic UPI Intent URIs for In-Person Counters</h2>
         <p>
-          When a diner is physically seated at a restaurant table or service counter and settles directly into the merchant bank account, you can construct an exact-amount UPI URI dynamically in the browser and render it as a crisp client-side SVG QR code or mobile deep link:
+          When a guest is seated physically inside a restaurant or reception desk and settles directly into the owner's bank VPA, constructing an exact-amount UPI link locks the bill amount so customers never mistype totals:
         </p>
 
         <div class="blog-code-block">
@@ -171,30 +213,55 @@
             <span>upi-intent.js</span>
             <button type="button" class="blog-copy-btn">Copy</button>
           </div>
-          <pre><code>function buildUpiIntentUri({ pa, pn, amount, tr, tn }) {
-  const params = new URLSearchParams({
-    pa,                              // Verified merchant VPA
-    pn,                              // Payee business name
-    am: Number(amount).toFixed(2),   // Exact bill total
-    cu: 'INR',
-    tr,                              // Unique order / invoice ref
-    tn                               // Concise note for bank statement
+          <pre><code><span class="tok-kw">function</span> <span class="tok-fn">buildUpiIntentUri</span>({ pa, pn, amount, tr, tn }) {
+  <span class="tok-kw">const</span> params = <span class="tok-kw">new</span> <span class="tok-fn">URLSearchParams</span>({
+    pa,                              <span class="tok-cm">// Verified merchant VPA</span>
+    pn,                              <span class="tok-cm">// Payee business name</span>
+    am: <span class="tok-fn">Number</span>(amount).<span class="tok-fn">toFixed</span>(<span class="tok-num">2</span>),   <span class="tok-cm">// Exact locked bill total</span>
+    cu: <span class="tok-str">'INR'</span>,
+    tr,                              <span class="tok-cm">// Unique invoice reference</span>
+    tn                               <span class="tok-cm">// Statement note</span>
   });
-  return `upi://pay?${params.toString()}`;
+  <span class="tok-kw">return</span> <span class="tok-str">`upi://pay?${params.toString()}`</span>;
 }</code></pre>
+          <div class="blog-code-caption">
+            <strong>Important trust gate:</strong> Because pure <code>upi://pay</code> links carry no automatic gateway webhook, pair them with a floor/cashier verification check before closing an open kitchen ticket.
+          </div>
         </div>
 
-        <p>
-          Always remember the trust model for pure <code>upi://pay</code> links: because there is no instant banking callback without a payment aggregator API, your staff terminal should mark the order as awaiting physical/app confirmation (just like DineFlow's Floor Verification gate) before closing the bill.
-        </p>
+        <section class="blog-widget" id="widget-upi-savings" aria-label="Direct UPI Fee Savings Calculator">
+          <div class="widget-head">
+            <span class="widget-title">Direct UPI Settlement vs 2% Gateway Overhead</span>
+            <span class="widget-pill">Interactive Estimator</span>
+          </div>
+          <div class="upi-presets" role="group" aria-label="Monthly INR Volume Presets">
+            <button type="button" class="upi-preset-btn" data-vol="150000">Cafe (Rs. 1.5L/mo)</button>
+            <button type="button" class="upi-preset-btn active" data-vol="400000">Bistro (Rs. 4L/mo)</button>
+            <button type="button" class="upi-preset-btn" data-vol="800000">Cloud Kitchen (Rs. 8L/mo)</button>
+          </div>
+          <div class="upi-results-grid" id="upi-savings">
+            <div class="upi-stat-card">
+              <div class="upi-stat-label">Monthly Counter Volume</div>
+              <div class="upi-stat-val" id="upi-vol-val">Rs. 4,00,000</div>
+            </div>
+            <div class="upi-stat-card">
+              <div class="upi-stat-label">Est. 2% Gateway Fee</div>
+              <div class="upi-stat-val" id="upi-fee-val">Rs. 8,000/mo</div>
+            </div>
+            <div class="upi-stat-card">
+              <div class="upi-stat-label">Retained via Direct UPI</div>
+              <div class="upi-stat-val is-savings" id="upi-year-val">Rs. 96,000/yr</div>
+            </div>
+          </div>
+        </section>
 
-        <h2>2. Option B: Automated Confirmation With Serverless Razorpay Webhooks</h2>
+        <h2 id="upi-webhook">2. Automated Online Fulfillment With Serverless Razorpay Webhooks</h2>
         <p>
-          For automated online bookings, product fulfillment, or hands-free status updates, pair your static frontend with two lightweight serverless functions:
+          For remote online retainers, SaaS subscriptions, or instant digital fulfillment where no cashier stands nearby, deploy just two stateless serverless routes alongside your CDN HTML:
         </p>
         <ol>
-          <li><strong>Order creation route:</strong> Calculates the authoritative price server-side from item IDs (never trusting client totals) and requests an official <code>order_id</code> from Razorpay.</li>
-          <li><strong>Webhook / signature verifier:</strong> Computes an HMAC SHA-256 digest using your secret key to confirm authenticity before provisioning access or sending confirmation emails.</li>
+          <li><strong>Authoritative Order Route:</strong> Computes totals strictly from product IDs on the server and requests an official Razorpay <code>order_id</code> (blocking price tampering in DevTools).</li>
+          <li><strong>HMAC SHA-256 Signature Verifier:</strong> Checks the cryptographic signature using constant-time comparison before unlocking downloads or marking an invoice paid.</li>
         </ol>
 
         <div class="blog-code-block">
@@ -202,23 +269,26 @@
             <span>verify-razorpay.js</span>
             <button type="button" class="blog-copy-btn">Copy</button>
           </div>
-          <pre><code>import crypto from 'node:crypto';
+          <pre><code><span class="tok-kw">import</span> crypto <span class="tok-kw">from</span> <span class="tok-str">'node:crypto'</span>;
 
-export function isValidPaymentSignature(orderId, paymentId, signature, keySecret) {
-  const body = `${orderId}|${paymentId}`;
-  const expected = crypto
-    .createHmac('sha256', keySecret)
-    .update(body)
-    .digest('hex');
+<span class="tok-kw">export function</span> <span class="tok-fn">isValidPaymentSignature</span>(orderId, paymentId, signature, keySecret) {
+  <span class="tok-kw">const</span> body = <span class="tok-str">`${orderId}|${paymentId}`</span>;
+  <span class="tok-kw">const</span> expected = crypto
+    .<span class="tok-fn">createHmac</span>(<span class="tok-str">'sha256'</span>, keySecret)
+    .<span class="tok-fn">update</span>(body)
+    .<span class="tok-fn">digest</span>(<span class="tok-str">'hex'</span>);
 
-  return crypto.timingSafeEqual(
-    Buffer.from(expected, 'utf8'),
-    Buffer.from(signature, 'utf8')
+  <span class="tok-kw">return</span> crypto.<span class="tok-fn">timingSafeEqual</span>(
+    Buffer.<span class="tok-fn">from</span>(expected, <span class="tok-str">'utf8'</span>),
+    Buffer.<span class="tok-fn">from</span>(signature, <span class="tok-str">'utf8'</span>)
   );
 }</code></pre>
+          <div class="blog-code-caption">
+            <strong>Why <code>timingSafeEqual</code> matters:</strong> Standard string <code>===</code> comparisons leak byte-timing hints; constant-time buffer comparison closes timing side channels cleanly.
+          </div>
         </div>
 
-        <h2>3. Comparing Payment Flows for Small Business Sites</h2>
+        <h2 id="upi-compare">3. Choosing the Right Checkout Flow</h2>
         <div class="blog-table-wrap">
           <table class="blog-table">
             <thead>
@@ -315,6 +385,6 @@ export function isValidPaymentSignature(orderId, paymentId, signature, keySecret
 
   <script src="/cookie-consent.js?v=1" defer></script>
   <script src="/subpage-chrome.js?v=9" defer></script>
-  <script src="/blog/blog.js?v=1" defer></script>
+  <script src="/blog/blog.js?v=2" defer></script>
 </body>
 </html>
