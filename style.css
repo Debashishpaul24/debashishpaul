@@ -1114,14 +1114,8 @@ body.mobile-drawer-open #back-to-top {
 
 /* About Section: Modern Bento Grid */
 .about-section {
-  padding: 6rem 0 6.5rem;
+  padding: 5.5rem 0 4rem;
   position: relative;
-}
-
-@media (max-width: 768px) {
-  .about-section {
-    padding: 4.5rem 0 5rem;
-  }
 }
 
 .about-header {
@@ -1421,7 +1415,7 @@ body.mobile-drawer-open #back-to-top {
 
 /* Brands / Practice Areas Strip */
 .brands-section {
-  padding: 2rem 0 5.5rem;
+  padding: 4rem 0;
 }
 
 .brands-row {
@@ -1494,10 +1488,6 @@ body.mobile-drawer-open #back-to-top {
 }
 
 @media (max-width: 720px) {
-  .brands-section {
-    padding: 0.5rem 0 2.5rem;
-  }
-
   .brands-row {
     display: flex;
     flex-wrap: wrap;
@@ -1535,7 +1525,7 @@ body.mobile-drawer-open #back-to-top {
 
 /* Selected Projects Section */
 .projects-section {
-  padding: 4rem 0 8rem;
+  padding: 4rem 0 5rem;
   position: relative;
 }
 
@@ -2047,7 +2037,7 @@ body.mobile-drawer-open #back-to-top {
 /* Services Section (Enhanced 6-Pillar Architecture)                          */
 /* ========================================================================== */
 .services-section {
-  padding: 6rem 0 8rem;
+  padding: 5rem 0;
   position: relative;
 }
 
@@ -2300,7 +2290,7 @@ body.mobile-drawer-open #back-to-top {
 
 /* Testimonials Section & Slider */
 .testimonials-section {
-  padding: 6rem 0 8rem;
+  padding: 5rem 0;
   overflow: hidden;
 }
 
@@ -2314,7 +2304,7 @@ body.mobile-drawer-open #back-to-top {
   position: relative;
   width: 100%;
   overflow: hidden;
-  padding: 0.5rem 0 1.5rem;
+  padding: 0.5rem 0 0;
 }
 
 .testimonials-track {
@@ -2444,7 +2434,7 @@ body.mobile-drawer-open #back-to-top {
 
 /* Contact & Lead Capture Section */
 .contact-section {
-  padding: 6rem 0 8rem;
+  padding: 5rem 0;
   position: relative;
   overflow: hidden;
 }
@@ -3410,7 +3400,7 @@ body.mobile-drawer-open #back-to-top {
 
 /* Footer Section */
 .footer-section {
-  padding: 3rem 0 4rem;
+  padding: 2.5rem 0 3.5rem;
   border-top: 1px solid var(--border-subtle);
   background: rgba(7, 7, 9, 0.85);
   backdrop-filter: blur(20px);
@@ -3420,8 +3410,6 @@ body.mobile-drawer-open #back-to-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: 2.5rem;
-  border-top: 1px solid var(--border-subtle);
 }
 
 .copyright {
@@ -3875,6 +3863,28 @@ body.mobile-drawer-open #back-to-top {
   .legal-separator {
     font-size: 0.72rem;
   }
+
+  .about-section {
+    padding: 4.5rem 0 3.25rem;
+  }
+
+  .brands-section {
+    padding: 3.25rem 0;
+  }
+
+  .projects-section {
+    padding: 3.25rem 0 4rem;
+  }
+
+  .services-section,
+  .testimonials-section,
+  .contact-section {
+    padding: 4rem 0;
+  }
+
+  .footer-section {
+    padding: 2.5rem 0 3rem;
+  }
 }
 
 @media (max-width: 768px) {
@@ -4118,6 +4128,30 @@ body.mobile-drawer-open #back-to-top {
     right: 1.25rem;
     width: 44px;
     height: 44px;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-section {
+    padding: 3.5rem 0 2.75rem;
+  }
+
+  .brands-section {
+    padding: 2.75rem 0;
+  }
+
+  .projects-section {
+    padding: 2.75rem 0 3.25rem;
+  }
+
+  .services-section,
+  .testimonials-section,
+  .contact-section {
+    padding: 3.25rem 0;
+  }
+
+  .footer-section {
+    padding: 2.25rem 0 2.75rem;
   }
 }
 
