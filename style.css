@@ -2627,11 +2627,16 @@ body.mobile-drawer-open #back-to-top {
   margin-bottom: 1px;
 }
 
+.channel-card > div {
+  min-width: 0;
+}
+
 .channel-val {
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 0.93rem;
   color: #ffffff;
+  overflow-wrap: anywhere;
   transition: color 0.2s ease;
 }
 
