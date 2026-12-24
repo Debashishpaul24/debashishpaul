@@ -3001,7 +3001,7 @@ body.mobile-drawer-open #back-to-top {
 
 .form-full-link:hover {
   color: #ffffff;
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .form-input.is-invalid,
