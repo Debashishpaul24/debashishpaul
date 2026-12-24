@@ -214,7 +214,80 @@
       color: var(--text-muted);
       font-size: 1.02rem;
       max-width: 760px;
-      margin-bottom: 2.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    /* Section Divider Headers (Differentiating Flagship SaaS vs Client Websites) */
+    .projects-section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.05rem;
+    }
+
+    .projects-section-head.is-divided {
+      margin-top: 2.35rem;
+      padding-top: 1.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .projects-section-meta {
+      min-width: 0;
+      flex: 1 1 420px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 0.3rem;
+    }
+
+    .section-eyebrow.is-gold {
+      color: var(--accent);
+    }
+
+    .projects-section-title {
+      font-size: clamp(1.3rem, 2.2vw, 1.72rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #ffffff;
+      margin-bottom: 0.3rem;
+    }
+
+    .projects-section-sub {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      max-width: 680px;
+    }
+
+    .section-count-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #e0f2fe;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .section-count-pill.is-gold {
+      background: rgba(229, 169, 60, 0.12);
+      border-color: rgba(229, 169, 60, 0.34);
+      color: #fde68a;
     }
 
     /* Browser Chrome Preview Frame */
@@ -334,7 +407,7 @@
       border: 1px solid rgba(229, 169, 60, 0.34);
       border-radius: 22px;
       padding: 1.85rem 2rem;
-      margin-bottom: 2rem;
+      margin-bottom: 0;
       display: grid;
       grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
       gap: 2rem;
@@ -354,7 +427,7 @@
       margin-bottom: 0.85rem;
     }
 
-    .flagship-card h2 {
+    .flagship-card h3 {
       font-size: clamp(1.38rem, 2.3vw, 1.82rem);
       font-weight: 800;
       line-height: 1.22;
@@ -441,7 +514,7 @@
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
     }
 
-    .project-card:hover h2 {
+    .project-card:hover h3 {
       color: var(--blue);
     }
 
@@ -482,7 +555,7 @@
       text-overflow: ellipsis;
     }
 
-    .project-card h2 {
+    .project-card h3 {
       font-size: 0.96rem;
       font-weight: 800;
       line-height: 1.24;
@@ -597,7 +670,7 @@
         padding: 0.88rem 0.96rem 0.96rem;
       }
 
-      .project-card h2 {
+      .project-card h3 {
         font-size: 1.04rem;
       }
 
@@ -622,6 +695,15 @@
 
       .flagship-card {
         padding: 1.25rem;
+      }
+
+      .projects-section-head.is-divided {
+        margin-top: 1.85rem;
+        padding-top: 1.45rem;
+      }
+
+      .projects-section-meta {
+        flex-basis: 100%;
       }
 
       .metrics-grid {
@@ -704,11 +786,21 @@
     <p class="lead-desc">End-to-end commercial SaaS infrastructure, real-time web applications, and high-converting
       industry web platforms architected for measurable ROI.</p>
 
+    <!-- Section 1: Flagship Commercial SaaS -->
+    <div class="projects-section-head">
+      <div class="projects-section-meta">
+        <span class="section-eyebrow is-gold">01 &middot; Signature SaaS Product</span>
+        <h2 class="projects-section-title">Flagship Commercial SaaS Platform</h2>
+        <p class="projects-section-sub">Standalone multi-tenant product built from the ground up with real-time kitchen sync &amp; direct payments.</p>
+      </div>
+      <span class="section-count-pill is-gold">Live SaaS + Simulator</span>
+    </div>
+
     <!-- Flagship Showcase: DineFlow -->
     <section class="flagship-card" aria-label="Flagship SaaS Product">
       <div>
-        <span class="flagship-label">Flagship Commercial SaaS</span>
-        <h2>DineFlow - Zero-Commission QR Restaurant Ordering &amp; Kitchen KDS</h2>
+        <span class="flagship-label">Hospitality SaaS OS</span>
+        <h3>DineFlow - Zero-Commission QR Restaurant Ordering &amp; Kitchen KDS</h3>
         <p>Multi-tenant restaurant operating system replacing commission-heavy aggregators with instant QR table
           ordering, sub-50ms WebSocket Kitchen Display Kanban, 80mm ESC/POS thermal KOT printing, and direct UPI
           payments.</p>
@@ -759,8 +851,18 @@
       </div>
     </section>
 
-    <!-- Client Vertical Projects -->
-    <div class="projects-grid">
+    <!-- Section 2: Client Websites & Industry Templates -->
+    <section aria-label="Bespoke Client Websites and Industry Templates">
+      <div class="projects-section-head is-divided">
+        <div class="projects-section-meta">
+          <span class="section-eyebrow">02 &middot; Custom Websites &amp; Templates</span>
+          <h2 class="projects-section-title">Bespoke Client Websites &amp; Live Industry Templates</h2>
+          <p class="projects-section-sub">Turnkey conversion websites tailored for engineering, corporate law, wealth finance, hospitality, and growth agencies.</p>
+        </div>
+        <span class="section-count-pill">7 Live Website Demos</span>
+      </div>
+
+      <div class="projects-grid">
       <a href="../nexus-engineering/" class="project-card"
         aria-label="Open NEXUS Engineering &amp; Advisory Live Website">
         <div class="card-browser-frame">
@@ -778,7 +880,7 @@
           <div class="project-meta">
             <span class="sector-pill">Engineering &amp; Architecture</span>
           </div>
-          <h2>NEXUS Engineering &amp; Advisory</h2>
+          <h3>NEXUS Engineering &amp; Advisory</h3>
           <p>High-authority architectural and interior engineering advisory platform engineered with structured service
             matrices, executive credibility flows, and lead qualification.</p>
           <div class="chips">
@@ -806,7 +908,7 @@
           <div class="project-meta">
             <span class="sector-pill">Legal &amp; Corporate Advisory</span>
           </div>
-          <h2>Sterling &amp; Vance LLP</h2>
+          <h3>Sterling &amp; Vance LLP</h3>
           <p>Enterprise corporate litigation and legal advisory web presence built around discreet practice portals,
             partner profiles, and direct retainer consultation scheduling.</p>
           <div class="chips">
@@ -834,7 +936,7 @@
           <div class="project-meta">
             <span class="sector-pill">Botanical Hospitality</span>
           </div>
-          <h2>Leaf &amp; Life Caf&eacute; &amp; Bistro</h2>
+          <h3>Leaf &amp; Life Caf&eacute; &amp; Bistro</h3>
           <p>Editorial botanical restaurant portal featuring curated seasonal menus, table booking capture, and
             mobile-first customer flows.</p>
           <div class="chips">
@@ -862,7 +964,7 @@
           <div class="project-meta">
             <span class="sector-pill">Fine Dining &amp; Bistro</span>
           </div>
-          <h2>Across The Street</h2>
+          <h3>Across The Street</h3>
           <p>European cottage dining web experience combining artisanal visual storytelling, menu presentation, and
             frictionless reservation discovery.</p>
           <div class="chips">
@@ -890,7 +992,7 @@
           <div class="project-meta">
             <span class="sector-pill">International Law &amp; Cross-Border Practice</span>
           </div>
-          <h2>Roberts Legal LLP</h2>
+          <h3>Roberts Legal LLP</h3>
           <p>Editorial corporate law and multi-corridor dispute resolution showcase finished in Deep British Racing
             Forest, Bone Chalk, and Oxblood Claret - featuring practice-mandate routing, corridor partner filtering,
             statutory briefing modals, and confidential docket submission.</p>
@@ -919,7 +1021,7 @@
           <div class="project-meta">
             <span class="sector-pill">Indian Marketing &amp; Growth Agency</span>
           </div>
-          <h2>Varnam Digital Pvt. Ltd.</h2>
+          <h3>Varnam Digital Pvt. Ltd.</h3>
           <p>Full-funnel Indian brand strategy, performance media, vernacular creator commerce &amp; CRO agency portal
             finished in Marigold Gold, Coral Flamingo, and Peacock Teal - featuring live ROAS telemetry,
             filterable vertical case studies, 90-day sprint blueprints, and &#8377; INR / $ USD retainer tiers.</p>
@@ -949,7 +1051,7 @@
           <div class="project-meta">
             <span class="sector-pill">Institutional Finance &amp; Wealth</span>
           </div>
-          <h2>Meridian Finance &amp; Wealth Partners</h2>
+          <h3>Meridian Finance &amp; Wealth Partners</h3>
           <p>Swiss-inspired wealth management &amp; corporate treasury platform featuring interactive sovereign yield
             telemetry curves, live capital compounding projector, multi-currency $ USD / &#8377; INR fee retainers, and
             confidential partner intake.</p>
@@ -960,7 +1062,8 @@
           </div>
         </div>
       </a>
-    </div>
+      </div>
+    </section>
 
     <div class="cta-banner">
       <h2>Have a Custom Web App or SaaS Product in Mind?</h2>
