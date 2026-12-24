@@ -190,7 +190,7 @@
     }
 
     .channel-card {
-      background: var(--card-bg);
+      background: rgba(14, 14, 20, 0.76);
       border: 1px solid var(--card-border);
       border-radius: 14px;
       padding: 1rem 1.25rem;
@@ -200,12 +200,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      transition: border-color 0.2s, transform 0.2s;
+      transition: all 0.3s ease;
     }
 
     .channel-card:hover {
-      border-color: rgba(229, 169, 60, 0.45);
-      transform: translateY(-1px);
+      background: rgba(18, 18, 26, 0.88);
+      border-color: rgba(255, 107, 53, 0.42);
+      transform: translateX(4px);
     }
 
     .channel-label {
@@ -277,11 +278,13 @@
     }
 
     .form-card {
-      background: var(--card-bg);
+      background: rgba(18, 18, 24, 0.76);
       border: 1px solid var(--card-border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 2rem;
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
       min-width: 0;
       width: 100%;
       max-width: 100%;
@@ -338,9 +341,10 @@
     .curr-group {
       display: inline-flex;
       background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 8px;
-      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
     }
 
     .curr-btn {
@@ -349,35 +353,154 @@
       color: var(--text-muted);
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 0.24rem 0.55rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .curr-btn:hover {
+      color: #ffffff;
     }
 
     .curr-btn.active {
-      background: var(--accent);
-      color: #030712;
+      background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(255, 107, 53, 0.35);
     }
 
     input,
     select,
     textarea {
       width: 100%;
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
       color: #fff;
       font-family: inherit;
-      font-size: 0.92rem;
-      padding: 0.72rem 0.9rem;
+      font-size: 0.9rem;
+      padding: 0.7rem 0.95rem;
       outline: none;
-      transition: border-color 0.2s;
+      transition: all 0.25s ease;
+    }
+
+    input,
+    select {
+      height: 44px;
+      min-height: 44px;
+      padding: 0 0.95rem;
+      line-height: normal;
     }
 
     input:focus,
-    select:focus,
     textarea:focus {
-      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.07);
+      border-color: #ff6b35;
+      box-shadow: 0 0 16px rgba(255, 107, 53, 0.25);
+    }
+
+    select {
+      cursor: pointer;
+      background-color: #121218;
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      padding: 0 2.5rem 0 0.95rem;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.75)' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: calc(100% - 0.95rem) center;
+      background-size: 16px 16px;
+    }
+
+    select:focus {
+      background-color: #121218;
+      border-color: #ff6b35;
+      box-shadow: 0 0 16px rgba(255, 107, 53, 0.25);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ff6b35' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: calc(100% - 0.95rem) center;
+      background-size: 16px 16px;
+    }
+
+    select option {
+      background-color: #121218;
+      color: #ffffff;
+    }
+
+    input.is-invalid,
+    textarea.is-invalid {
+      border-color: #ef4444 !important;
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.3) !important;
+    }
+
+    .phone-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: 44px;
+    }
+
+    .phone-flag-prefix {
+      position: absolute;
+      left: 0.85rem;
+      top: 0;
+      bottom: 0;
+      margin: auto 0;
+      width: 22px;
+      height: 15px;
+      pointer-events: none;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 3px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+      user-select: none;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .phone-flag-prefix svg {
+      width: 15px;
+      height: 15px;
+      color: #94a3b8;
+    }
+
+    .phone-flag-prefix .flag-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    input.phone-input-with-flag {
+      padding-left: 2.65rem;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+      color: #ffffff;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.82rem 1.4rem;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(255, 107, 53, 0.35);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, opacity 0.2s;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 107, 53, 0.5);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.7;
+      cursor: wait;
     }
 
     .upload-zone-compact {
@@ -575,30 +698,6 @@
       color: #ef4444;
     }
 
-    .submit-btn {
-      width: 100%;
-      background: var(--accent);
-      color: #030712;
-      border: 0;
-      border-radius: 10px;
-      padding: 0.85rem 1.25rem;
-      font-size: 0.95rem;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: transform 0.2s, background 0.2s;
-    }
-
-    .submit-btn:hover {
-      background: #f3b84d;
-      transform: translateY(-1px);
-    }
-
-    .submit-btn:disabled {
-      opacity: 0.65;
-      cursor: wait;
-    }
-
     .feedback {
       margin-top: 1rem;
       padding: 0.85rem 1rem;
@@ -755,8 +854,17 @@
             </div>
             <div class="form-group">
               <label for="lead-phone">Phone / WhatsApp</label>
-              <input type="tel" id="lead-phone" name="phone" placeholder="+1 (555) 000-0000" autocomplete="tel"
-                inputmode="tel">
+              <div class="phone-input-wrapper">
+                <span class="phone-flag-prefix" id="phone-flag-icon" title="Country Flag">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                    <path d="M2 12h20" />
+                  </svg>
+                </span>
+                <input type="tel" id="lead-phone" name="phone" class="phone-input-with-flag"
+                  placeholder="+1 (555) 000-0000" autocomplete="tel" inputmode="tel">
+              </div>
             </div>
           </div>
 
@@ -827,6 +935,7 @@
   </div>
 
   <script src="/contact-attachments.js?v=1"></script>
+  <script src="/phone-flag.js?v=2"></script>
   <script>
     (function () {
       var serviceSelect = document.getElementById('lead-service');
@@ -834,9 +943,12 @@
       var usdBtn = document.getElementById('curr-usd');
       var inrBtn = document.getElementById('curr-inr');
       var phoneInput = document.getElementById('lead-phone');
+      var emailInput = document.getElementById('lead-email');
+      var msgInput = document.getElementById('lead-message');
       var form = document.getElementById('contact-form');
       var feedback = document.getElementById('form-feedback');
       var submitBtn = document.getElementById('submit-btn');
+      var phoneDetector = null;
       var uploader = typeof window.initMultiAttachmentUploader === 'function'
         ? window.initMultiAttachmentUploader({
             uploadZone: document.getElementById('upload-zone'),
@@ -850,6 +962,40 @@
             }
           })
         : null;
+
+      function isValidEmail(val) {
+        return /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/.test(val);
+      }
+
+      if (emailInput) {
+        emailInput.addEventListener('input', function () { emailInput.classList.remove('is-invalid'); });
+        emailInput.addEventListener('blur', function () {
+          var v = emailInput.value.trim();
+          emailInput.classList.toggle('is-invalid', !!(v && !isValidEmail(v)));
+        });
+      }
+      if (phoneInput) {
+        phoneInput.addEventListener('input', function () { phoneInput.classList.remove('is-invalid'); });
+      }
+
+      function updateServiceIntakeContext(serviceVal) {
+        if (!msgInput) return;
+        if (serviceVal === 'ServiceNow Platform Consultation') {
+          if (!msgInput.value.trim()) {
+            msgInput.placeholder = 'Tell us about your ServiceNow instance release (e.g. Utah/Washington/Xanadu), required modules (ITSM, Service Portal UI/UX, Scoped Apps, Integration Hub), or timeline...';
+          }
+        } else if (serviceVal && serviceVal.indexOf('DineFlow') !== -1) {
+          if (!msgInput.value.trim()) {
+            msgInput.placeholder = 'Tell us about your restaurant / venue, city, and approximate number of tables...';
+          }
+        } else if (!msgInput.value.trim()) {
+          msgInput.placeholder = 'Describe your goals, target launch timeline, and key deliverables...';
+        }
+      }
+
+      if (serviceSelect) {
+        serviceSelect.addEventListener('change', function () { updateServiceIntakeContext(serviceSelect.value); });
+      }
 
       var usdOpts = [
         { val: 'Flexible / Open for Discussion', text: 'Flexible / Open to Discuss on Call' },
@@ -869,13 +1015,18 @@
 
       function renderBudget(curr) {
         var opts = curr === 'INR' ? inrOpts : usdOpts;
-        budgetSelect.innerHTML = '';
-        opts.forEach(function (o) {
-          var el = document.createElement('option');
-          el.value = o.val;
-          el.textContent = o.text;
-          budgetSelect.appendChild(el);
-        });
+        var prevUsd = usdBtn.classList.contains('active');
+        var prevInr = inrBtn.classList.contains('active');
+        if (!((curr === 'USD' && prevUsd && budgetSelect.options.length === opts.length) ||
+              (curr === 'INR' && prevInr && budgetSelect.options.length === opts.length))) {
+          budgetSelect.innerHTML = '';
+          opts.forEach(function (o) {
+            var el = document.createElement('option');
+            el.value = o.val;
+            el.textContent = o.text;
+            budgetSelect.appendChild(el);
+          });
+        }
         usdBtn.classList.toggle('active', curr === 'USD');
         inrBtn.classList.toggle('active', curr === 'INR');
         if (phoneInput && !phoneInput.value) {
@@ -883,15 +1034,25 @@
         }
       }
 
+      phoneDetector = typeof window.initPhoneFlagDetector === 'function'
+        ? window.initPhoneFlagDetector({
+            phoneInput: phoneInput,
+            flagIcon: document.getElementById('phone-flag-icon'),
+            autoGeo: true,
+            onCurrencyChange: renderBudget
+          })
+        : null;
+
       // Sync URL params or India locale automatically
       var params = new URLSearchParams(window.location.search);
-      var qCurr = (params.get('curr') || '').toUpperCase();
+      var qCurr = (params.get('curr') || params.get('currency') || '').toUpperCase();
       var tz = '';
       try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { }
       var defaultCurr = (qCurr === 'INR' || qCurr === 'USD')
         ? qCurr
         : ((tz.indexOf('Kolkata') !== -1 || tz.indexOf('Calcutta') !== -1 || new Date().getTimezoneOffset() === -330) ? 'INR' : 'USD');
       renderBudget(defaultCurr);
+      if (phoneDetector) phoneDetector.setCountry(defaultCurr === 'INR');
 
       var qSvc = params.get('service');
       if (qSvc && serviceSelect) {
@@ -912,8 +1073,16 @@
         }
       }
 
-      usdBtn.addEventListener('click', function () { renderBudget('USD'); });
-      inrBtn.addEventListener('click', function () { renderBudget('INR'); });
+      if (serviceSelect) updateServiceIntakeContext(serviceSelect.value);
+
+      usdBtn.addEventListener('click', function () {
+        renderBudget('USD');
+        if (phoneDetector) phoneDetector.setCountry(false);
+      });
+      inrBtn.addEventListener('click', function () {
+        renderBudget('INR');
+        if (phoneDetector) phoneDetector.setCountry(true);
+      });
 
       document.addEventListener('click', function (e) {
         var link = e.target.closest('a[href*="wa.me"], a[href*="calendly.com"]');
@@ -943,7 +1112,20 @@
           feedback.textContent = 'Please fill out all required fields (*).';
           return;
         }
+        if (!isValidEmail(rawEmail)) {
+          if (emailInput) {
+            emailInput.classList.add('is-invalid');
+            emailInput.focus();
+          }
+          feedback.className = 'feedback err';
+          feedback.textContent = 'Please provide a valid email address (e.g. name@company.com).';
+          return;
+        }
         if (rawPhone.length > 0 && phoneDigits.length < 7) {
+          if (phoneInput) {
+            phoneInput.classList.add('is-invalid');
+            phoneInput.focus();
+          }
           feedback.className = 'feedback err';
           feedback.textContent = 'Please enter a valid Phone / WhatsApp number with country code, or leave it blank.';
           return;
@@ -999,6 +1181,7 @@
             form.reset();
             if (uploader) uploader.reset();
             renderBudget(currVal);
+            if (phoneDetector) phoneDetector.setCountry(currVal === 'INR');
           } else {
             feedback.className = 'feedback err';
             feedback.innerHTML = (resData && resData.error ? resData.error : 'Could not send request right now.') + ' You can also reach out directly on <a href="https://wa.me/919905608257" target="_blank" rel="noopener noreferrer" style="color:#4ade80;font-weight:700;text-decoration:underline;">WhatsApp &nearr;</a>.';

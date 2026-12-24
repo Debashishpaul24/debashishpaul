@@ -724,7 +724,7 @@
   </noscript>
 
   <link rel="alternate" type="text/plain" title="LLM Context Summary" href="/llms.txt">
-  <link rel="stylesheet" href="style.css?v=126">
+  <link rel="stylesheet" href="style.css?v=127">
   <noscript>
     <style>
       #loader,
@@ -2061,22 +2061,9 @@
                     <a href="mailto:pauldebashish115@gmail.com" class="channel-val">pauldebashish115@gmail.com</a>
                   </div>
                 </div>
-
-                <div class="channel-card glass-card">
-                  <div class="channel-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                      <circle cx="12" cy="10" r="3" />
-                    </svg>
-                  </div>
-                  <div>
-                    <span class="channel-label">Availability & Timezone</span>
-                    <span class="channel-val">Global Remote • US / UK / Global Timezone Overlap</span>
-                  </div>
-                </div>
               </div>
 
-              <!-- Social Media Visual Connect Circles -->
+              <!-- Social Media Visual Connect Circles & Global Reply Status -->
               <div class="contact-social-circles-wrapper">
                 <span class="social-circles-label">Find me on</span>
                 <div class="social-circles-row">
@@ -2107,23 +2094,19 @@
                     </svg>
                   </a>
                 </div>
-              </div>
-
-              <div class="response-pledge">
-                <span class="pulse-indicator"></span>
-                <span>Available globally · Async-first workflow · Rapid 24h inquiry response</span>
+                <span class="social-tz-inline"><span class="pulse-indicator"></span>Global Remote &middot; 24h reply</span>
               </div>
             </div>
 
-            <!-- Right Column: Interactive Lead Generation Form -->
+            <!-- Right Column: Compact Quick-Capture Lead Form -->
             <div class="contact-form-col">
               <div class="form-card glass-card">
                 <form id="contact-form" class="contact-form" action="/api/lead" method="POST">
                   <input type="text" name="hp_website" tabindex="-1" autocomplete="off" aria-hidden="true"
                     style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;padding:0;border:0;opacity:0;overflow:hidden;pointer-events:none;">
 
-                  <!-- Row 1: Name (Req) & Business Name -->
-                  <div class="form-row">
+                  <!-- Row 1: Name (Req), Email (Req) & Phone / WhatsApp with Auto Flag -->
+                  <div class="form-row form-row-3">
                     <div class="form-group">
                       <div class="form-label-row">
                         <label for="lead-name" class="form-label">Name <span class="req">*</span></label>
@@ -2131,17 +2114,6 @@
                       <input type="text" id="lead-name" name="name" class="form-input" placeholder="e.g. Alex Morgan"
                         required autocomplete="name">
                     </div>
-                    <div class="form-group">
-                      <div class="form-label-row">
-                        <label for="lead-business" class="form-label">Business / Organization</label>
-                      </div>
-                      <input type="text" id="lead-business" name="business_name" class="form-input"
-                        placeholder="e.g. Enterprise IT / Startup" autocomplete="organization">
-                    </div>
-                  </div>
-
-                  <!-- Row 2: Work Email (Req) & Phone / WhatsApp -->
-                  <div class="form-row">
                     <div class="form-group">
                       <div class="form-label-row">
                         <label for="lead-email" class="form-label">Email <span class="req">*</span></label>
@@ -2167,7 +2139,7 @@
                     </div>
                   </div>
 
-                  <!-- Row 3: Service Required & Estimated Scope/Budget -->
+                  <!-- Row 2: Service Required & Estimated Scope/Budget -->
                   <div class="form-row">
                     <div class="form-group">
                       <div class="form-label-row">
@@ -2212,43 +2184,15 @@
                     </div>
                   </div>
 
-                  <!-- Row 4: Tell us about your requirement (Req) with Adaptive Placeholder -->
+                  <!-- Row 3: Concise Project Brief -->
                   <div class="form-group">
                     <div class="form-label-row">
                       <label for="lead-message" class="form-label">Project Brief / Requirement <span
                           class="req">*</span></label>
                     </div>
-                    <textarea id="lead-message" name="message" class="form-textarea" rows="4"
+                    <textarea id="lead-message" name="message" class="form-textarea" rows="3"
                       placeholder="Describe your vision, target deliverables, timeline, or current challenges..."
                       required></textarea>
-                  </div>
-
-                  <!-- Row 5: Attach Reference Files or Wireframes (Compact Horizontal Pill) -->
-                  <div class="form-group">
-                    <div class="form-label-row">
-                      <label for="file-input" id="file-input-label" class="form-label">Attach Reference Files or
-                        Wireframes</label>
-                    </div>
-                    <div class="upload-zone upload-zone-compact" id="upload-zone">
-                      <input type="file" id="file-input" name="file" class="upload-input-file"
-                        accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp,.zip" multiple
-                        aria-label="Attach Reference Files or Wireframes">
-                      <div class="upload-compact-content">
-                        <div class="upload-compact-left">
-                          <svg class="upload-compact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <path
-                              d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48" />
-                          </svg>
-                          <span class="upload-compact-prompt">Drag &amp; drop or <span class="browse-link">Browse
-                              files</span></span>
-                        </div>
-                        <span class="upload-compact-badge">Up to 5 files · Max 3MB</span>
-                      </div>
-                    </div>
-
-                    <!-- Multi-File Preview Chip List -->
-                    <div class="file-preview-list" id="file-preview-list" aria-live="polite"></div>
                   </div>
 
                   <button type="submit" id="submit-btn" class="btn-primary form-submit-btn">
@@ -2259,13 +2203,9 @@
                     <span class="btn-spinner" aria-hidden="true"></span>
                   </button>
 
-                  <!-- Instant Calendly Discovery Call Fast-Track -->
-                  <div class="form-calendly-fasttrack">
-                    <span>Prefer an instant discussion?</span>
-                    <a href="https://calendly.com/pauldebashish522/15min" target="_blank" rel="noopener noreferrer"
-                      class="calendly-link">
-                      <span>⚡ Book 15-Min Discovery Call ↗</span>
-                    </a>
+                  <div class="form-full-link-row">
+                    <span>Have wireframes, company details, or RFPs?</span>
+                    <a href="/contact" class="form-full-link" data-subpage="true">Use Full Project Form &rarr;</a>
                   </div>
 
                   <!-- Feedback status notice -->
@@ -2353,9 +2293,9 @@
   </button>
 
   <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
-  <script src="contact-attachments.js?v=1"></script>
+  <script src="phone-flag.js?v=2"></script>
   <script src="cookie-consent.js?v=1" defer></script>
-  <script src="main.js?v=63"></script>
+  <script src="main.js?v=64"></script>
 </body>
 
 </html>
