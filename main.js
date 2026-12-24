@@ -303,6 +303,8 @@
   // Smooth Scroll Link Hook Handler for Header, Footer & CTA Buttons (Routes to clean paths without '#')
   function initSmoothScrollLinks() {
     document.querySelectorAll('a[href^="#"], a[href^="/about"], a[href^="/projects"], a[href^="/services"], a[href^="/testimonials"], a[href^="/contact"]').forEach((anchor) => {
+      if (anchor.hasAttribute('data-subpage') || anchor.getAttribute('target') === '_blank') return;
+
       anchor.addEventListener('click', function (e) {
         const rawHref = this.getAttribute('href') || '';
         let sectionId = '';
@@ -323,7 +325,7 @@
         }
 
         const targetEl = document.getElementById(sectionId);
-        if (targetEl) {
+        if (targetEl && anchor.closest('section') !== targetEl) {
           e.preventDefault();
           targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
