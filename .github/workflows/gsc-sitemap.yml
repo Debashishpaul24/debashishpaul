@@ -1,0 +1,54 @@
+name: Google Search Console Sitemap & Index Agent
+
+on:
+  workflow_dispatch:
+    inputs:
+      inspect_only:
+        description: 'Skip sitemap PUT and inspect URL index coverage only'
+        required: false
+        default: 'false'
+  schedule:
+    # Weekly Monday 09:30 AM IST (04:00 UTC)
+    - cron: '0 4 * * 1'
+  push:
+    branches:
+      - main
+    paths:
+      - '**.html'
+      - 'sitemap.xml'
+      - 'robots.txt'
+
+jobs:
+  gsc-sitemap-agent:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Wait for Vercel deploy propagation on push
+        if: github.event_name == 'push'
+        run: sleep 90
+
+      - name: Run Google Search Console Sitemap & URL Audit Agent
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          INSPECT_ONLY: ${{ github.event.inputs.inspect_only }}
+        shell: bash
+        run: |
+          if [ -z "$GSC_SERVICE_ACCOUNT_JSON" ]; then
+            echo "GSC_SERVICE_ACCOUNT_JSON secret not configured yet — skipping gracefully."
+            echo "See backlinks/07_GSC_AUTO_SITEMAP_AGENT.md to enable automated GSC sitemap submission & URL inspection."
+            exit 0
+          fi
+
+          ARGS=""
+          if [ "$INSPECT_ONLY" = "true" ]; then
+            ARGS="--inspect-only"
+          fi
+
+          node scripts/gsc-sitemap-agent.mjs $ARGS
