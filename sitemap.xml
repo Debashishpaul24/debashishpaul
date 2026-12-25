@@ -39,6 +39,10 @@
       <image:loc>https://www.debashishpaul.in/assets/meridian-finance-showcase.jpg</image:loc>
       <image:title>Meridian Finance &amp; Wealth Partners - Institutional Wealth &amp; Treasury</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://www.debashishpaul.in/assets/apex-forge-showcase.jpg</image:loc>
+      <image:title>Apex Forge &amp; Valve Co. - Interactive 3D Valve Studio &amp; B2B RFQ</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.debashishpaul.in/leaf-and-life/</loc>
@@ -98,6 +102,10 @@
     <image:image>
       <image:loc>https://www.debashishpaul.in/assets/meridian-finance-showcase.jpg</image:loc>
       <image:title>Meridian Finance &amp; Wealth Partners - Institutional Wealth &amp; Treasury</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.debashishpaul.in/assets/apex-forge-showcase.jpg</image:loc>
+      <image:title>Apex Forge &amp; Valve Co. - Interactive 3D Valve Studio &amp; B2B RFQ</image:title>
     </image:image>
   </url>
   <url>
@@ -263,6 +271,10 @@
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.debashishpaul.in/assets/apex-forge-showcase.jpg</image:loc>
+      <image:title>Apex Forge &amp; Valve Co. Interactive 3D Valve Studio Showcase</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.debashishpaul.in/apex-forge/products/</loc>
