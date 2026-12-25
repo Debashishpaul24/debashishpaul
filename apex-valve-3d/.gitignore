@@ -1,0 +1,8 @@
+# Dependencies
+node_modules/
+
+# Next.js build outputs (static export goes to ../apex-forge/ for GitHub Pages)
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo

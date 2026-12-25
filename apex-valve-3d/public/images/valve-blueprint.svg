@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 540" fill="none">
+  <defs>
+    <radialGradient id="studioGlow" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#F2FAEA"/>
+      <stop offset="100%" stop-color="#DCEFC4"/>
+    </radialGradient>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#457A4C" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#457A4C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="steelBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="22%" stop-color="#EEF6E8"/>
+      <stop offset="52%" stop-color="#B9CDBE"/>
+      <stop offset="82%" stop-color="#7EA688"/>
+      <stop offset="100%" stop-color="#457A4C"/>
+    </linearGradient>
+    <linearGradient id="chromeBall" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="32%" stop-color="#F6FBF2"/>
+      <stop offset="68%" stop-color="#93D486"/>
+      <stop offset="100%" stop-color="#457A4C"/>
+    </linearGradient>
+    <linearGradient id="brandLever" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DCEFC4"/>
+      <stop offset="34%" stop-color="#93D486"/>
+      <stop offset="72%" stop-color="#64B37C"/>
+      <stop offset="100%" stop-color="#457A4C"/>
+    </linearGradient>
+    <linearGradient id="glassGlare" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.52"/>
+      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="880" height="540" fill="url(#studioGlow)"/>
+  <ellipse cx="440" cy="436" rx="300" ry="30" fill="url(#floorShadow)"/>
+
+  <!-- Axis Centerlines -->
+  <line x1="78" y1="295" x2="802" y2="295" stroke="#64B37C" stroke-opacity="0.5" stroke-dasharray="6 6" stroke-width="1.3"/>
+  <line x1="440" y1="54" x2="440" y2="472" stroke="#64B37C" stroke-opacity="0.4" stroke-dasharray="6 6" stroke-width="1.3"/>
+
+  <!-- Left End Cap Flange (Part 01) -->
+  <rect x="135" y="185" width="44" height="220" rx="7" fill="url(#steelBody)" stroke="#457A4C" stroke-width="1.6"/>
+  <rect x="179" y="218" width="52" height="154" rx="4" fill="url(#steelBody)" stroke="#457A4C" stroke-width="1.3"/>
+
+  <!-- Seat Rings (Part 02) -->
+  <rect x="242" y="232" width="16" height="126" rx="4" fill="url(#brandLever)" stroke="#457A4C" stroke-width="1.3"/>
+  <rect x="622" y="232" width="16" height="126" rx="4" fill="url(#brandLever)" stroke="#457A4C" stroke-width="1.3"/>
+
+  <!-- Right End Cap Flange -->
+  <rect x="649" y="218" width="52" height="154" rx="4" fill="url(#steelBody)" stroke="#457A4C" stroke-width="1.3"/>
+  <rect x="701" y="185" width="44" height="220" rx="7" fill="url(#steelBody)" stroke="#457A4C" stroke-width="1.6"/>
+
+  <!-- Center Body Housing (Part 04) -->
+  <rect x="275" y="178" width="330" height="234" rx="22" fill="url(#steelBody)" stroke="#457A4C" stroke-width="1.8"/>
+  <rect x="372" y="146" width="136" height="32" rx="5" fill="#FFFFFF" stroke="#64B37C" stroke-width="1.5"/>
+
+  <!-- Cutaway Cavity + Chrome Ball (Part 03) -->
+  <circle cx="440" cy="295" r="78" fill="#FFFFFF" stroke="#457A4C" stroke-width="1.6"/>
+  <circle cx="440" cy="295" r="64" fill="url(#chromeBall)" stroke="#457A4C" stroke-width="1.5"/>
+  <ellipse cx="422" cy="272" rx="22" ry="12" transform="rotate(-25 422 272)" fill="#FFFFFF" fill-opacity="0.72"/>
+  <rect x="404" y="254" width="72" height="82" rx="7" fill="#457A4C" fill-opacity="0.16" stroke="#64B37C" stroke-width="1.5"/>
+
+  <!-- Tie Bolts -->
+  <rect x="215" y="192" width="450" height="14" rx="5" fill="url(#brandLever)" stroke="#457A4C" stroke-width="1.2"/>
+  <rect x="215" y="384" width="450" height="14" rx="5" fill="url(#brandLever)" stroke="#457A4C" stroke-width="1.2"/>
+
+  <!-- Packing Gland & Stem (Parts 05-06) -->
+  <rect x="424" y="88" width="32" height="144" rx="4" fill="url(#steelBody)" stroke="#457A4C" stroke-width="1.4"/>
+  <rect x="408" y="116" width="64" height="30" rx="6" fill="url(#brandLever)" stroke="#457A4C" stroke-width="1.4"/>
+
+  <!-- Brand Lever Handle (Part 07) -->
+  <rect x="412" y="72" width="248" height="22" rx="11" fill="url(#brandLever)" stroke="#457A4C" stroke-width="1.5"/>
+  <line x1="428" y1="77" x2="644" y2="77" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="440" cy="83" r="14" fill="#457A4C" stroke="#FFFFFF" stroke-width="2.2"/>
+
+  <!-- Subtle Studio Diagonal Specular Sheen -->
+  <polygon points="0,0 560,0 260,540 0,540" fill="url(#glassGlare)"/>
+
+  <!-- Crisp Minimal HUD Callouts -->
+  <g font-family="monospace" font-size="11" font-weight="bold" fill="#457A4C">
+    <line x1="157" y1="185" x2="120" y2="120" stroke="#64B37C" stroke-width="1.5"/>
+    <text x="44" y="110">01 END CAP // A105</text>
+
+    <line x1="560" y1="83" x2="625" y2="52" stroke="#64B37C" stroke-width="1.5"/>
+    <text x="632" y="56">07 LOCK LEVER // #64B37C</text>
+
+    <line x1="440" y1="231" x2="540" y2="452" stroke="#64B37C" stroke-width="1.5"/>
+    <text x="546" y="456">03 FULL-BORE BALL // SS 316L</text>
+
+    <line x1="250" y1="358" x2="210" y2="452" stroke="#64B37C" stroke-width="1.5"/>
+    <text x="54" y="456">02 SEAT RINGS // PTFE</text>
+  </g>
+</svg>

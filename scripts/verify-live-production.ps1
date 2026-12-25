@@ -19,6 +19,8 @@ $targets = @(
   "/sterling-vance/",
   "/leaf-and-life/",
   "/across-the-street/",
+  "/apex-forge/",
+  "/apex-forge/products/",
   "/about",
   "/testimonials",
   "/contact",

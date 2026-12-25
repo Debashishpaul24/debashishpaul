@@ -1,0 +1,46 @@
+export const siteConfig = {
+  companyName: 'Apex Forge & Valve Co.',
+  brandWordmark: 'APEX FORGE',
+  brandTagline: 'Built Part by Part',
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? '/apex-forge',
+  domainUrl: 'https://www.debashishpaul.in/apex-forge',
+  showcaseCredit: 'Live Showcase by Debashish',
+  showcasePortfolioUrl: 'https://www.debashishpaul.in/',
+  makesSummary:
+    'Industrial high-pressure ball valves, forged manifold blocks, pneumatic actuators, and precision stainless fittings.',
+  heroProductName: 'AFV-800 Three-Piece Trunnion Ball Valve',
+  heroProductSlug: 'afv-800-three-piece-trunnion-ball-valve',
+  targetBuyers: [
+    'Industrial Purchase Managers',
+    'Oil & Gas EPC Contractors',
+    'OEM Fluid-System Engineers',
+    'International Valve Distributors',
+  ],
+  establishedYear: '2011 · ISO 9001:2015',
+  facilityArea: '48,500 Sq. Ft. CNC Bay',
+  annualCapacity: '120,000+ Valves / Yr',
+  headquarters: 'Plot C-42, Chakan MIDC Phase II, Pune 410501, India',
+  dispatchLeadTime: '7–14 Days Ex-Works',
+  contact: {
+    phoneDisplay: '+91 20 4892 7100',
+    phoneHref: 'tel:+912048927100',
+    whatsappHref:
+      'https://wa.me/912048927100?text=Hello%20Apex%20Forge%20RFQ%20Desk%2C%20I%20would%20like%20to%20request%20an%20industrial%20valve%20quote.',
+    rfqEmail: 'rfq@apexforgevalve.com',
+    exportDeskHours: 'Mon–Sat · 08:30–18:30 IST',
+  },
+  formService: {
+    provider: 'web3forms' as 'web3forms' | 'formspree' | 'custom',
+    providerLabel: 'Web3Forms (Static HTTPS JSON)',
+    endpoint: 'https://api.web3forms.com/submit',
+    accessKey: 'demo-showcase-mode',
+    subjectPrefix: 'B2B RFQ Inquiry — Apex Forge & Valve Co.',
+  },
+  optionalGlbModelPath: '',
+  trustedClients: [
+    'Petronova EPC Contracting',
+    'Deccan Process Refineries',
+    'Vortex Hydraulic Skids',
+    'Kalyani Offshore Systems',
+  ],
+} as const;
