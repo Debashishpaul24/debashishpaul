@@ -110,9 +110,20 @@ export function QuoteForm({ preselectedProduct }: QuoteFormProps) {
     const isDemoMode = !accessKey || accessKey === 'demo-showcase-mode';
 
     if (isDemoMode || !endpoint) {
+      const refCode = `AFV-RFQ-${String(Date.now()).slice(-4)}`;
       setStatusMsg(
-        `RFQ validated cleanly for ${values.company} (${values.product}, Qty: ${values.quantity}). Our sales engineering desk will respond within 1 business day.`
+        `RFQ validated cleanly (${refCode}) for ${values.company.trim()} (${values.product}, Qty: ${values.quantity.trim()}). Our sales engineering desk will respond within 1 business day.`
       );
+      setValues({
+        name: '',
+        company: '',
+        phone: '',
+        email: '',
+        product: defaultProduct,
+        quantity: '',
+        message: '',
+        _gotcha: '',
+      });
       setErrorMsg('');
       return;
     }

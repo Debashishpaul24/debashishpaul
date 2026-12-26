@@ -5,6 +5,9 @@ import { CatalogFilter } from '@/components/CatalogFilter';
 export const metadata: Metadata = {
   title: 'Products & Industrial Catalog',
   description: `Filterable B2B catalog of trunnion ball valves, forged manifolds, pneumatic actuators, and SS 316L fittings from ${siteConfig.companyName}.`,
+  alternates: {
+    canonical: `${siteConfig.domainUrl}/products/`,
+  },
 };
 
 export default function ProductsPage() {

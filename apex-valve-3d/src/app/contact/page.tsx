@@ -6,6 +6,9 @@ import { QuoteForm } from '@/components/QuoteForm';
 export const metadata: Metadata = {
   title: 'Contact & B2B Quote Desk',
   description: `Submit valve, manifold, and actuator RFQ specifications directly to ${siteConfig.companyName}.`,
+  alternates: {
+    canonical: `${siteConfig.domainUrl}/contact/`,
+  },
 };
 
 export default function ContactPage() {

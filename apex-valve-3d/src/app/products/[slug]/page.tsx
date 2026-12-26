@@ -20,6 +20,9 @@ export async function generateMetadata({
   return {
     title: `${item.modelCode} ${item.name}`,
     description: `${item.shortSummary} Metallurgy: ${item.bodyMaterial}.`,
+    alternates: {
+      canonical: `${siteConfig.domainUrl}/products/${slug}/`,
+    },
   };
 }
 

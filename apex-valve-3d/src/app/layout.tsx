@@ -39,7 +39,53 @@ export const metadata: Metadata = {
     'pneumatic valve actuators',
     'SS 316L tube fittings',
     'industrial valve manufacturer',
+    '3D WebGL CAD valve configurator',
   ],
+  authors: [{ name: 'Debashish Paul', url: siteConfig.showcasePortfolioUrl }],
+  alternates: {
+    canonical: `${siteConfig.domainUrl}/`,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  icons: {
+    icon: [
+      { url: `${siteConfig.basePath}/icon.svg`, type: 'image/svg+xml' },
+      { url: '/favicon.ico', sizes: 'any' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: `${siteConfig.domainUrl}/`,
+    siteName: `${siteConfig.companyName} | ${siteConfig.showcaseCredit}`,
+    title: `${siteConfig.companyName} | Industrial Ball Valves, Manifolds & Actuators`,
+    description: `${siteConfig.makesSummary} Interactive 3D CAD exploded inspection & B2B RFQ desk.`,
+    images: [
+      {
+        url: 'https://www.debashishpaul.in/assets/apex-forge-showcase.jpg',
+        width: 1200,
+        height: 740,
+        alt: `${siteConfig.companyName} Interactive 3D Valve Studio Showcase`,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    site: '@debashishpaul24',
+    creator: '@debashishpaul24',
+    title: `${siteConfig.companyName} | 3D Industrial Valve Studio`,
+    description: `${siteConfig.makesSummary} Built part by part with interactive 3D exploded view & RFQ desk.`,
+    images: ['https://www.debashishpaul.in/assets/apex-forge-showcase.jpg'],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -47,7 +93,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: siteConfig.companyName,
-    url: siteConfig.domainUrl,
+    url: `${siteConfig.domainUrl}/`,
     description: siteConfig.makesSummary,
     foundingDate: siteConfig.establishedYear,
     contactPoint: {
@@ -60,6 +106,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <html lang="en" className={`${condensed.variable} ${inter.variable} ${mono.variable}`}>
+      <head>
+        {/* Google Analytics (gtag.js) */}
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-RQEHBYXQBG" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-RQEHBYXQBG');`,
+          }}
+        />
+        {/* Google AdSense Verification */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7262942360995761"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="min-h-screen font-sans text-[#457A4C] antialiased selection:bg-[#93D486] selection:text-[#457A4C]">
         <script
           type="application/ld+json"

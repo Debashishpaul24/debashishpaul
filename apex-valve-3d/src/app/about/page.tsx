@@ -5,6 +5,9 @@ import { siteConfig } from '@/data/site';
 export const metadata: Metadata = {
   title: 'About Manufacturing Plant',
   description: `Manufacturing infrastructure, metallurgy capabilities, and export quality discipline of ${siteConfig.companyName}.`,
+  alternates: {
+    canonical: `${siteConfig.domainUrl}/about/`,
+  },
 };
 
 export default function AboutPage() {
