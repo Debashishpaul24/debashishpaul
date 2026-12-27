@@ -41,3 +41,4 @@ Disallow: /scratch/
 
 # AI Summary: https://www.debashishpaul.in/llms.txt
 Sitemap: https://www.debashishpaul.in/sitemap.xml
+Sitemap: https://www.debashishpaul.in/apex-forge/sitemap.xml

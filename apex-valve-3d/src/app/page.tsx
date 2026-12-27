@@ -1,27 +1,14 @@
 import Link from 'next/link';
 import { ArrowUpRight, ShieldCheck, Factory, Layers } from 'lucide-react';
 import { siteConfig } from '@/data/site';
-import { products } from '@/data/products';
+import { products, buildProductJsonLd } from '@/data/products';
 import { manufacturingStages, qualityMetrics, industriesServed } from '@/data/sections';
 import { HeroStageShell } from '@/components/HeroStageShell';
 import { QuoteForm } from '@/components/QuoteForm';
 import { ScrollRevealBand } from '@/components/ScrollRevealBand';
 
 export default function HomePage() {
-  const heroProductSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: siteConfig.heroProductName,
-    sku: 'AFV-800',
-    category: 'Industrial Three-Piece Trunnion Ball Valves',
-    material: 'ASTM A105 Carbon Steel / CF8M SS 316L / Glass-Filled PTFE',
-    description:
-      'Modular three-piece trunnion ball valve with 7 engineered sub-assemblies designed for industrial process isolation.',
-    manufacturer: {
-      '@type': 'Organization',
-      name: siteConfig.companyName,
-    },
-  };
+  const heroProductSchema = buildProductJsonLd(products[0], siteConfig.heroProductName);
 
   return (
     <>

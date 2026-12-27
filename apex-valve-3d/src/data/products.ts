@@ -1,3 +1,5 @@
+import { siteConfig } from './site';
+
 export type ProductCategory =
   | 'All'
   | 'Ball Valves'
@@ -16,6 +18,7 @@ export interface ProductItem {
   name: string;
   category: Exclude<ProductCategory, 'All'>;
   bodyMaterial: string;
+  indicativePriceUsd: string;
   shortSummary: string;
   applicationNote: string;
   isHeroFeatured?: boolean;
@@ -38,6 +41,7 @@ export const products: ProductItem[] = [
     name: 'Three-Piece Trunnion Ball Valve',
     category: 'Ball Valves',
     bodyMaterial: 'ASTM A105 / CF8M SS 316L',
+    indicativePriceUsd: '185.00',
     shortSummary:
       'Heavy-wall 3-piece swing-out isolation valve built for modular maintenance and tight shutoff.',
     applicationNote: 'Process isolation lines, skid manifolds, and batching loops',
@@ -65,6 +69,7 @@ export const products: ProductItem[] = [
     name: 'Two-Piece Flanged Floating Ball Valve',
     category: 'Ball Valves',
     bodyMaterial: 'CF8M / WCB Cast Steel',
+    indicativePriceUsd: '145.00',
     shortSummary:
       'Full-bore split-body flanged valve engineered for general plant utilities and hydrocarbon transfer.',
     applicationNote: 'Transfer headers, storage tanks, and utility distribution',
@@ -88,6 +93,7 @@ export const products: ProductItem[] = [
     name: 'Five-Valve Instrumentation Manifold',
     category: 'Manifold Blocks',
     bodyMaterial: 'ASTM A182 F316 Forged Bar',
+    indicativePriceUsd: '95.00',
     shortSummary:
       'CNC-machined differential-pressure transmitter manifold integrating isolate, equalize, and vent bonnets.',
     applicationNote: 'Differential pressure transmitters and flow metering skids',
@@ -110,6 +116,7 @@ export const products: ProductItem[] = [
     name: 'High-Pressure Hydraulic Manifold Block',
     category: 'Manifold Blocks',
     bodyMaterial: 'ASTM A105 / Zinc-Nickel Plated',
+    indicativePriceUsd: '120.00',
     shortSummary:
       'Custom-drilled multi-station distribution block machined to buyer CAD schematics.',
     applicationNote: 'Hydraulic power units (HPUs) and test benches',
@@ -132,6 +139,7 @@ export const products: ProductItem[] = [
     name: 'Double-Acting Rack & Pinion Actuator',
     category: 'Actuators',
     bodyMaterial: 'Hard-Anodized Extruded Aluminum',
+    indicativePriceUsd: '115.00',
     shortSummary:
       'Quarter-turn pneumatic rotary actuator with direct ISO 5211 & NAMUR solenoid mounting.',
     applicationNote: 'Automated ESD packages and remote PLC-controlled skids',
@@ -154,6 +162,7 @@ export const products: ProductItem[] = [
     name: 'Twin-Ferrule Compression Tube Fittings',
     category: 'Stainless Fittings',
     bodyMaterial: 'Cold-Drawn SS 316L Bar',
+    indicativePriceUsd: '18.00',
     shortSummary:
       'Precision instrument tube unions, elbows, tees, and bulkhead adapters engineered for vibration immunity.',
     applicationNote: 'Analyzer shelters, impulse tubing, and hydrogen test rigs',
@@ -174,4 +183,48 @@ export const products: ProductItem[] = [
 
 export function getProductBySlug(slug: string): ProductItem | undefined {
   return products.find((p) => p.slug === slug);
+}
+
+/**
+ * Builds complete Schema.org Product JSON-LD with valid B2B Offer metadata
+ * so Google Search Console rich-result checks pass without critical Offer issues.
+ */
+export function buildProductJsonLd(product: ProductItem, displayName?: string) {
+  const baseUrl = siteConfig.domainUrl.replace(/\/$/, '');
+  const productUrl = `${baseUrl}/products/${product.slug}/`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: displayName || `${product.modelCode} ${product.name}`,
+    sku: product.modelCode,
+    mpn: product.modelCode,
+    category: product.category,
+    material: product.bodyMaterial,
+    description: product.shortSummary,
+    url: productUrl,
+    image: ['https://www.debashishpaul.in/assets/apex-forge-showcase.jpg'],
+    brand: {
+      '@type': 'Brand',
+      name: siteConfig.companyName,
+    },
+    manufacturer: {
+      '@type': 'Organization',
+      name: siteConfig.companyName,
+      url: `${baseUrl}/`,
+    },
+    offers: {
+      '@type': 'Offer',
+      url: productUrl,
+      priceCurrency: 'USD',
+      price: product.indicativePriceUsd,
+      priceValidUntil: '2027-12-31',
+      availability: 'https://schema.org/InStock',
+      itemCondition: 'https://schema.org/NewCondition',
+      seller: {
+        '@type': 'Organization',
+        name: siteConfig.companyName,
+        url: `${baseUrl}/`,
+      },
+    },
+  };
 }

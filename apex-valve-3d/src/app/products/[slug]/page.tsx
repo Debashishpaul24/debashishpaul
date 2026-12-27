@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight, CheckCircle2 } from 'lucide-react';
-import { products, getProductBySlug } from '@/data/products';
+import { products, getProductBySlug, buildProductJsonLd } from '@/data/products';
 import { siteConfig } from '@/data/site';
 
 export function generateStaticParams() {
@@ -35,19 +35,7 @@ export default async function ProductDetailPage({
   const product = getProductBySlug(slug);
   if (!product) notFound();
 
-  const productSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: `${product.modelCode} ${product.name}`,
-    sku: product.modelCode,
-    category: product.category,
-    material: product.bodyMaterial,
-    description: product.shortSummary,
-    manufacturer: {
-      '@type': 'Organization',
-      name: siteConfig.companyName,
-    },
-  };
+  const productSchema = buildProductJsonLd(product);
 
   return (
     <section className="studio-mint-band py-12 sm:py-16">

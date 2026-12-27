@@ -29,17 +29,18 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.domainUrl),
   title: {
-    default: `${siteConfig.companyName} | Industrial Ball Valves, Manifolds & Actuators`,
-    template: `%s | ${siteConfig.companyName}`,
+    default: `${siteConfig.companyName} | 3D Industrial Manufacturing Website Template`,
+    template: `%s | ${siteConfig.companyName} Website Template`,
   },
-  description: `${siteConfig.makesSummary} Request a technical quote for the ${siteConfig.heroProductName} and precision OEM fluid control hardware.`,
+  description: `3D industrial manufacturing & valve configurator website template by Debashish Paul featuring interactive WebGL ball valves, manifolds, actuators & B2B RFQ workflows.`,
   keywords: [
+    '3D manufacturing website template',
+    'industrial website template Next.js',
+    'WebGL CAD product showcase template',
     'three-piece trunnion ball valve',
     'forged manifold blocks',
-    'pneumatic valve actuators',
-    'SS 316L tube fittings',
-    'industrial valve manufacturer',
-    '3D WebGL CAD valve configurator',
+    'industrial valve manufacturer template',
+    'Debashish Paul website templates',
   ],
   authors: [{ name: 'Debashish Paul', url: siteConfig.showcasePortfolioUrl }],
   alternates: {
@@ -68,15 +69,15 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: `${siteConfig.domainUrl}/`,
-    siteName: `${siteConfig.companyName} | ${siteConfig.showcaseCredit}`,
-    title: `${siteConfig.companyName} | Industrial Ball Valves, Manifolds & Actuators`,
-    description: `${siteConfig.makesSummary} Interactive 3D CAD exploded inspection & B2B RFQ desk.`,
+    siteName: `${siteConfig.companyName} | 3D Manufacturing Website Template — ${siteConfig.showcaseCredit}`,
+    title: `${siteConfig.companyName} | 3D Industrial Manufacturing Website Template`,
+    description: `Customizable 3D WebGL industrial manufacturing website template by Debashish Paul with exploded CAD view & B2B RFQ portal.`,
     images: [
       {
         url: 'https://www.debashishpaul.in/assets/apex-forge-showcase.jpg',
         width: 1200,
         height: 740,
-        alt: `${siteConfig.companyName} Interactive 3D Valve Studio Showcase`,
+        alt: `${siteConfig.companyName} Interactive 3D Valve Website Template`,
       },
     ],
   },
@@ -84,8 +85,8 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@debashishpaul24',
     creator: '@debashishpaul24',
-    title: `${siteConfig.companyName} | 3D Industrial Valve Studio`,
-    description: `${siteConfig.makesSummary} Built part by part with interactive 3D exploded view & RFQ desk.`,
+    title: `${siteConfig.companyName} | 3D Manufacturing Website Template`,
+    description: `Interactive 3D industrial product showcase & B2B RFQ website template built part by part by Debashish Paul.`,
     images: ['https://www.debashishpaul.in/assets/apex-forge-showcase.jpg'],
   },
 };
@@ -93,17 +94,33 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const organizationSchema = {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: siteConfig.companyName,
-    url: `${siteConfig.domainUrl}/`,
-    description: siteConfig.makesSummary,
-    foundingDate: siteConfig.establishedYear,
-    contactPoint: {
-      '@type': 'ContactPoint',
-      contactType: 'B2B Sales & RFQ Desk',
-      telephone: siteConfig.contact.phoneDisplay,
-      email: siteConfig.contact.rfqEmail,
-    },
+    '@graph': [
+      {
+        '@type': 'Organization',
+        name: siteConfig.companyName,
+        url: `${siteConfig.domainUrl}/`,
+        description: siteConfig.makesSummary,
+        foundingDate: siteConfig.establishedYear,
+        contactPoint: {
+          '@type': 'ContactPoint',
+          contactType: 'B2B Sales & RFQ Desk',
+          telephone: siteConfig.contact.phoneDisplay,
+          email: siteConfig.contact.rfqEmail,
+        },
+      },
+      {
+        '@type': 'WebSite',
+        name: `${siteConfig.companyName} — 3D Industrial Manufacturing Website Template`,
+        url: `${siteConfig.domainUrl}/`,
+        genre: 'Website Template',
+        keywords: '3D Manufacturing Website Template, WebGL Product Showcase Template',
+        creator: {
+          '@type': 'Person',
+          name: 'Debashish Paul',
+          url: siteConfig.showcasePortfolioUrl,
+        },
+      },
+    ],
   };
 
   return (
